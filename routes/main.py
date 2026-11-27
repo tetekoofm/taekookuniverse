@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, send_from_directory, send_file, current_app
-from models import BackgroundMusic, TKURadio, Celebration, Project
+from models import BackgroundMusic, TKURadio, Celebration, Project, Banner
 import os, random
-from helpers import get_page_music, get_celebration_display
+from helpers import get_page_music, get_celebration_display, get_banners
 from datetime import date
 
 main_bp = Blueprint("main", __name__)
@@ -61,7 +61,9 @@ def home():
         ])
 
     song_file, song_name = get_page_music("home")
-    return render_template('home.html', song_file=song_file, song_name=song_name, picture_of_the_day=picture_of_the_day, celebration=celebration, celebration_images=celebration_images)
+    banners = get_banners('home')
+    return render_template('home.html', song_file=song_file, song_name=song_name, picture_of_the_day=picture_of_the_day, 
+                            celebration=celebration, celebration_images=celebration_images, banners=banners)
 
 
 @main_bp.route('/meet-tae')

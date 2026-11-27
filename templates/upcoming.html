@@ -119,7 +119,7 @@
 
                     <div class="upcoming-content">
                         <p class="upcoming-description">
-                            {{ event.description.replace('\n', '<br>') | safe }}
+                            {{ (event.description or '').replace('\n', '<br>') | safe }}
                         </p>
                     </div>
                 </div>
