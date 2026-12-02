@@ -277,3 +277,34 @@ class Celebration(db.Model):
     message = db.Column(db.Text, nullable=False)
     image = db.Column(db.String(100))
     confetti = db.Column(db.Boolean, default=False)
+
+class BuyingGuide(db.Model):
+    __tablename__ = 'buying_guides'
+
+    id = db.Column(db.Integer, primary_key=True)
+    artist = db.Column(db.String(50), nullable=False, index=True)
+    release_title = db.Column(db.String(150), nullable=False, index=True)
+    release_type = db.Column(db.String(50))
+    release_date = db.Column(db.Date)
+    preorder_date = db.Column(db.Date)
+    cover_image = db.Column(db.String(255))
+    store_name = db.Column(db.String(100), nullable=False)
+    product_name = db.Column(db.String(150), nullable=False)
+    purchase_format = db.Column(db.String(50))
+    region = db.Column(db.String(30))
+    url = db.Column(db.String(500), nullable=False)
+    display_order = db.Column(db.Integer, default=1)
+    active = db.Column(db.Boolean, default=True, nullable=False)
+
+    def __repr__(self):
+        return f"<BuyingGuide {self.artist} - {self.release_title} - {self.store_name}>"
+
+class VotingGuide(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    artist = db.Column(db.String(50), nullable=False)
+    category = db.Column(db.String(100), nullable=False)
+    platform_name = db.Column(db.String(150), nullable=False)
+    description = db.Column(db.Text)
+    url = db.Column(db.Text, nullable=False)
+    display_order = db.Column(db.Integer, default=1)
+    active = db.Column(db.Boolean, default=True)

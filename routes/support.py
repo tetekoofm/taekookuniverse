@@ -1,9 +1,93 @@
-from flask import Blueprint, render_template, request
-from models import Banner, Fanbase, Discography, Vote, Radio, Promotion, Event
+from flask import Blueprint, render_template, request, abort
+from models import Banner, Fanbase, Discography, Vote, Radio, Promotion, Event, BuyingGuide, VotingGuide
 from helpers import get_page_music, get_banners
-
+from flask import abort
 support_bp = Blueprint("support", __name__)
 
+ARTISTS = {
+    'tae': 'Taehyung',
+    'koo': 'Jungkook'
+}
+
+@support_bp.route('/guides/<artist_slug>-shop')
+def shop_guide(artist_slug):
+    artist = ARTISTS.get(artist_slug)
+    if not artist:
+        abort(404)
+
+    buying_guides = BuyingGuide.query.filter_by(
+        artist=artist,
+        active=True
+    ).order_by(
+        BuyingGuide.release_date.desc(),
+        BuyingGuide.release_title.asc(),
+        BuyingGuide.display_order.asc()
+    ).all()
+
+    releases = []
+    seen_releases = set()
+
+    for item in buying_guides:
+        if item.release_title not in seen_releases:
+            releases.append(item)
+            seen_releases.add(item.release_title)
+
+    return render_template(
+        'shop_guide.html',
+        artist=artist,
+        artist_slug=artist_slug,
+        releases=releases
+    )
+
+@support_bp.route('/guides/<artist_slug>-shop/<path:release_title>')
+def shop_release(artist_slug, release_title):
+    artist = ARTISTS.get(artist_slug)
+    if not artist:
+        abort(404)
+
+    buying_guides = BuyingGuide.query.filter_by(
+        artist=artist,
+        release_title=release_title,
+        active=True
+    ).order_by(
+        BuyingGuide.display_order.asc()
+    ).all()
+
+    if not buying_guides:
+        abort(404)
+
+    store_groups = {}
+    for item in buying_guides:
+        store_groups.setdefault(item.store_name, []).append(item)
+
+    return render_template(
+        'shop_release.html',
+        artist=artist,
+        artist_slug=artist_slug,
+        release_title=release_title,
+        buying_guides=buying_guides,
+        store_groups=store_groups
+    )
+    
+@support_bp.route('/guides/<artist_slug>-vote')
+def vote_guide(artist_slug):
+    artist = ARTISTS.get(artist_slug)
+    if not artist:
+        abort(404)
+
+    voting_guides = VotingGuide.query.filter_by(
+        artist=artist,
+        active=True
+    ).order_by(
+        VotingGuide.category,
+        VotingGuide.display_order
+    ).all()
+
+    return render_template(
+        'vote_guide.html',
+        artist=artist,
+        voting_guides=voting_guides
+    )
 
 @support_bp.route('/guide')
 def guide():

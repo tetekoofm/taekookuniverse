@@ -1,6 +1,6 @@
 import pandas as pd
 from models import db, TKURadio, BackgroundMusic, Discography, MusicVideo, Lyrics, Recipe, Upcoming, Highlights, Recap, Memory, InTheNews
-from models import Vote, Radio, Fanbase, Project, Event, Promotion, BrandAmbassador, Banner, FanLetter, Celebration
+from models import Vote, Radio, Fanbase, Project, Event, Promotion, BrandAmbassador, Banner, FanLetter, Celebration, BuyingGuide, VotingGuide
 from app import app
 from datetime import datetime, time
 
@@ -558,6 +558,70 @@ def insert_data_from_excel():
 
         db.session.commit()
         print("Celebrations updated from Excel!")
+
+        buying_guides_df = pd.read_excel(excel_file, sheet_name="Buying Guide")
+
+        for _, row in buying_guides_df.iterrows():
+            existing = BuyingGuide.query.filter_by(
+                artist=row['artist'],
+                release_title=row['release_title'],
+                store_name=row['store_name'],
+                product_name=row['product_name'],
+                region=row['region']
+            ).first()
+
+            release_date = pd.to_datetime(row['release_date'], errors='coerce')
+            preorder_date = pd.to_datetime(row['preorder_date'], errors='coerce')
+
+            data = {
+                'release_type': row['release_type'] if pd.notna(row['release_type']) else None,
+                'release_date': release_date.date() if pd.notna(release_date) else None,
+                'preorder_date': preorder_date.date() if pd.notna(preorder_date) else None,
+                'cover_image': row['cover_image'] if pd.notna(row['cover_image']) else None,
+                'purchase_format': row['purchase_format'] if pd.notna(row['purchase_format']) else None,
+                'url': row['url'],
+                'display_order': int(row['display_order']) if pd.notna(row['display_order']) else 1,
+                'active': bool(row['active']) if pd.notna(row['active']) else True
+            }
+
+            if existing:
+                for field, value in data.items():
+                    setattr(existing, field, value)
+            else:
+                buying_guide = BuyingGuide(
+                    artist=row['artist'],
+                    release_title=row['release_title'],
+                    store_name=row['store_name'],
+                    product_name=row['product_name'],
+                    region=row['region'] if pd.notna(row['region']) else None,
+                    **data
+                )
+                db.session.add(buying_guide)
+
+        db.session.commit()
+        print("Buying Guide data updated from Excel!")
+
+
+        voting_guides_df = pd.read_excel(excel_file, sheet_name="Voting Guide")
+        for _, row in voting_guides_df.iterrows():
+            existing = VotingGuide.query.filter_by(
+                artist=row['artist'],
+                category=row['category'],
+                platform_name=row['platform_name']
+            ).first()
+            if not existing:
+                voting_guide = VotingGuide(
+                    artist=row['artist'],
+                    category=row['category'],
+                    platform_name=row['platform_name'],
+                    url=row['url'],
+                    display_order=row['display_order'],
+                    active=row['active']
+                )
+                db.session.add(voting_guide)
+        db.session.commit()
+        print("Voting Guide data updated from Excel!")
+
 
 # Run the function to insert the data
 insert_data_from_excel()

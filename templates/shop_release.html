@@ -1,0 +1,95 @@
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set artist_image = 'images/guide/buying_tae.webp' if artist == 'Taehyung' else 'images/guide/buying_koo.webp' %}
+{% set release = buying_guides[0] %}
+
+<div class="fan-guide-page shop-guide-page shop-release-detail-page">
+
+    <a href="{{ url_for('support.shop_guide', artist_slug=artist_slug) }}" class="shop-back-link">
+        <span>←</span> Back to {{ artist }} Buying Guide
+    </a>
+
+    <!-- COMPACT ARTIST HERO -->
+    <section class="fan-guide-hero shop-release-hero">
+        <div class="fan-guide-hero-image">
+            <img src="{{ url_for('static', filename=artist_image) }}" alt="{{ artist }}">
+        </div>
+
+        <div class="fan-guide-hero-content">
+            <h1>{{ artist }}</h1>
+            <h2>Buying Guide</h2>
+            <p>Find the right outlets to buy his albums, singles, vinyl and digital music.</p>
+        </div>
+    </section>
+
+    <!-- RELEASE DETAILS -->
+    <section class="shop-release-detail-header">
+
+        <div class="shop-release-detail-cover">
+            {% if release.cover_image %}
+                <img src="{{ url_for('static', filename='images/songs/' ~ release.cover_image) }}"
+                     alt="{{ release_title }} cover">
+            {% else %}
+                <div class="shop-release-cover-placeholder">
+                    <span>{{ artist }}</span>
+                    <span>{{ release_title }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="shop-release-detail-info">
+
+            {% if release.release_type %}
+                <span class="shop-release-type">{{ release.release_type }}</span>
+            {% endif %}
+
+            <h2>{{ release_title }}</h2>
+
+            {% if release.release_date %}
+                <div class="shop-release-detail-meta">
+                    <span class="shop-release-meta-label">Release Date</span>
+                    <span>{{ release.release_date.strftime('%B %d, %Y') }}</span>
+                </div>
+            {% endif %}
+
+            {% if release.preorder_date %}
+                <div class="shop-release-detail-meta">
+                    <span class="shop-release-meta-label">Pre-order Date</span>
+                    <span>{{ release.preorder_date.strftime('%B %d, %Y') }}</span>
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- PURCHASE LINKS -->
+    <section class="shop-release-content">
+        <div class="shop-purchase-groups">
+            {% for store_name, group_items in store_groups.items() %}
+                <div class="fan-guide-region shop-link-group">
+                    <h3>{{ store_name }}</h3>
+                    <div class="fan-guide-store-grid shop-link-grid">
+                        {% for item in group_items|sort(attribute='display_order') %}
+                            <a class="fan-guide-link shop-purchase-link"
+                            href="{{ item.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                <span class="shop-product-name">{{ item.product_name }}</span>
+                                <span class="shop-purchase-meta">
+                                    {% if item.purchase_format %}{{ item.purchase_format }}{% endif %}
+                                    {% if item.region %} · {{ item.region }}{% endif %}
+                                </span>
+                                <span class="fan-guide-link-arrow">↗</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

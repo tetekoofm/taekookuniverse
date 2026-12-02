@@ -1,0 +1,78 @@
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set artist_image = 'images/guide/buying_tae.webp' if artist == 'Taehyung' else 'images/guide/buying_koo.webp' %}
+
+<div class="fan-guide-page shop-guide-page">
+    <a href="{{ url_for('support.buying') }}" class="shop-back-link">
+        <span>←</span> Back to Buying
+    </a>
+
+    <section class="fan-guide-hero">
+        <div class="fan-guide-hero-image">
+            <img src="{{ url_for('static', filename=artist_image) }}" alt="{{ artist }}">
+        </div>
+        <div class="fan-guide-hero-content">
+            <h1>{{ artist }}</h1>
+            <h2>Buying Guide</h2>
+            <p>Find the right outlets to buy his albums, singles, vinyl and digital music.</p>
+        </div>
+    </section>
+
+    <section class="shop-release-list">
+        {% if releases %}
+            {% for release in releases %}
+                {% set release_title = release.release_title %}
+                {% set release_items = buying_guides | selectattr('release_title', 'equalto', release_title) | list %}
+                {% set formats = release_items | map(attribute='purchase_format') | reject('none') | reject('equalto', '') | unique | list %}
+
+                <a href="{{ url_for('support.shop_release', artist_slug=artist_slug, release_title=release_title) }}"
+                   class="shop-release-card">
+
+                    <div class="shop-release-cover">
+                        {% if release.cover_image %}
+                            <img src="{{ url_for('static', filename='images/songs/' ~ release.cover_image) }}" alt="{{ release_title }}">
+                        {% else %}
+                            <div class="shop-release-cover-placeholder">
+                                <span>{{ artist }}</span>
+                                <span>UNIVERSE</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="shop-release-info">
+                        {% if release.release_type %}
+                            <span class="shop-release-type">{{ release.release_type }}</span>
+                        {% endif %}
+
+                        <h2>{{ release_title }}</h2>
+
+                        {% if release.release_date %}
+                            <p class="shop-release-date">
+                                {{ release.release_date.strftime('%B %d, %Y') }}
+                            </p>
+                        {% endif %}
+
+                        {% if formats %}
+                            <div class="shop-release-formats">
+                                {% for format in formats %}
+                                    <span>{{ format }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="shop-release-card-arrow">
+                        <span>↗</span>
+                    </div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <p class="fan-guide-empty">Purchase links will be added soon. Please check back!</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
