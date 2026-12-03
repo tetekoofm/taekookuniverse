@@ -6,7 +6,7 @@ from googleapiclient.discovery import build
 EXCEL_FILE = "taekook_universe.xlsx"
 SHEET_NAME = "Highlights"
 HIGHLIGHTS_FOLDER_ID = "1eKHy2DuWlOpdcTe1MVEiAffwFTuq0rhu"  # your Highlights folder
-SERVICE_ACCOUNT_FILE = "/Users/haripriyakrishnan/Downloads/Python/tokens/tku.json"
+SERVICE_ACCOUNT_FILE = "/Users/macofthesoul/Downloads/Python/tokens/tku.json"
 
 # ==== AUTHENTICATION ====
 SCOPES = ['https://www.googleapis.com/auth/drive.readonly']

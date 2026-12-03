@@ -74,14 +74,14 @@
         <p>Follow these Physical and Digital platforms to buy their music.</p>
         <div class="guide-grid">
             <div class="guide-item">
-                <a href="https://vtaehyungshop.carrd.co/" target="_blank">
-                    <img src="{{ url_for('static', filename='images/guide/buying_tae.webp') }}" alt="Taehyung Buying Guide">
+                <a href="{{ url_for('support.shop_guide', artist_slug='tae') }}">
+                    <img src="{{ url_for('static', filename='images/guide/buying_tae.webp') }}" alt="Taehyung Shop Guide">
                 </a>
             </div>
 
             <div class="guide-item">
-                <a href="https://jungkookshop.carrd.co/" target="_blank">
-                    <img src="{{ url_for('static', filename='images/guide/buying_koo.webp') }}" alt="Jung Kook Buying Guide">
+                <a href="{{ url_for('support.shop_guide', artist_slug='koo') }}">
+                    <img src="{{ url_for('static', filename='images/guide/buying_koo.webp') }}" alt="Jungkook Shop Guide">
                 </a>
             </div>
         </div>

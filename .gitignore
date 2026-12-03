@@ -8,3 +8,7 @@ __pycache__/
 *.pyd
 *_files/
 .DS_Store
+git_update.log
+test.py
+demo.html
+demo.css

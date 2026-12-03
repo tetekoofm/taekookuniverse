@@ -3,8 +3,17 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
 {% endblock %}
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XV96ZR6K10');
+</script>
+
 {% block content %}
-{% set artist_image = 'images/guide/buying_tae.webp' if artist == 'Taehyung' else 'images/guide/buying_koo.webp' %}
+{% set artist_image = 'images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp' %}
 
 <div class="fan-guide-page shop-guide-page">
     <a href="{{ url_for('support.buying') }}" class="shop-back-link">
@@ -26,8 +35,8 @@
         {% if releases %}
             {% for release in releases %}
                 {% set release_title = release.release_title %}
-                {% set release_items = buying_guides | selectattr('release_title', 'equalto', release_title) | list %}
-                {% set formats = release_items | map(attribute='purchase_format') | reject('none') | reject('equalto', '') | unique | list %}
+                {% set first_release_date = release.release_date %}
+                {% set formats = [] %}
 
                 <a href="{{ url_for('support.shop_release', artist_slug=artist_slug, release_title=release_title) }}"
                    class="shop-release-card">
@@ -50,9 +59,9 @@
 
                         <h2>{{ release_title }}</h2>
 
-                        {% if release.release_date %}
+                        {% if first_release_date %}
                             <p class="shop-release-date">
-                                {{ release.release_date.strftime('%B %d, %Y') }}
+                                {{ first_release_date.strftime('%B %d, %Y') }}
                             </p>
                         {% endif %}
 
@@ -74,5 +83,9 @@
             <p class="fan-guide-empty">Purchase links will be added soon. Please check back!</p>
         {% endif %}
     </section>
+    <!-- PAGE NOTE -->
+    <p class="shop-page-note">
+        Note: Information is subject to change based on availability. Historical records and updates are still in progress.
+    </p>
 </div>
 {% endblock %}

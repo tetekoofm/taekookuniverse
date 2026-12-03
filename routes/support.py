@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, abort
 from models import Banner, Fanbase, Discography, Vote, Radio, Promotion, Event, BuyingGuide, VotingGuide
 from helpers import get_page_music, get_banners
 from flask import abort
+from datetime import date
 support_bp = Blueprint("support", __name__)
 
 ARTISTS = {
@@ -18,25 +19,32 @@ def shop_guide(artist_slug):
     buying_guides = BuyingGuide.query.filter_by(
         artist=artist,
         active=True
-    ).order_by(
-        BuyingGuide.release_date.desc(),
-        BuyingGuide.release_title.asc(),
-        BuyingGuide.display_order.asc()
     ).all()
 
-    releases = []
-    seen_releases = set()
+    release_map = {}
 
     for item in buying_guides:
-        if item.release_title not in seen_releases:
-            releases.append(item)
-            seen_releases.add(item.release_title)
+        if item.release_title not in release_map:
+            release_map[item.release_title] = item
+        elif item.release_date:
+            current_date = release_map[item.release_title].release_date
+
+            if not current_date or item.release_date < current_date:
+                release_map[item.release_title] = item
+
+    releases = sorted(
+        release_map.values(),
+        key=lambda item: item.release_date or date.min,
+        reverse=True
+    )
 
     return render_template(
         'shop_guide.html',
         artist=artist,
         artist_slug=artist_slug,
-        releases=releases
+        releases=releases,
+        buying_guides=buying_guides,
+        today=date.today()
     )
 
 @support_bp.route('/guides/<artist_slug>-shop/<path:release_title>')
@@ -66,9 +74,10 @@ def shop_release(artist_slug, release_title):
         artist_slug=artist_slug,
         release_title=release_title,
         buying_guides=buying_guides,
-        store_groups=store_groups
+        store_groups=store_groups,
+        today=date.today()
     )
-    
+
 @support_bp.route('/guides/<artist_slug>-vote')
 def vote_guide(artist_slug):
     artist = ARTISTS.get(artist_slug)

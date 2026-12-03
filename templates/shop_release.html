@@ -3,17 +3,24 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
 {% endblock %}
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XV96ZR6K10');
+</script>
+
 {% block content %}
-{% set artist_image = 'images/guide/buying_tae.webp' if artist == 'Taehyung' else 'images/guide/buying_koo.webp' %}
-{% set release = buying_guides[0] %}
+{% set artist_image = 'images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp' %}
+{% set dated_items = buying_guides | selectattr('release_date') | sort(attribute='release_date') %}
+{% set release = dated_items[0] if dated_items else buying_guides[0] %}
 
 <div class="fan-guide-page shop-guide-page shop-release-detail-page">
-
     <a href="{{ url_for('support.shop_guide', artist_slug=artist_slug) }}" class="shop-back-link">
         <span>←</span> Back to {{ artist }} Buying Guide
     </a>
-
-    <!-- COMPACT ARTIST HERO -->
     <section class="fan-guide-hero shop-release-hero">
         <div class="fan-guide-hero-image">
             <img src="{{ url_for('static', filename=artist_image) }}" alt="{{ artist }}">
@@ -25,10 +32,7 @@
             <p>Find the right outlets to buy his albums, singles, vinyl and digital music.</p>
         </div>
     </section>
-
-    <!-- RELEASE DETAILS -->
     <section class="shop-release-detail-header">
-
         <div class="shop-release-detail-cover">
             {% if release.cover_image %}
                 <img src="{{ url_for('static', filename='images/songs/' ~ release.cover_image) }}"
@@ -40,33 +44,25 @@
                 </div>
             {% endif %}
         </div>
-
         <div class="shop-release-detail-info">
-
             {% if release.release_type %}
                 <span class="shop-release-type">{{ release.release_type }}</span>
             {% endif %}
-
             <h2>{{ release_title }}</h2>
-
             {% if release.release_date %}
                 <div class="shop-release-detail-meta">
                     <span class="shop-release-meta-label">Release Date</span>
                     <span>{{ release.release_date.strftime('%B %d, %Y') }}</span>
                 </div>
             {% endif %}
-
-            {% if release.preorder_date %}
+            {% if release.preorder_date and release.preorder_date >= today %}
                 <div class="shop-release-detail-meta">
                     <span class="shop-release-meta-label">Pre-order Date</span>
                     <span>{{ release.preorder_date.strftime('%B %d, %Y') }}</span>
                 </div>
             {% endif %}
-
         </div>
     </section>
-
-    <!-- PURCHASE LINKS -->
     <section class="shop-release-content">
         <div class="shop-purchase-groups">
             {% for store_name, group_items in store_groups.items() %}
@@ -91,5 +87,9 @@
             {% endfor %}
         </div>
     </section>
+    <!-- PAGE NOTE -->
+    <p class="shop-page-note">
+        Note: Information is subject to change based on availability. Historical records and updates are still in progress.
+    </p>
 </div>
 {% endblock %}

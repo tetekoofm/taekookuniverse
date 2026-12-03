@@ -1,19 +1,50 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
 
+/* =========================================
+   BASE + CENTRAL COLOR PALETTE
+   EDIT THESE COLORS TO UPDATE THE ENTIRE PAGE
+========================================= */
+
 .shop-guide-page {
+    /* PAGE COLORS */
     --shop-bg: #07070b;
     --shop-card: #12101a;
-    --shop-purple: #a855f7;
-    --shop-purple-dark: #6a0dad;
-    --shop-green: #0fff50;
-    --shop-gold: #d4af37;
-    --shop-gold-light: #f5d879;
     --shop-text: #f7f4fa;
     --shop-muted: #aaa5b3;
+
+    /* JUNGKOOK PALETTE */
+    --shop-purple: #a855f7;
+    --shop-purple-dark: #6a0dad;
+    --shop-purple-light: #c084fc;
+    --shop-gold: #d4af37;
+    --shop-gold-dark: #a88725;
+    --shop-gold-light: #f5d879;
+
+    /* TAEHYUNG PALETTE - MUTED GREEN + RED */
+    --shop-green: #2f8f5b;
+    --shop-green-dark: #145a36;
+    --shop-green-light: #79c99a;
+    --shop-red: #d62828;
+    --shop-red-dark: #8f1d1d;
+    --shop-red-light: #ff4d5e;
+
     --shop-transition: 0.35s ease;
     --shop-font-heading: 'Cinzel', serif;
     --shop-font-body: 'Fira Sans', sans-serif;
+
+    /* DEFAULT THEME: JUNGKOOK */
+    --artist-primary: var(--shop-purple);
+    --artist-primary-dark: var(--shop-purple-dark);
+    --artist-primary-light: var(--shop-purple-light);
+    --artist-primary-rgb: 168 85 247;
+    --artist-primary-dark-rgb: 106 13 173;
+    --artist-secondary: var(--shop-gold);
+    --artist-secondary-dark: var(--shop-gold-dark);
+    --artist-secondary-light: var(--shop-gold-light);
+    --artist-secondary-rgb: 212 175 55;
+    --artist-glow: rgb(var(--artist-primary-rgb) / 0.24);
+    --artist-glow-secondary: rgb(var(--artist-secondary-rgb) / 0.12);
+
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -23,24 +54,26 @@
     overflow: hidden;
     color: var(--shop-text);
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(106, 13, 173, 0.16), transparent 42%),
-        radial-gradient(ellipse at 100% 65%, rgba(15, 255, 80, 0.025), transparent 35%),
+        radial-gradient(ellipse at 50% 0%, rgb(var(--artist-primary-rgb) / 0.12), transparent 42%),
+        radial-gradient(ellipse at 8% 58%, rgb(var(--artist-primary-rgb) / 0.035), transparent 42%),
+        radial-gradient(ellipse at 100% 65%, rgb(var(--artist-primary-rgb) / 0.025), transparent 35%),
         var(--shop-bg);
     font-family: var(--shop-font-body);
 }
 
-/* =========================================
-   ARTIST ACCENTS
-========================================= */
-
+/* TAEHYUNG THEME: GREEN REPLACES PURPLE, RED REPLACES GOLD */
 .shop-guide-page:has(img[src*="buying_tae"]) {
-    --artist-accent: #d62828;
-    --artist-glow: rgba(214, 40, 40, 0.2);
-}
-
-.shop-guide-page:has(img[src*="buying_koo"]) {
-    --artist-accent: #a855f7;
-    --artist-glow: rgba(168, 85, 247, 0.24);
+    --artist-primary: var(--shop-green);
+    --artist-primary-dark: var(--shop-green-dark);
+    --artist-primary-light: var(--shop-green-light);
+    --artist-primary-rgb: 47 143 91;
+    --artist-primary-dark-rgb: 20 90 54;
+    --artist-secondary: var(--shop-red);
+    --artist-secondary-dark: var(--shop-red-dark);
+    --artist-secondary-light: var(--shop-red-light);
+    --artist-secondary-rgb: 214 40 40;
+    --artist-glow: rgb(var(--artist-primary-rgb) / 0.12);
+    --artist-glow-secondary: rgb(var(--artist-secondary-rgb) / 0.08);
 }
 
 /* =========================================
@@ -53,15 +86,15 @@
     display: inline-flex;
     align-items: center;
     gap: 11px;
-    margin: 0 0 20px clamp(20px, 7%, 100px);
+    margin: 0 0 20px clamp(15px, 5%, 75px);
     padding: 12px 18px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.6px;
     text-decoration: none;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.025));
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: linear-gradient(135deg, rgb(var(--artist-secondary-rgb) / 0.1), rgb(var(--artist-secondary-rgb) / 0.025));
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.3);
     border-radius: 3px;
     transition: all var(--shop-transition);
 }
@@ -74,9 +107,9 @@
 
 .shop-guide-page .shop-back-link:hover {
     color: #fff;
-    background: rgba(212, 175, 55, 0.15);
-    border-color: var(--shop-gold);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+    background: rgb(var(--artist-secondary-rgb) / 0.15);
+    border-color: var(--artist-secondary);
+    box-shadow: 0 0 20px rgb(var(--artist-secondary-rgb) / 0.12);
 }
 
 .shop-guide-page .shop-back-link:hover span {
@@ -84,7 +117,7 @@
 }
 
 .shop-guide-page .shop-back-link:focus-visible {
-    outline: 2px solid var(--shop-green);
+    outline: 2px solid var(--artist-primary);
     outline-offset: 4px;
 }
 
@@ -104,11 +137,11 @@
     overflow: hidden;
     isolation: isolate;
     background:
-        radial-gradient(ellipse at 17% 50%, var(--artist-glow, rgba(106, 13, 173, 0.25)), transparent 45%),
-        radial-gradient(ellipse at 85% 10%, rgba(212, 175, 55, 0.07), transparent 35%),
+        radial-gradient(ellipse at 17% 50%, var(--artist-glow, rgb(var(--artist-primary-dark-rgb) / 0.25)), transparent 45%),
+        radial-gradient(ellipse at 85% 10%, rgb(var(--artist-secondary-rgb) / 0.07), transparent 35%),
         linear-gradient(115deg, #15101d 0%, #0b0911 52%, #08080d 100%);
-    border-top: 1px solid rgba(212, 175, 55, 0.18);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    border-top: 1px solid rgb(var(--artist-secondary-rgb) / 0.18);
+    border-bottom: 1px solid rgb(var(--artist-secondary-rgb) / 0.2);
 }
 
 .shop-guide-page .fan-guide-hero::before {
@@ -143,11 +176,11 @@
     max-width: 320px;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.55);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.55);
     border-radius: 3px;
     box-shadow:
         0 0 0 7px rgba(255, 255, 255, 0.018),
-        0 0 45px var(--artist-glow, rgba(106, 13, 173, 0.24)),
+        0 0 45px var(--artist-glow, rgb(var(--artist-primary-dark-rgb) / 0.24)),
         0 25px 65px rgba(0, 0, 0, 0.65);
 }
 
@@ -197,29 +230,34 @@
     font-weight: 600;
     line-height: 0.95;
     letter-spacing: -3px;
-    text-shadow: 0 5px 35px var(--artist-glow, rgba(168, 85, 247, 0.25));
+    text-shadow: 0 5px 35px var(--artist-glow, rgb(var(--artist-primary-rgb) / 0.25));
 }
 
 .shop-guide-page .fan-guide-hero-content h2 {
     display: inline-block;
     margin: 23px 0 20px;
     padding: 9px 0 9px 17px;
-    color: var(--shop-gold-light);
     font-family: var(--shop-font-heading);
     font-size: clamp(1.2rem, 2.4vw, 1.65rem);
     font-weight: 500;
     letter-spacing: 5px;
     text-transform: uppercase;
-    border-left: 2px solid var(--shop-gold);
+    color: var(--artist-secondary-light);
+    border-left: 2px solid var(--artist-secondary);
 }
 
 .shop-guide-page .fan-guide-hero-content p {
-    max-width: 750px;
+    max-width: 350px;
     margin: 0;
     color: #c2bdc9;
-    font-size: 1.08rem;
+    font-size: 1.2rem;
     font-weight: 400;
     line-height: 1.9;
+}
+
+.shop-guide-page .fan-guide-hero-image,
+.shop-guide-page .fan-guide-hero-content {
+    transform: translateX(-6vw);
 }
 
 /* =========================================
@@ -258,9 +296,9 @@
     height: 52px;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.55);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.55);
     border-radius: 50%;
-    box-shadow: 0 0 18px var(--artist-glow, rgba(168, 85, 247, 0.2));
+    box-shadow: 0 0 18px var(--artist-glow, rgb(var(--artist-primary-rgb) / 0.2));
 }
 
 .shop-guide-page.shop-release-detail-page .shop-release-hero .fan-guide-hero-image::before {
@@ -292,7 +330,7 @@
     display: block;
     margin: 3px 0 0;
     padding: 0;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-size: 0.78rem;
     line-height: 1.4;
     letter-spacing: 1.5px;
@@ -314,6 +352,14 @@
     width: min(1450px, calc(100% - 100px));
     gap: 18px;
     margin: 38px auto;
+    justify-items: stretch;
+}
+
+.shop-guide-page .shop-release-list > .shop-release-card:first-child:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 75%;
+    box-sizing: border-box;
 }
 
 .shop-guide-page .shop-release-card {
@@ -328,10 +374,10 @@
     color: var(--shop-text);
     text-decoration: none;
     background:
-        linear-gradient(90deg, var(--shop-purple-dark), var(--shop-gold), transparent 90%) top 0 left 0 / 100% 2px no-repeat,
-        radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.13), transparent 48%),
+        linear-gradient(90deg, var(--artist-primary-dark), var(--artist-secondary), transparent 90%) top 0 left 0 / 100% 2px no-repeat,
+        radial-gradient(ellipse at 100% 0%, rgb(var(--artist-primary-rgb) / 0.13), transparent 48%),
         linear-gradient(145deg, #17131f, #100e16 58%, #0c0b11);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.2);
     border-radius: 5px;
     box-shadow:
         0 12px 30px rgba(0, 0, 0, 0.3),
@@ -355,23 +401,22 @@
     height: 110px;
     z-index: 0;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.09), transparent 70%);
+    background: radial-gradient(circle, rgb(var(--artist-primary-rgb) / 0.09), transparent 70%);
 }
 
 .shop-guide-page .shop-release-card:hover {
     transform: translateY(-3px);
     color: #fff;
-    border-color: rgba(212, 175, 55, 0.48);
+    border-color: rgb(var(--artist-secondary-rgb) / 0.48);
     box-shadow:
         0 18px 38px rgba(0, 0, 0, 0.45),
-        0 0 22px rgba(106, 13, 173, 0.12);
+        0 0 22px rgb(var(--artist-primary-dark-rgb) / 0.12);
 }
 
 .shop-guide-page .shop-release-card:focus-visible {
-    outline: 2px solid var(--shop-green);
+    outline: 2px solid var(--artist-primary);
     outline-offset: 4px;
 }
-
 
 .shop-guide-page .shop-release-cover {
     position: relative;
@@ -381,11 +426,11 @@
     height: 80px;
     overflow: hidden;
     background: #171020;
-    border: 1px solid rgba(212, 175, 55, 0.4);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.4);
     border-radius: 5px;
     box-shadow:
         0 5px 16px rgba(0, 0, 0, 0.4),
-        0 0 15px var(--artist-glow, rgba(168, 85, 247, 0.12));
+        0 0 15px var(--artist-glow, rgb(var(--artist-primary-rgb) / 0.12));
 }
 
 .shop-guide-page .shop-release-cover img {
@@ -410,13 +455,13 @@
     width: 100%;
     height: 100%;
     padding: 5px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-family: var(--shop-font-heading);
     font-size: 0.65rem;
     letter-spacing: 1px;
     text-align: center;
     background:
-        radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.2), transparent 65%),
+        radial-gradient(circle at 50% 40%, rgb(var(--artist-primary-rgb) / 0.2), transparent 65%),
         linear-gradient(145deg, #21172d, #0a0910);
 }
 
@@ -440,7 +485,7 @@
 .shop-guide-page .shop-release-type {
     display: inline-block;
     margin: 0 0 5px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-family: var(--shop-font-body);
     font-size: 0.76rem;
     font-weight: 700;
@@ -490,8 +535,8 @@
     letter-spacing: 0.5px;
     line-height: 1.3;
     text-transform: uppercase;
-    background: rgba(168, 85, 247, 0.09);
-    border: 1px solid rgba(168, 85, 247, 0.2);
+    background: rgb(var(--artist-primary-rgb) / 0.09);
+    border: 1px solid rgb(var(--artist-primary-rgb) / 0.2);
     border-radius: 2px;
 }
 
@@ -508,18 +553,18 @@
     width: 30px;
     height: 30px;
     margin-left: auto;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-size: 1rem;
-    background: rgba(212, 175, 55, 0.09);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgb(var(--artist-secondary-rgb) / 0.09);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.2);
     border-radius: 50%;
     transition: all var(--shop-transition);
 }
 
 .shop-guide-page .shop-release-card:hover .shop-release-card-arrow {
     color: #08080d;
-    background: var(--shop-gold-light);
-    border-color: var(--shop-gold-light);
+    background: var(--artist-secondary-light);
+    border-color: var(--artist-secondary-light);
     transform: translate(2px, -2px);
 }
 
@@ -540,8 +585,8 @@
     background:
         radial-gradient(
             ellipse at 50% 45%,
-            rgba(168, 85, 247, 0.16) 0%,
-            rgba(106, 13, 173, 0.07) 40%,
+            rgb(var(--artist-primary-rgb) / 0.16) 0%,
+            rgb(var(--artist-primary-dark-rgb) / 0.07) 40%,
             transparent 75%
         );
     border: none;
@@ -550,15 +595,24 @@
 }
 
 .shop-guide-page .shop-release-detail-cover {
+    position: relative;
     width: 135px;
     aspect-ratio: 1 / 1;
-    overflow: hidden;
+    overflow: visible;
     border-radius: 4px;
     background: #111;
-    border: 1px solid rgba(212, 175, 55, 0.45);
+    /* border: 1px solid var(--artist-secondary); */
+    padding: 3px;
     box-shadow:
         0 8px 25px rgba(0, 0, 0, 0.4),
-        0 0 20px var(--artist-glow, rgba(168, 85, 247, 0.12));
+        0 0 20px var(--artist-glow, rgb(var(--artist-primary-rgb) / 0.12));
+}
+
+.shop-guide-page .shop-release-detail-cover::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
 }
 
 .shop-guide-page .shop-release-detail-cover img {
@@ -566,6 +620,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 2px;
 }
 
 .shop-guide-page .shop-release-detail-info {
@@ -591,8 +646,8 @@
     line-height: 1.3;
     letter-spacing: 0.5px;
     text-shadow:
-        0 0 12px rgba(168, 85, 247, 0.35),
-        0 0 28px rgba(212, 175, 55, 0.12);
+        0 0 12px rgb(var(--artist-primary-rgb) / 0.35),
+        0 0 28px rgb(var(--artist-secondary-rgb) / 0.12);
     border: 0;
     background: none;
     box-shadow: none;
@@ -612,7 +667,7 @@
 .shop-guide-page .shop-release-meta-label {
     display: block;
     margin-bottom: 4px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -633,8 +688,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 20px;
-    width: 100%;
+    width: 80%;
     margin: 25px auto 40px;
+}
+
+.shop-guide-page .shop-purchase-groups > .shop-link-group:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 75%;
 }
 
 .shop-guide-page .shop-link-group {
@@ -642,9 +703,9 @@
     min-width: 0;
     padding: 20px;
     background:
-        radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.1), transparent 48%),
+        radial-gradient(ellipse at 100% 0%, rgb(var(--artist-primary-rgb) / 0.1), transparent 48%),
         linear-gradient(145deg, #17131f, #100e16 58%, #0c0b11);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.2);
     border-radius: 5px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     box-sizing: border-box;
@@ -657,7 +718,7 @@
     align-items: center;
     gap: 10px;
     margin: 0 0 14px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-family: var(--shop-font-body);
     font-size: 0.95rem;
     font-weight: 700;
@@ -672,9 +733,9 @@
     width: 7px;
     height: 7px;
     flex-shrink: 0;
-    background: var(--shop-purple);
+    background: var(--artist-primary);
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.75);
+    box-shadow: 0 0 10px rgb(var(--artist-primary-rgb) / 0.75);
 }
 
 .shop-guide-page .shop-link-group h3::after {
@@ -683,7 +744,7 @@
     flex: 1 1 0;
     min-width: 0;
     height: 1px;
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), transparent);
+    background: linear-gradient(90deg, rgb(var(--artist-primary-rgb) / 0.3), transparent);
 }
 
 /* =========================================
@@ -727,7 +788,7 @@
     left: 0;
     width: 2px;
     height: 100%;
-    background: var(--shop-purple);
+    background: var(--artist-primary);
     transform: scaleY(0);
     transform-origin: bottom;
     transition: transform var(--shop-transition);
@@ -735,9 +796,9 @@
 
 .shop-guide-page .shop-purchase-link:hover {
     color: #fff;
-    background: linear-gradient(100deg, rgba(168, 85, 247, 0.16), rgba(168, 85, 247, 0.045));
-    border-color: rgba(168, 85, 247, 0.48);
-    box-shadow: 0 5px 18px rgba(106, 13, 173, 0.12);
+    background: linear-gradient(100deg, rgb(var(--artist-primary-rgb) / 0.16), rgb(var(--artist-primary-rgb) / 0.045));
+    border-color: rgb(var(--artist-primary-rgb) / 0.48);
+    box-shadow: 0 5px 18px rgb(var(--artist-primary-dark-rgb) / 0.12);
     transform: translateX(3px);
 }
 
@@ -746,7 +807,7 @@
 }
 
 .shop-guide-page .shop-purchase-link:focus-visible {
-    outline: 2px solid var(--shop-green);
+    outline: 2px solid var(--artist-primary);
     outline-offset: 3px;
 }
 
@@ -776,19 +837,19 @@
     flex-shrink: 0;
     width: 25px;
     height: 25px;
-    color: var(--shop-gold-light);
+    color: var(--artist-secondary-light);
     font-size: 1rem;
     font-weight: 700;
-    background: rgba(212, 175, 55, 0.09);
-    border: 1px solid rgba(212, 175, 55, 0.16);
+    background: rgb(var(--artist-secondary-rgb) / 0.09);
+    border: 1px solid rgb(var(--artist-secondary-rgb) / 0.16);
     border-radius: 50%;
     transition: all var(--shop-transition);
 }
 
 .shop-guide-page .shop-purchase-link:hover .fan-guide-link-arrow {
     color: #08080d;
-    background: var(--shop-gold-light);
-    border-color: var(--shop-gold-light);
+    background: var(--artist-secondary-light);
+    border-color: var(--artist-secondary-light);
     transform: translate(2px, -2px);
 }
 
@@ -806,12 +867,236 @@
     line-height: 1.8;
     text-align: center;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.12), transparent 65%),
+        radial-gradient(ellipse at 50% 0%, rgb(var(--artist-primary-rgb) / 0.12), transparent 65%),
         linear-gradient(145deg, #17131f, #0d0b13);
-    border: 1px dashed rgba(212, 175, 55, 0.25);
+    border: 1px dashed rgb(var(--artist-secondary-rgb) / 0.25);
     border-radius: 5px;
 }
 
+.shop-page-note {
+    text-align: center;
+    font-size: 1rem;
+    color: #999;
+    margin-top: 75px;
+    padding: 15px 10px;
+}
+
+/* =========================================
+   TABLET PORTRAIT
+   768px - 1024px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+
+    .shop-guide-page .shop-back-link {
+        margin: 0 0 20px clamp(15px, 3%, 75px);
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 30px 25px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-image {
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: 180px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content {
+        box-sizing: border-box;
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content h1 {
+        font-size: clamp(2.8rem, 6vw, 3.2rem);
+        line-height: 1.05;
+        letter-spacing: -1px;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content h2 {
+        margin: 18px 0;
+        padding: 0 0 10px;
+        border-left: 0;
+        border-bottom: 2px solid var(--artist-secondary);
+        font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+        letter-spacing: 3px;
+        line-height: 1.4;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content p {
+        max-width: 400px;
+        margin: 0 auto;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .shop-guide-page .fan-guide-hero-image,
+    .shop-guide-page .fan-guide-hero-content {
+        transform: none;
+    }
+
+    /* CENTER A SINGLE RELEASE CARD */
+    .shop-guide-page.shop-release-detail-page .shop-purchase-groups {
+        justify-items: stretch;
+    }
+    
+    .shop-guide-page.shop-release-detail-page .shop-purchase-groups > .shop-link-group:only-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 65%;
+        box-sizing: border-box;
+    }
+
+    /* COMPACT ARTIST HEADER */
+    .shop-guide-page.shop-release-detail-page .shop-release-hero {
+        top: 15px;
+        right: 25px;
+        gap: 10px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-hero .fan-guide-hero-image {
+        flex: 0 0 46px;
+        width: 46px;
+        max-width: 46px;
+        height: 46px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-hero .fan-guide-hero-content {
+        max-width: 180px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-hero .fan-guide-hero-content h1 {
+        font-size: 1.05rem;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-hero .fan-guide-hero-content h2 {
+        font-size: 0.7rem;
+    }
+
+    /* RELEASE DETAIL HEADER */
+    .shop-guide-page.shop-release-detail-page .shop-release-detail-header {
+        width: min(550px, calc(100% - 50px));
+        margin: 65px auto 35px;
+        padding: 25px 20px;
+        gap: 13px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-detail-cover {
+        width: 125px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-release-detail-info h2 {
+        font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+    }
+
+    .shop-guide-page .shop-release-list:has(> .shop-release-card:only-child) {
+        grid-template-columns: 1fr;
+    }
+    
+    .shop-guide-page .shop-release-list > .shop-release-card:only-child {
+        width: 75%;
+        justify-self: center;
+    }
+
+    /* PURCHASE CONTENT */
+    .shop-guide-page.shop-release-detail-page .shop-release-content {
+        width: calc(100% - 60px);
+        margin: 25px auto 35px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-purchase-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-link-group {
+        padding: 16px;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-link-group h3 {
+        font-size: 0.85rem;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-purchase-link {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: 0.9rem;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-purchase-link .shop-purchase-meta {
+        font-size: 0.75rem;
+    }
+
+}
+
+/* =========================================
+   TABLET LANDSCAPE
+   768px - 1366px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+
+    /* MAIN SHOP GUIDE HERO */
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 35px 45px 35px 105px;
+        gap: 35px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-image {
+        flex: 0 0 auto;
+        width: 220px;
+        max-width: 35%;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content {
+        flex: 0 1 550px;
+        max-width: 550px;
+        text-align: left;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content h1 {
+        font-size: clamp(2.5rem, 4vw, 3.2rem);
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content h2 {
+        font-size: 1.1rem;
+    }
+
+    .shop-guide-page:not(.shop-release-detail-page) .fan-guide-hero-content p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .shop-guide-page.shop-release-detail-page .shop-purchase-groups > .shop-link-group:only-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 75%;
+        box-sizing: border-box;
+    }
+
+}
 /* =========================================
    REDUCED MOTION
 ========================================= */
