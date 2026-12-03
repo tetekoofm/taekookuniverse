@@ -5,13 +5,14 @@
 {% endblock %}
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://googletagmanager.com"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XV96ZR6K10"></script>
 <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XV96ZR6K10');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XV96ZR6K10');
 </script>
+
 {% include "components/audio_control.html" %}
 {% block content %}
 {% set artist_image = 'images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp' %}
