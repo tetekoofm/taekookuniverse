@@ -1,6 +1,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
 {% endblock %}
 
 <!-- Google tag (gtag.js) -->
@@ -11,7 +12,7 @@
     gtag('js', new Date());
     gtag('config', 'G-XV96ZR6K10');
 </script>
-
+{% include "components/audio_control.html" %}
 {% block content %}
 {% set artist_image = 'images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp' %}
 
