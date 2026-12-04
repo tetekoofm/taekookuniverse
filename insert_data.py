@@ -4,6 +4,7 @@ from models import Vote, Radio, Fanbase, Project, Event, Promotion, BrandAmbassa
 from app import app
 from datetime import datetime, time
 
+
 def insert_data_from_excel():
     excel_file = 'taekook_universe.xlsx'
 
@@ -605,18 +606,27 @@ def insert_data_from_excel():
         voting_guides_df = pd.read_excel(excel_file, sheet_name="Voting Guide")
         for _, row in voting_guides_df.iterrows():
             existing = VotingGuide.query.filter_by(
-                artist=row['artist'],
-                category=row['category'],
                 platform_name=row['platform_name']
             ).first()
             if not existing:
                 voting_guide = VotingGuide(
-                    artist=row['artist'],
-                    category=row['category'],
                     platform_name=row['platform_name'],
-                    url=row['url'],
-                    display_order=row['display_order'],
-                    active=row['active']
+                    category=row['category'],
+                    description=row.get('description'),
+                    website_url=row.get('website_url'),
+                    android_url=row.get('android_url'),
+                    ios_url=row.get('ios_url'),
+                    voting_currency=row.get('voting_currency'),
+                    voting_method=row.get('voting_method'),
+                    how_to_earn_votes=row.get('how_to_earn_votes'),
+                    voting_instructions=row.get('voting_instructions'),
+                    voting_rules=row.get('voting_rules'),
+                    tutorial_links=row.get('tutorial_links'),
+                    image=row.get('image'),
+                    display_order=row.get('display_order', 1),
+                    last_verified=pd.to_datetime(row.get('last_verified'), errors='coerce').date()
+                        if pd.notna(row.get('last_verified')) else None,
+                    active=row.get('active', True)
                 )
                 db.session.add(voting_guide)
         db.session.commit()

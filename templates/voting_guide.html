@@ -1,0 +1,280 @@
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/voting_guide.css') }}">
+{% endblock %}
+
+{% block title %}Voting Platforms | TaeKook Universe{% endblock %}
+
+{% block content %}
+<div class="voting-platform-page" id="votingTop">
+
+    <a href="{{ url_for('support.voting') }}" class="voting-back-link">
+        <span>←</span> Back to Voting Guide
+    </a>
+
+    <section class="voting-directory-header">
+        <div class="voting-directory-title">
+            <span>TKU RESOURCE DIRECTORY</span>
+            <h1>Voting Platforms</h1>
+        </div>
+
+        <div class="voting-directory-count">
+            <strong>{{ voting_guides|length }}</strong>
+            <span>PLATFORMS</span>
+        </div>
+    </section>
+
+    <section class="voting-platform-directory">
+
+        <div class="voting-search-wrap">
+            <span class="voting-search-icon" aria-hidden="true">⌕</span>
+            <input
+                type="search"
+                id="votingSearch"
+                placeholder="Find a voting platform..."
+                aria-label="Search voting platforms"
+            >
+        </div>
+
+        <div class="voting-category-filters">
+            <button
+                type="button"
+                class="voting-filter-btn active"
+                data-category="all"
+            >
+                All Platforms
+            </button>
+
+            {% for category in category_groups.keys() %}
+                <button
+                    type="button"
+                    class="voting-filter-btn"
+                    data-category="{{ category|lower }}"
+                >
+                    {{ category }}
+                </button>
+            {% endfor %}
+        </div>
+
+        <div class="voting-platform-grid" id="votingPlatformGrid">
+
+            {% for guide in voting_guides %}
+                <a
+                    href="#voting-platform-{{ loop.index }}"
+                    class="voting-platform-card"
+                    data-category="{{ guide.category|lower }}"
+                    data-search="{{ (guide.platform_name ~ ' ' ~ guide.category ~ ' ' ~ (guide.description or ''))|lower }}"
+                >
+                    <div class="voting-card-image">
+                        {% if guide.image %}
+                            <img
+                                src="{{ url_for('static', filename='images/voting/' ~ guide.image) }}"
+                                alt="{{ guide.platform_name }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <div class="voting-card-placeholder">
+                                <span>{{ guide.platform_name }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="voting-card-content">
+                        <span class="voting-card-category">
+                            {{ guide.category }}
+                        </span>
+
+                        <h3>{{ guide.platform_name }}</h3>
+
+                        {% if guide.description %}
+                            <p>{{ guide.description }}</p>
+                        {% else %}
+                            <p>Platform information will be added soon.</p>
+                        {% endif %}
+
+                        <span class="voting-card-link">
+                            Explore Platform <span>↗</span>
+                        </span>
+                    </div>
+                </a>
+            {% else %}
+                <p class="voting-no-results">
+                    Voting platform information will be added soon.
+                </p>
+            {% endfor %}
+
+        </div>
+
+        <p id="votingNoResults" class="voting-no-results" hidden>
+            No voting platforms found. Try another search.
+        </p>
+
+    </section>
+
+    {% if voting_guides %}
+        <section class="voting-platform-details" id="votingPlatformDetails">
+
+            {% for guide in voting_guides %}
+                <article
+                    class="voting-detail-card"
+                    id="voting-platform-{{ loop.index }}"
+                    data-category="{{ guide.category|lower }}"
+                    data-search="{{ (guide.platform_name ~ ' ' ~ guide.category ~ ' ' ~ (guide.description or ''))|lower }}"
+                >
+
+                    <div class="voting-detail-header">
+                        <span class="voting-card-category">
+                            {{ guide.category }}
+                        </span>
+
+                        <h2>{{ guide.platform_name }}</h2>
+
+                        {% if guide.description %}
+                            <p>{{ guide.description }}</p>
+                        {% endif %}
+                    </div>
+
+                    {% if guide.website_url or guide.android_url or guide.ios_url %}
+                        <div class="voting-detail-section">
+                            <h3>Official Platform Links</h3>
+
+                            <div class="voting-platform-links">
+                                {% if guide.website_url %}
+                                    <a href="{{ guide.website_url }}" target="_blank" rel="noopener noreferrer">
+                                        Official Website <span>↗</span>
+                                    </a>
+                                {% endif %}
+
+                                {% if guide.android_url %}
+                                    <a href="{{ guide.android_url }}" target="_blank" rel="noopener noreferrer">
+                                        Android App <span>↗</span>
+                                    </a>
+                                {% endif %}
+
+                                {% if guide.ios_url %}
+                                    <a href="{{ guide.ios_url }}" target="_blank" rel="noopener noreferrer">
+                                        iOS App <span>↗</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.voting_currency %}
+                        <div class="voting-detail-section">
+                            <h3>Voting Currency</h3>
+                            <p>{{ guide.voting_currency }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.voting_method %}
+                        <div class="voting-detail-section">
+                            <h3>How Voting Works</h3>
+                            <p>{{ guide.voting_method }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.how_to_earn_votes %}
+                        <div class="voting-detail-section">
+                            <h3>How to Earn Free Votes</h3>
+                            <p>{{ guide.how_to_earn_votes }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.voting_instructions %}
+                        <div class="voting-detail-section">
+                            <h3>How to Vote</h3>
+                            <div class="voting-detail-text">{{ guide.voting_instructions }}</div>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.voting_rules %}
+                        <div class="voting-detail-section">
+                            <h3>Important Voting Rules</h3>
+                            <div class="voting-detail-text">{{ guide.voting_rules }}</div>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.tutorial_links %}
+                        <div class="voting-detail-section">
+                            <h3>Helpful Tutorials</h3>
+                            <div class="voting-tutorial-links">
+                                {{ guide.tutorial_links|urlize(target='_blank', rel='noopener noreferrer') }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if guide.last_verified %}
+                        <p class="voting-verified-date">
+                            Last verified: {{ guide.last_verified.strftime('%B %d, %Y') }}
+                        </p>
+                    {% endif %}
+
+                    <a href="#votingTop" class="voting-back-to-top">
+                        Back to top ↑
+                    </a>
+
+                </article>
+            {% endfor %}
+
+        </section>
+    {% endif %}
+
+    <p class="voting-page-note">
+        Note: Voting methods, availability, currencies and platform rules may change.
+        Always refer to the official platform for the latest information.
+    </p>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('votingSearch');
+    const filterButtons = document.querySelectorAll('.voting-filter-btn');
+    const cards = document.querySelectorAll('.voting-platform-card');
+    const details = document.querySelectorAll('.voting-detail-card');
+    const noResults = document.getElementById('votingNoResults');
+
+    let activeCategory = 'all';
+
+    function filterPlatforms() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        [...cards, ...details].forEach(item => {
+            const category = item.dataset.category;
+            const searchText = item.dataset.search || '';
+
+            const categoryMatch =
+                activeCategory === 'all' || category === activeCategory;
+
+            const searchMatch = searchText.includes(searchTerm);
+            const visible = categoryMatch && searchMatch;
+
+            item.hidden = !visible;
+
+            if (
+                item.classList.contains('voting-platform-card') &&
+                visible
+            ) {
+                visibleCount++;
+            }
+        });
+
+        noResults.hidden = visibleCount !== 0;
+    }
+
+    searchInput.addEventListener('input', filterPlatforms);
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            activeCategory = this.dataset.category;
+            filterPlatforms();
+        });
+    });
+});
+</script>
+{% endblock %}

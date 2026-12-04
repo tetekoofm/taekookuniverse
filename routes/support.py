@@ -86,24 +86,28 @@ def shop_release(artist_slug, release_title):
         today=date.today()
     )
 
-@support_bp.route('/guides/<artist_slug>-vote')
-def vote_guide(artist_slug):
-    artist = ARTISTS.get(artist_slug)
-    if not artist:
-        abort(404)
-
+@support_bp.route('/guides/voting-platforms')
+def voting_platforms():
     voting_guides = VotingGuide.query.filter_by(
-        artist=artist,
         active=True
     ).order_by(
-        VotingGuide.category,
-        VotingGuide.display_order
+        VotingGuide.display_order.asc(),
+        VotingGuide.platform_name.asc()
     ).all()
 
+    category_groups = {}
+
+    for item in voting_guides:
+        category_groups.setdefault(item.category, []).append(item)
+
+    song_file, song_name = get_page_music('voting-platforms')
+
     return render_template(
-        'vote_guide.html',
-        artist=artist,
-        voting_guides=voting_guides
+        'voting_guide.html',
+        voting_guides=voting_guides,
+        category_groups=category_groups,
+        song_file=song_file,
+        song_name=song_name
     )
 
 @support_bp.route('/guide')

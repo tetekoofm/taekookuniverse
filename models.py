@@ -299,12 +299,22 @@ class BuyingGuide(db.Model):
     def __repr__(self):
         return f"<BuyingGuide {self.artist} - {self.release_title} - {self.store_name}>"
 
+
 class VotingGuide(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    artist = db.Column(db.String(50), nullable=False)
+    platform_name = db.Column(db.String(150), nullable=False, unique=True)
     category = db.Column(db.String(100), nullable=False)
-    platform_name = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text)
-    url = db.Column(db.Text, nullable=False)
+    website_url = db.Column(db.Text)
+    android_url = db.Column(db.Text)
+    ios_url = db.Column(db.Text)
+    voting_currency = db.Column(db.String(150))
+    voting_method = db.Column(db.Text)
+    how_to_earn_votes = db.Column(db.Text)
+    voting_instructions = db.Column(db.Text)
+    voting_rules = db.Column(db.Text)
+    tutorial_links = db.Column(db.Text)
+    image = db.Column(db.String(255))
     display_order = db.Column(db.Integer, default=1)
+    last_verified = db.Column(db.Date)
     active = db.Column(db.Boolean, default=True)

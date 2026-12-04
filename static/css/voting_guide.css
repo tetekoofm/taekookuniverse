@@ -1,0 +1,760 @@
+/* =========================================
+   VOTING PLATFORMS DIRECTORY
+========================================= */
+
+.voting-platform-page {
+    --vote-purple: #6A0DAD;
+    --vote-purple-light: #a855f7;
+    --vote-green: #0FFF50;
+    --vote-gold: #d4af37;
+    --vote-white: #f5f2fa;
+    --vote-muted: #aaa4b5;
+    --vote-panel: rgba(18, 13, 27, 0.92);
+    --vote-border: rgba(168, 85, 247, 0.25);
+
+    width: min(1250px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 25px 0 70px;
+    color: var(--vote-white);
+}
+
+.voting-platform-page *,
+.voting-platform-page *::before,
+.voting-platform-page *::after {
+    box-sizing: border-box;
+}
+
+.voting-platform-page [hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.voting-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 25px;
+    color: var(--vote-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.voting-back-link span {
+    color: var(--vote-green);
+    font-size: 1.15rem;
+    transition: transform 0.25s ease;
+}
+
+.voting-back-link:hover {
+    color: var(--vote-green);
+}
+
+.voting-back-link:hover span {
+    transform: translateX(-4px);
+}
+
+/* =========================================
+   DIRECTORY HEADER
+========================================= */
+
+.voting-directory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+    margin: 10px auto 45px;
+    padding: 30px 40px;
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    background: linear-gradient(
+        100deg,
+        rgba(106, 13, 173, 0.15),
+        rgba(106, 13, 173, 0.04) 55%,
+        transparent 100%
+    );
+}
+
+.voting-directory-title {
+    min-width: 0;
+}
+
+.voting-directory-title > span {
+    display: block;
+    color: var(--vote-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.voting-directory-title h1 {
+    margin: 10px 0 0;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.25;
+}
+
+.voting-directory-count {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 50%;
+    background: rgba(106, 13, 173, 0.13);
+    box-shadow: 0 0 25px rgba(106, 13, 173, 0.12);
+}
+
+.voting-directory-count strong {
+    color: var(--vote-gold);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.voting-directory-count span {
+    margin-top: 5px;
+    color: var(--vote-muted);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.voting-platform-directory {
+    width: 100%;
+}
+
+.voting-search-wrap {
+    position: relative;
+    width: min(600px, 100%);
+    margin: 0 auto 25px;
+}
+
+.voting-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    color: var(--vote-purple-light);
+    font-size: 1.5rem;
+    line-height: 1;
+    transform: translateY(-55%);
+    pointer-events: none;
+}
+
+.voting-search-wrap input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 20px 0 50px;
+    border: 1px solid var(--vote-border);
+    border-radius: 30px;
+    outline: none;
+    background: rgba(15, 11, 22, 0.9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.voting-search-wrap input::placeholder {
+    color: #81798d;
+}
+
+.voting-search-wrap input:focus {
+    border-color: var(--vote-purple-light);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+.voting-category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto 35px;
+}
+
+.voting-filter-btn {
+    padding: 9px 19px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 25px;
+    background: rgba(106, 13, 173, 0.08);
+    color: #c5bdcf;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.voting-filter-btn:hover {
+    border-color: var(--vote-purple-light);
+    color: #fff;
+    background: rgba(106, 13, 173, 0.2);
+}
+
+.voting-filter-btn.active {
+    border-color: var(--vote-green);
+    background: rgba(15, 255, 80, 0.09);
+    color: var(--vote-green);
+    box-shadow: 0 0 12px rgba(15, 255, 80, 0.07);
+}
+
+/* =========================================
+   PLATFORM CARD GRID
+========================================= */
+
+.voting-platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+}
+
+.voting-platform-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--vote-border);
+    border-radius: 14px;
+    background: var(--vote-panel);
+    color: inherit;
+    text-decoration: none;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.voting-platform-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.75);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   PLATFORM CARD IMAGE
+========================================= */
+
+.voting-card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(106, 13, 173, 0.2),
+            rgba(12, 9, 18, 0.95) 75%
+        );
+}
+
+.voting-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.voting-platform-card:hover .voting-card-image img {
+    transform: scale(1.06);
+}
+
+.voting-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    color: var(--vote-gold);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================================
+   PLATFORM CARD CONTENT
+========================================= */
+
+.voting-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.voting-card-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--vote-green);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.voting-card-content h3 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.voting-card-content p {
+    margin: 0 0 20px;
+    color: var(--vote-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.voting-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: var(--vote-gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+.voting-platform-card:hover .voting-card-link {
+    color: var(--vote-green);
+}
+
+.voting-card-link span {
+    font-size: 1rem;
+}
+
+/* =========================================
+   NO RESULTS
+========================================= */
+
+.voting-no-results {
+    width: 100%;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px dashed rgba(168, 85, 247, 0.35);
+    border-radius: 12px;
+    color: var(--vote-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* =========================================
+   PLATFORM DETAILS
+========================================= */
+
+.voting-platform-details {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    margin: 65px auto 0;
+}
+
+.voting-detail-card {
+    width: 100%;
+    padding: 30px 35px;
+    border: 1px solid var(--vote-border);
+    border-left: 3px solid var(--vote-purple-light);
+    border-radius: 12px;
+    background: var(--vote-panel);
+    scroll-margin-top: 30px;
+}
+
+.voting-detail-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.voting-detail-header .voting-card-category {
+    margin-bottom: 9px;
+}
+
+.voting-detail-header h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.voting-detail-header p {
+    max-width: 850px;
+    margin: 0;
+    color: var(--vote-muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+/* =========================================
+   DETAIL SECTIONS
+========================================= */
+
+.voting-detail-section {
+    margin-top: 25px;
+}
+
+.voting-detail-section h3 {
+    margin: 0 0 12px;
+    color: var(--vote-gold);
+    font-family: 'Fira Sans Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.voting-detail-section p,
+.voting-detail-text {
+    margin: 0;
+    color: #c4bdcd;
+    font-size: 0.88rem;
+    line-height: 1.85;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   OFFICIAL PLATFORM LINKS
+========================================= */
+
+.voting-platform-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.voting-platform-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 7px;
+    background: rgba(106, 13, 173, 0.12);
+    color: #e5d8f5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.voting-platform-links a:hover {
+    border-color: var(--vote-green);
+    background: rgba(15, 255, 80, 0.07);
+    color: var(--vote-green);
+}
+
+.voting-platform-links a span {
+    color: var(--vote-gold);
+}
+
+/* =========================================
+   TUTORIAL LINKS
+========================================= */
+
+.voting-tutorial-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: #c4bdcd;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.voting-tutorial-links a {
+    color: var(--vote-purple-light);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.25s ease;
+}
+
+.voting-tutorial-links a:hover {
+    color: var(--vote-green);
+    text-decoration: underline;
+}
+
+/* =========================================
+   VERIFIED DATE AND BACK TO TOP
+========================================= */
+
+.voting-verified-date {
+    margin: 28px 0 0;
+    color: #81798d;
+    font-size: 0.72rem;
+    font-style: italic;
+}
+
+.voting-back-to-top {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--vote-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.voting-back-to-top:hover {
+    color: var(--vote-gold);
+}
+
+/* =========================================
+   PAGE NOTE
+========================================= */
+
+.voting-page-note {
+    max-width: 900px;
+    margin: 40px auto 0;
+    padding: 17px 22px;
+    border-left: 2px solid var(--vote-gold);
+    background: rgba(212, 175, 55, 0.05);
+    color: #a9a1b3;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 950px) {
+    .voting-platform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .voting-directory-header {
+        margin-bottom: 35px;
+        padding: 28px 30px;
+    }
+
+    .voting-detail-card {
+        padding: 26px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+    .voting-platform-page {
+        width: calc(100% - 28px);
+        padding-top: 18px;
+        padding-bottom: 45px;
+    }
+
+    .voting-back-link {
+        margin-bottom: 20px;
+        font-size: 0.78rem;
+    }
+
+    .voting-directory-header {
+        gap: 12px;
+        margin: 5px auto 30px;
+        padding: 22px 15px;
+    }
+
+    .voting-directory-title > span {
+        font-size: 0.58rem;
+        letter-spacing: 2px;
+    }
+
+    .voting-directory-title h1 {
+        margin-top: 8px;
+        font-size: clamp(1.35rem, 6vw, 1.8rem);
+    }
+
+    .voting-directory-count {
+        width: 75px;
+        height: 75px;
+    }
+
+    .voting-directory-count strong {
+        font-size: 1.35rem;
+    }
+
+    .voting-directory-count span {
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    .voting-search-wrap {
+        margin-bottom: 20px;
+    }
+
+    .voting-search-wrap input {
+        height: 46px;
+        font-size: 0.82rem;
+    }
+
+    .voting-category-filters {
+        justify-content: flex-start;
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .voting-filter-btn {
+        padding: 8px 13px;
+        font-size: 0.7rem;
+    }
+
+    .voting-platform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .voting-card-image {
+        height: 115px;
+    }
+
+    .voting-card-image img {
+        padding: 12px;
+    }
+
+    .voting-card-placeholder {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .voting-card-content {
+        padding: 13px;
+    }
+
+    .voting-card-category {
+        margin-bottom: 7px;
+        font-size: 0.56rem;
+        letter-spacing: 1px;
+    }
+
+    .voting-card-content h3 {
+        margin-bottom: 7px;
+        font-size: 0.82rem;
+    }
+
+    .voting-card-content p {
+        margin-bottom: 15px;
+        font-size: 0.72rem;
+        line-height: 1.55;
+    }
+
+    .voting-card-link {
+        gap: 4px;
+        font-size: 0.68rem;
+    }
+
+    .voting-platform-details {
+        gap: 18px;
+        margin-top: 45px;
+    }
+
+    .voting-detail-card {
+        padding: 20px 17px;
+    }
+
+    .voting-detail-header {
+        padding-bottom: 17px;
+    }
+
+    .voting-detail-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .voting-detail-header p,
+    .voting-detail-section p,
+    .voting-detail-text {
+        font-size: 0.82rem;
+    }
+
+    .voting-detail-section {
+        margin-top: 21px;
+    }
+
+    .voting-detail-section h3 {
+        font-size: 0.98rem;
+    }
+
+    .voting-platform-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .voting-platform-links a {
+        justify-content: space-between;
+        font-size: 0.76rem;
+    }
+
+    .voting-page-note {
+        margin-top: 30px;
+        padding: 14px;
+        font-size: 0.72rem;
+        text-align: left;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 360px) {
+    .voting-platform-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voting-card-image {
+        height: 145px;
+    }
+
+    .voting-card-content {
+        padding: 17px;
+    }
+
+    .voting-card-content h3 {
+        font-size: 0.95rem;
+    }
+
+    .voting-card-content p {
+        font-size: 0.78rem;
+    }
+}
