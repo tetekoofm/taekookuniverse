@@ -30,29 +30,48 @@
                 <div class="recap-card">
                     <h3 class="recap-title">{{ recap.title.replace("Week of ", "Week of<br>") | safe }}</h3>
 
-                    {% set video_url = recap.video %}
+                    {% set video_url = recap.video | trim if recap.video else None %}
 
                     {% if video_url %}
                     
                         {# ---------------- YOUTUBE ---------------- #}
                         {% if "youtube.com" in video_url or "youtu.be" in video_url %}
-                    
+                        
                             {% set yt_id = None %}
-                    
-                            {% if "youtu.be" in video_url %}
-                                {% set yt_id = video_url.split("/")[-1].split("?")[0] %}
+                            {% set is_short = false %}
+                        
+                            {# YouTube Shorts #}
+                            {% if "/shorts/" in video_url %}
+                                {% set is_short = true %}
+                                {% set yt_id = video_url.split("/shorts/")[1].split("?")[0].split("/")[0] %}
+                        
+                            {# Regular YouTube videos #}
                             {% elif "v=" in video_url %}
                                 {% set yt_id = video_url.split("v=")[1].split("&")[0] %}
+                        
+                            {# Shortened YouTube URLs #}
+                            {% elif "youtu.be/" in video_url %}
+                                {% set yt_id = video_url.split("youtu.be/")[1].split("?")[0].split("/")[0] %}
+                        
+                            {# YouTube embed URLs #}
+                            {% elif "/embed/" in video_url %}
+                                {% set yt_id = video_url.split("/embed/")[1].split("?")[0].split("/")[0] %}
+                            {% endif %}
+                        
+                            {% if yt_id %}
+                                <div class="youtube-embed {% if is_short %}youtube-short{% endif %}">
+                                    <iframe
+                                        src="https://www.youtube.com/embed/{{ yt_id }}"
+                                        title="YouTube video player"
+                                        frameborder="0"
+                                        loading="lazy"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
                             {% endif %}
                     
-                            {% if yt_id %}
-                                <iframe width="100%" height="250"
-                                        src="https://www.youtube.com/embed/{{ yt_id }}"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen>
-                                </iframe>
-                            {% endif %}
                     
                         {# ---------------- TIKTOK ---------------- #}
                         {% elif "tiktok.com" in video_url %}

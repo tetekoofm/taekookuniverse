@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, send_from_directory, make_response
 from extensions import db, csrf
 import os
 
@@ -42,6 +42,20 @@ def create_app():
     from routes.games import games_bp
     app.register_blueprint(games_bp)
 
+    # Serve PWA service worker from the website root
+    @app.route("/service-worker.js")
+    def service_worker():
+        response = make_response(
+            send_from_directory(
+                app.static_folder,
+                "service-worker.js",
+                mimetype="application/javascript"
+            )
+        )
+        response.headers["Service-Worker-Allowed"] = "/"
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+        
     return app
 
 app = create_app()

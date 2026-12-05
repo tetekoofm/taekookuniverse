@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
 
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    
+    <!-- Apple PWA Support -->
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/app/apple-touch-icon.png') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TK Universe">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    
+    <!-- Browser Theme -->
+    <meta name="theme-color" content="#000000">
+
     <title>{% block title %}Taekook Universe{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
@@ -90,6 +102,11 @@
                 </li>
 
                 <li><a href="https://taekook.bimoribox.com/">Spanish Blog</a></li>
+                <li>
+                    <a href="https://ko-fi.com/tetekoofm/" target="_blank" rel="noopener noreferrer" title="Support on Ko-fi" aria-label="Support on Ko-fi">
+                        <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi" class="kofi-icon">
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -111,9 +128,10 @@
                 <a href="mailto:tkuniverse9795@gmail.com" style="color: #5a5a5a; text-decoration: none; margin-right: 15px;">Contact Us</a>|
                 <a href="/termsandconditions" style="color: #5a5a5a; text-decoration: none; margin-left: 15px;">Terms and Conditions</a>
             </p>
-            <p>&copy; 2025 TaeKook Universe. All rights reserved.</p>
+            <p>&copy; 2025 - 2026 TaeKook Universe. All rights reserved.</p>
         </footer>
     </div>
+    <script src="{{ url_for('static', filename='js/service-worker-register.js') }}"></script>
 </body>
 
 <!-- =========================

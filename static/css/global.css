@@ -173,6 +173,18 @@ main{
     text-shadow:0 0 10px rgba(15,255,80,.6);
 }
 
+.kofi-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.kofi-icon:hover {
+    transform: scale(1.12);
+}
+
 /*======== Dropdown ========*/
 .dropdown-content{
     display:none;
