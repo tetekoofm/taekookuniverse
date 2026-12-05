@@ -6,19 +6,7 @@
 <title>Cook with Taekook</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/cookwithtaekook.css') }}">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Orbitron:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
-
-<!-- PWA Manifest -->
-<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-
-<!-- Apple PWA Support -->
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/app/apple-touch-icon.png') }}">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TK Universe">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-
-<!-- Browser Theme -->
-<meta name="theme-color" content="#000000">
+{% include 'components/pwa_setup.html' %}
 
 </head>
 <body>
@@ -232,6 +220,5 @@
 </a>
 
 <script src="{{ url_for('static', filename='js/cook_with_taekook.js') }}"></script>
-<script src="{{ url_for('static', filename='js/service-worker-register.js') }}"></script>
 </body>
 </html>

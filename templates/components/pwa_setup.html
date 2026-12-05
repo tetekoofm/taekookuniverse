@@ -1,0 +1,20 @@
+
+<!-- FAVICON -->
+<link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
+
+<!-- PWA MANIFEST -->
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+<!-- APPLE PWA SUPPORT -->
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/app/apple-touch-icon.png') }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TK Universe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<!-- BROWSER THEME -->
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- PWA SCRIPTS -->
+<script src="{{ url_for('static', filename='js/service-worker-register.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/pwa-install.js') }}" defer></script>

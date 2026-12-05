@@ -185,6 +185,37 @@ main{
     transform: scale(1.12);
 }
 
+/*======== PWA INSTALL ICON ========*/
+/*======== PWA INSTALL ICON ========*/
+.install-app-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:none;
+    border:none;
+    padding:0;
+    color:#a855f7;
+    cursor:pointer;
+    transition:all .3s ease;
+    filter:drop-shadow(0 0 5px rgba(168,85,247,.5));
+}
+
+.install-app-btn svg{
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.install-app-btn:hover{
+    color:#0FFF50;
+    filter:drop-shadow(0 0 7px rgba(15,255,80,.6));
+    transform:scale(1.12);
+}
+
 /*======== Dropdown ========*/
 .dropdown-content{
     display:none;

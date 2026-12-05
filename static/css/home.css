@@ -248,6 +248,8 @@
     background:rgba(7,7,7,.90);
     backdrop-filter:blur(8px);
     z-index:4;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .artist-node strong{
@@ -261,6 +263,8 @@
     font-size:.8rem;
     opacity:.55;
     letter-spacing:2px;
+    color: #dfdfdf;
+    text-decoration: none;
 }
 
 .node-dot{
