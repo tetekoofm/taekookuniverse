@@ -579,6 +579,11 @@ footer a:hover{
         font-size:1.1rem;
     }
 
+    .kofi-icon {
+        width: 22px;
+        height: 22px;
+    }
+
     footer{
         padding:8px;
         font-size:.85rem;
@@ -704,6 +709,10 @@ footer a:hover{
         width:210px;
         margin-top:15px;
     }
+    .kofi-icon {
+        width: 24px;
+        height: 24px;
+    }
     footer{
         padding:6px;
         font-size:.75rem;
@@ -801,6 +810,11 @@ footer a:hover{
         margin-top:13px;
     }
 
+    .kofi-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
     footer{
         padding:6px 2px;
         font-size:.7rem;
