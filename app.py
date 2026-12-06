@@ -36,9 +36,6 @@ def create_app():
     from routes.projects import projects_bp
     app.register_blueprint(projects_bp)
 
-    from routes.brand import brand_bp
-    app.register_blueprint(brand_bp)
-
     from routes.games import games_bp
     app.register_blueprint(games_bp)
 

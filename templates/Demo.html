@@ -1,693 +1,129 @@
-
-{% extends "00.base.html" %}
+{% extends "00.base_subnav.html" %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/demo.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}">
 {% endblock %}
 
-{% block title %}Fan Projects | TaeKook Universe{% endblock %}
-
+{% block title %}Brand Reputation Metrics{% endblock %}
 {% block content %}
-<div class="main-content projects-page">
-    <section class="projects-hero">
-        <span class="projects-badge">✦ OUR INITIATIVES ✦</span>
-        <h1>Fan Projects</h1>
-        <p>Turning our love for TaeKook into meaningful projects, celebrations, and acts of kindness.</p>
-        <div class="hero-divider">
-            <span></span>
-            <i>✦</i>
-            <span></span>
-        </div>
-    </section>
-    <section class="projects-content">
-        <div class="projects-toolbar">
-            <div class="projects-search">
-                <span>⌕</span>
-                <input type="search" id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
+
+<!-- Main Content -->
+<div class="page guide-page">
+    <h1>TaeKook Eminence</h1>
+    <p class="caption">Supporting Taehyung and Jungkook by engaging with the platforms that matter!</p>
+
+    <!-- 🔹 Auto-Scrolling Banner Section -->
+    {% if banners %}
+    <section class="banner-carousel">
+        <div class="banner-track">
+            {% for banner in banners %}
+            <div class="banner-slide">
+                <h2>{{ banner.title }}</h2>
+                {% if banner.link %}
+                <a href="{{ banner.link }}" class="banner-btn">Learn More</a>
+                {% endif %}
             </div>
-            <select id="yearFilter" aria-label="Filter by year">
-                <option value="all">All Years</option>
-                {% set ns = namespace(years=[]) %}
-                {% for project in projects %}
-                    {% set year = project.date[:4] %}
-                    {% if year not in ns.years %}
-                        {% set ns.years = ns.years + [year] %}
-                    {% endif %}
-                {% endfor %}
-                {% for year in ns.years|sort(reverse=True) %}
-                    <option value="{{ year }}">{{ year }}</option>
-                {% endfor %}
-            </select>
-            <select id="statusFilter" aria-label="Filter by project status">
-                <option value="all">All Statuses</option>
-                <option value="Fundraising">Fundraising</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="Live">Live</option>
-                <option value="Completed">Completed</option>
-            </select>
-        </div>
-        <div class="projects-grid" id="projectsGrid">
-            {% for project in projects %}
-                {% set image_data = namespace(items=[]) %}
-                {% for filename in (project.image or '').split(',') %}
-                    {% set filename = filename.strip() %}
-                    {% if filename %}
-                        {% set image_data.items = image_data.items + [url_for('static', filename='images/projects/' ~ filename)] %}
-                    {% endif %}
-                {% endfor %}
-                <article class="project-card"
-                    tabindex="0"
-                    role="button"
-                    aria-label="View {{ project.title }}"
-                    data-title="{{ project.title|e }}"
-                    data-date="{{ project.date }}"
-                    data-year="{{ project.date[:4] }}"
-                    data-location="{{ project.location or '' }}"
-                    data-images='{{ image_data.items|tojson|forceescape }}'
-                    data-description='{{ (project.description or "")|tojson|forceescape }}'
-                    data-status="{{ project.status or '' }}"
-                    data-type="{{ project.project_type or '' }}"
-                    data-event-start="{{ project.event_start_date.strftime('%Y-%m-%d') if project.event_start_date else '' }}"
-                    data-event-end="{{ project.event_end_date.strftime('%Y-%m-%d') if project.event_end_date else '' }}"
-                    data-donation-url="{{ project.donation_url or '' }}"
-                    data-update-links='{{ (project.update_links or "")|tojson|forceescape }}'>
-                    <div class="project-card-image">
-                        {% if image_data.items %}
-                            <img src="{{ image_data.items[0] }}"
-                                 alt="{{ project.title }}"
-                                 loading="lazy">
-                        {% else %}
-                            <div class="project-image-placeholder">✦</div>
-                        {% endif %}
-                        <span class="project-card-overlay">VIEW PROJECT <span>↗</span></span>
-                        {% if project.status %}
-                            <span class="project-status status-{{ project.status|lower }}">{{ project.status }}</span>
-                        {% endif %}
-                    </div>
-                    <div class="project-card-info">
-                        <div class="project-card-meta">
-                            {% if project.project_type %}
-                                <span class="project-card-type">{{ project.project_type }}</span>
-                            {% endif %}
-                            <span class="project-card-date">{{ project.date }}</span>
-                        </div>
-                        <h2>{{ project.title }}</h2>
-                        {% if project.location %}
-                            <span class="project-card-location">⌖ {{ project.location }}</span>
-                        {% endif %}
-                        {% if project.event_start_date %}
-                            <span class="project-card-event-date">
-                                {{ project.event_start_date.strftime('%b %d, %Y') }}
-                                {% if project.event_end_date and project.event_end_date != project.event_start_date %}
-                                    – {{ project.event_end_date.strftime('%b %d, %Y') }}
-                                {% endif %}
-                            </span>
-                        {% endif %}
-                    </div>
-                </article>
             {% endfor %}
         </div>
-        <div class="projects-empty" id="projectsEmpty" hidden>
-            <span>✦</span>
-            <h3>No projects found</h3>
-            <p>Try another search or change your filters.</p>
-        </div>
     </section>
-</div>
+    {% endif %}
 
-<div class="project-modal" id="projectModal" aria-hidden="true">
-    <div class="project-modal-backdrop"></div>
-    <div class="project-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="project-modal-close" type="button" aria-label="Close">×</button>
-        <div class="project-modal-scroll">
-            <div class="project-modal-gallery" id="modalGallery" hidden>
-                <button class="project-gallery-arrow project-gallery-prev" id="galleryPrev" type="button" aria-label="Previous media">
-                    &#10094;
-                </button>
-                <div class="project-gallery-track" id="modalGalleryTrack"></div>
-                <button class="project-gallery-arrow project-gallery-next" id="galleryNext" type="button" aria-label="Next media">
-                    &#10095;
-                </button>
+    <div class="section">
+        <h3>What is Brand Reputation?</h3>
+        <p>Brand reputation reflects how Taehyung and Jungkook are perceived by the public, media, and brands. A strong reputation increases career opportunities, endorsements, and media influence.</p>
+        <p><strong>Why is it important?</strong></p>
+        <ul>
+            <li>Higher brand reputation = More endorsements, collaborations & media exposure.</li>
+            <li>Helps them secure awards, event invitations & top rankings.</li>
+            <li>A strong reputation brings long-term success and influence.</li>
+        </ul>
+    </div>
+    <div class="section">
+        <h3>Factors That Influence Brand Reputation</h3>
+        <p>Brand reputation metrics are not just numbers—they are a reflection of Taehyung and Jungkook's hard work and the collective efforts of their fans. Here are some ways fans can leverage these metrics effectively:</p>
+        <ul>
+            <li><strong style="color: #3dcf64;">Search Volume: </strong> How often people search for them on platforms like Naver and Google.</li>
+            <li><strong style="color: #3dcf64;">Engagement & Buzz: </strong> Social media trends, positive mentions, and news coverage.</li>
+            <li><strong style="color: #3dcf64;">Music & Content Performance: </strong> Streams, sales, and chart rankings.</li>
+            <li><strong style="color: #3dcf64;">Public Sentiment: </strong> General perception from the public, media, and brands.</li>
+        </ul>
+    </div>
+    <div class="section">
+        <h3>How Fans Can Support Brand Reputation</h3>
+        <p>Fans play a vital role in enhancing Taehyung and Jungkook's brand reputation. Here’s how we can help:</p>
+        <ul>
+            <li><strong style="color: #3dcf64;">Search </strong>for them on Naver daily. (E.g., "V 방탄소년단" and "정국 방탄소년단")</li>
+            <li><strong style="color: #3dcf64;">Engage </strong>positively on social media (likes, comments, shares).</li>
+            <li><strong style="color: #3dcf64;">Vote </strong>in brand reputation rankings (if available).</li>
+            <li><strong style="color: #3dcf64;">Avoid </strong>unnecessary fan wars & negativity - focus on supporting them.</li>
+            <li><strong style="color: #3dcf64;">Promote </strong>their projects (singles, albums, collabs and endorsements) to increase their visibility.</li>
+            <li><strong style="color: #3dcf64;">Support </strong>their official content (Melon, YouTube, Spotify, Apple Music).</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Platforms That Impact Their Brand Reputation</h3>
+        <ul>
+            <li><strong style="color: #3dcf64;">Naver:</strong> Korea’s top search engine; frequent searches improve rankings.</li>
+            <li><strong style="color: #3dcf64;">Melon:</strong> Korea’s biggest music platform; streams and searches boost visibility.</li>
+            <li><strong style="color: #3dcf64;">Google & YouTube:</strong> Global search and video trends enhance their influence.</li>
+            <li><strong style="color: #3dcf64;">Social Media:</strong> Trending content on X, Instagram, and TikTok increases impact.</li>
+            <li><strong style="color: #3dcf64;">Korean News & Articles:</strong> Reading and sharing their articles boosts recognition.</li>
+        </ul>
+
+        <p>Please visit the pages below every day to increase traffic. Stay on each page for at least 2 minutes before sharing the links.</p>
+    
+        <div class="link-container">
+            <div class="link-box">
+                <h4>For Tae:</h4>
+                <ul>
+                    <li><strong>Naver:</strong> <a href="https://acortar.link/Rpnq8Z" target="_blank">Click here</a></li>
+                    <li><strong>Nate:</strong> <a href="https://acortar.link/KjsdfI" target="_blank">Click here</a></li>
+                    <li><strong>Daum:</strong> <a href="https://acortar.link/BKzwFi" target="_blank">Click here</a></li>
+                    <li><strong>Google:</strong> <a href="https://acortar.link/HDxtWM" target="_blank">Click here</a></li>
+                    <li><strong>Google KR:</strong> <a href="https://acortar.link/26Kl5e" target="_blank">Click here</a></li>
+                    <li><strong>Wiki:</strong> <a href="https://acortar.link/za8OWU" target="_blank">Click here</a></li>
+                    <li><strong>Wiki KR:</strong> <a href="https://acortar.link/pekLfL" target="_blank">Click here</a></li>
+                </ul>
             </div>
-            <div class="project-modal-details">
-                <div class="modal-meta">
-                    <span class="modal-status" id="modalStatus"></span>
-                    <span class="modal-date" id="modalDate"></span>
-                </div>
-                <h2 id="modalTitle"></h2>
-                <div class="modal-project-info">
-                    <div class="modal-info-item">
-                        <span class="modal-info-label">
-                            <i class="fa-solid fa-location-dot"></i>
-                            LOCATION
-                        </span>
-                        <p class="modal-location" id="modalLocation"></p>
-                    </div>
-                    <div class="modal-info-item">
-                        <span class="modal-info-label">
-                            <i class="fa-regular fa-calendar"></i>
-                            EVENT DATES
-                        </span>
-                        <p class="modal-event-date" id="modalEventDate"></p>
-                    </div>
-                </div>
-                <div class="modal-divider"><span>✦</span></div>
-                <section class="modal-story-section">
-                    <h3>About This Project</h3>
-                    <div class="modal-description" id="modalDescription"></div>
-                </section>
-                <div class="modal-actions">
-                    <div class="modal-donation" id="modalDonation"></div>
-                    <div class="modal-links" id="modalLinks"></div>
-                </div>
+    
+            <div class="link-box">
+                <h4>For Koo:</h4>
+                <ul>
+                    <li><strong>Naver:</strong> <a href="https://acortar.link/T4d704" target="_blank">Click here</a></li>
+                    <li><strong>Nate:</strong> <a href="https://acortar.link/JvuJT0" target="_blank">Click here</a></li>
+                    <li><strong>Daum:</strong> <a href="https://acortar.link/Zqqq0W" target="_blank">Click here</a></li>
+                    <li><strong>Google:</strong> <a href="https://acortar.link/PcwQ9t" target="_blank">Click here</a></li>
+                    <li><strong>Google KR:</strong> <a href="https://acortar.link/evUh1A" target="_blank">Click here</a></li>
+                    <li><strong>Wiki:</strong> <a href="https://acortar.link/W9f2k2" target="_blank">Click here</a></li>
+                    <li><strong>Wiki KR:</strong> <a href="https://acortar.link/h02aGZ" target="_blank">Click here</a></li>
+                </ul>
             </div>
         </div>
     </div>
+
+    <div class="section">
+        <h3>Join TK Naver Fanbase</h3>
+        <p>Our dedicated fanbase, <a href="https://x.com/naver_taekook">TK Naver</a>, actively shares updates, articles, and blogs about Taehyung and Jungkook on X everyday. Join and participate in them!</p>
+        <p>Visit <a href="https://taekooknaver.carrd.co/">TK Naver’s carrd</a> for an in-depth guide on how we can support them.</p>
+    </div>
+</div>
+
+<!-- Quick Tips Sticky Note -->
+<button id="toggle-sticky-note" class="sticky-note-btn">Quick Tips</button>
+<div class="sticky-notes">
+    <ul>
+        <li>Search for them on Naver daily!</li>
+        <li>Engage with social media content positively.</li>
+        <li>Stream and vote to maintain high brand reputation.</li>
+        <li>Reach out to TK Naver fanbase for guidance and participation.</li>
+    </ul>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const cards = document.querySelectorAll(".project-card");
-    const searchInput = document.getElementById("projectSearch");
-    const yearFilter = document.getElementById("yearFilter");
-    const statusFilter = document.getElementById("statusFilter");
-    const emptyState = document.getElementById("projectsEmpty");
-    const modal = document.getElementById("projectModal");
-    const closeButton = document.querySelector(".project-modal-close");
-    const backdrop = document.querySelector(".project-modal-backdrop");
-    const gallery = document.getElementById("modalGallery");
-    const galleryTrack = document.getElementById("modalGalleryTrack");
-    const galleryPrev = document.getElementById("galleryPrev");
-    const galleryNext = document.getElementById("galleryNext");
-
-    function parseData(value) {
-        if (!value) return "";
-        try {
-            const parsed = JSON.parse(value);
-            return typeof parsed === "string" ? parsed : value;
-        } catch {
-            return value;
-        }
-    }
-
-    function formatDate(value, options = {
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-    }) {
-        if (!value) return "";
-        const date = new Date(value + "T00:00:00");
-        if (Number.isNaN(date.getTime())) return value;
-        return new Intl.DateTimeFormat("en-US", options).format(date);
-    }
-
-    function renderDescription(rawDescription, container) {
-        let value = parseData(rawDescription);
-        value = value
-            .replace(/<br\s*\/?>/gi, "\n")
-            .replace(/<\/p\s*>/gi, "\n\n")
-            .replace(/<p\b[^>]*>/gi, "")
-            .replace(/<[^>]*>/g, "")
-            .replace(/&nbsp;/gi, " ")
-            .replace(/&amp;/gi, "&")
-            .replace(/&quot;/gi, '"')
-            .replace(/&#39;/gi, "'")
-            .replace(/\r\n?/g, "\n");
-
-        value = value
-            .split("\n")
-            .map(line => line.replace(/[ \t]+/g, " ").trim())
-            .join("\n")
-            .replace(/\n{3,}/g, "\n\n")
-            .trim();
-
-        container.replaceChildren();
-
-        const storySection = container.closest(".modal-story-section");
-
-        if (!value) {
-            if (storySection) storySection.hidden = true;
-            return;
-        }
-
-        if (storySection) storySection.hidden = false;
-
-        value.split(/\n\s*\n/).forEach(paragraph => {
-            const p = document.createElement("p");
-
-            paragraph.split("\n").forEach((line, lineIndex) => {
-                if (lineIndex > 0) {
-                    p.appendChild(document.createElement("br"));
-                }
-
-                line.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
-                    if (part.startsWith("**") && part.endsWith("**")) {
-                        const strong = document.createElement("strong");
-                        strong.textContent = part.slice(2, -2);
-                        p.appendChild(strong);
-                    } else {
-                        p.appendChild(document.createTextNode(part));
-                    }
-                });
-            });
-
-            container.appendChild(p);
-        });
-    }
-
-    function filterProjects() {
-        const search = searchInput.value.toLowerCase().trim();
-        const year = yearFilter.value;
-        const status = statusFilter.value;
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const descriptionText = parseData(card.dataset.description);
-
-            const searchableText = [
-                card.dataset.title,
-                card.dataset.location,
-                descriptionText,
-                card.dataset.type,
-                card.dataset.status
-            ].join(" ").toLowerCase();
-
-            const matchesSearch = !search || searchableText.includes(search);
-            const matchesYear = year === "all" || card.dataset.year === year;
-            const matchesStatus = status === "all" || card.dataset.status === status;
-            const visible = matchesSearch && matchesYear && matchesStatus;
-
-            card.hidden = !visible;
-
-            if (visible) visibleCount++;
-        });
-
-        emptyState.hidden = visibleCount !== 0;
-    }
-
-    function getSafeUrl(value) {
-        if (!value || typeof value !== "string") return null;
-
-        try {
-            const url = new URL(value.trim());
-
-            if (url.protocol !== "http:" && url.protocol !== "https:") {
-                return null;
-            }
-
-            const hostname = url.hostname.toLowerCase();
-
-            if (
-                hostname === "localhost" ||
-                hostname === "127.0.0.1" ||
-                hostname === "0.0.0.0" ||
-                hostname === "::1" ||
-                hostname.endsWith(".localhost") ||
-                hostname.endsWith(".local") ||
-                /^127\./.test(hostname)
-            ) {
-                return null;
-            }
-
-            return url.href;
-        } catch (error) {
-            console.warn("Invalid project URL:", value);
-            return null;
-        }
-    }
-
-    function createExternalLink(url, label, className = "project-action-btn") {
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = className;
-        link.textContent = label;
-        return link;
-    }
-
-    function cleanUrl(value) {
-        return value.trim().replace(/[.,;!?]+$/, "");
-    }
-
-    function extractProjectLinks(rawLinks) {
-        const value = parseData(rawLinks)
-            .replace(/<br\s*\/?>/gi, "\n")
-            .replace(/&nbsp;/gi, " ")
-            .trim();
-
-        if (!value) return [];
-
-        const links = [];
-
-        function addLink(label, url) {
-            const cleanLabel = (label || "").trim();
-            const safeUrl = getSafeUrl(cleanUrl(url || ""));
-
-            if (!cleanLabel || !safeUrl) return;
-
-            if (!links.some(item => item.label === cleanLabel && item.url === safeUrl)) {
-                links.push({ label: cleanLabel, url: safeUrl });
-            }
-        }
-
-        // Handle Markdown links.
-        const markdownPattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/gi;
-        let match;
-        const markdownMatches = [];
-
-        while ((match = markdownPattern.exec(value)) !== null) {
-            markdownMatches.push(match[0]);
-
-            const visibleText = match[1]
-                .replace(/<[^>]*>/g, "")
-                .replace(/\*\*/g, "")
-                .trim();
-
-            const separator = visibleText.indexOf(":");
-
-            if (separator !== -1) {
-                const label = visibleText.slice(0, separator).trim();
-                const visibleUrl = visibleText.slice(separator + 1).trim();
-                const urlMatch = visibleUrl.match(/https?:\/\/[^\s<>"'()[\],]+/i);
-
-                addLink(label, urlMatch ? urlMatch[0] : match[2]);
-            } else {
-                addLink(visibleText || "Project Update", match[2]);
-            }
-        }
-
-        // Remove Markdown links before processing plain-text entries.
-        let plainText = value;
-
-        markdownMatches.forEach(markdown => {
-            plainText = plainText.replace(markdown, "");
-        });
-
-        // Split entries at commas followed by another label and URL.
-        const entries = plainText.split(/,(?=\s*[^,\n:]+:\s*https?:\/\/)/i);
-
-        entries.forEach(entry => {
-            entry = entry.replace(/<[^>]*>/g, "").trim();
-
-            const separator = entry.indexOf(":");
-            if (separator === -1) return;
-
-            const label = entry.slice(0, separator).trim();
-            const remainder = entry.slice(separator + 1).trim();
-            const urlMatch = remainder.match(/https?:\/\/[^\s<>"'()[\],]+/i);
-
-            if (urlMatch) {
-                addLink(label, urlMatch[0]);
-            }
-        });
-
-        return links;
-    }
-
-    function getProjectImages(rawImages) {
-        try {
-            const images = JSON.parse(rawImages || "[]");
-
-            if (!Array.isArray(images)) return [];
-
-            return images.filter(item =>
-                typeof item === "string" && item.trim()
-            );
-        } catch {
-            return [];
-        }
-    }
-
-    function updateGalleryArrows() {
-        if (!galleryTrack || !galleryPrev || !galleryNext) return;
-
-        const maxScroll =
-            galleryTrack.scrollWidth - galleryTrack.clientWidth;
-
-        galleryPrev.disabled = galleryTrack.scrollLeft <= 5;
-        galleryNext.disabled = galleryTrack.scrollLeft >= maxScroll - 5;
-    }
-
-    function renderProjectGallery(images, title) {
-        galleryTrack.replaceChildren();
-
-        if (!images.length) {
-            gallery.hidden = true;
-            return;
-        }
-
-        images.forEach((src, index) => {
-            const extension = src.split("?")[0].split(".").pop().toLowerCase();
-            const isVideo = ["mp4", "webm", "ogg", "mov"].includes(extension);
-
-            const item = document.createElement("div");
-            item.className = "project-gallery-item";
-
-            if (isVideo) {
-                const video = document.createElement("video");
-                video.src = src;
-                video.controls = true;
-                video.playsInline = true;
-                video.preload = "metadata";
-                video.setAttribute(
-                    "aria-label",
-                    title + " video " + (index + 1)
-                );
-
-                item.appendChild(video);
-            } else {
-                const image = document.createElement("img");
-                image.src = src;
-                image.alt = title + (
-                    index === 0
-                        ? " project poster"
-                        : " project media " + (index + 1)
-                );
-                image.loading = index === 0 ? "eager" : "lazy";
-
-                item.appendChild(image);
-            }
-
-            if (images.length > 1) {
-                const counter = document.createElement("span");
-                counter.className = "project-gallery-counter";
-                counter.textContent = (index + 1) + " / " + images.length;
-                item.appendChild(counter);
-            }
-
-            galleryTrack.appendChild(item);
-        });
-
-        gallery.hidden = false;
-        galleryTrack.scrollLeft = 0;
-
-        requestAnimationFrame(updateGalleryArrows);
-    }
-
-    function moveGallery(direction) {
-        const item = galleryTrack.querySelector(".project-gallery-item");
-
-        if (!item) return;
-
-        const gap = parseFloat(
-            window.getComputedStyle(galleryTrack).columnGap
-        ) || 0;
-
-        const scrollAmount = item.getBoundingClientRect().width + gap;
-
-        galleryTrack.scrollBy({
-            left: direction * scrollAmount,
-            behavior: "smooth"
-        });
-    }
-
-    function openProject(card) {
-        const data = {
-            title: card.dataset.title || "",
-            date: card.dataset.date || "",
-            year: card.dataset.year || "",
-            location: card.dataset.location || "",
-            images: getProjectImages(card.dataset.images),
-            description: card.dataset.description || "",
-            status: card.dataset.status || "",
-            eventStart: card.dataset.eventStart || "",
-            eventEnd: card.dataset.eventEnd || "",
-            donationUrl: card.dataset.donationUrl || "",
-            updateLinks: card.dataset.updateLinks || ""
-        };
-
-        const modalTitle = document.getElementById("modalTitle");
-        const modalDate = document.getElementById("modalDate");
-        const modalStatus = document.getElementById("modalStatus");
-        const modalLocation = document.getElementById("modalLocation");
-        const modalEventDate = document.getElementById("modalEventDate");
-        const modalDonation = document.getElementById("modalDonation");
-        const modalLinks = document.getElementById("modalLinks");
-        const infoContainer = document.querySelector(".modal-project-info");
-        const actionsContainer = document.querySelector(".modal-actions");
-
-        modalTitle.textContent = data.title;
-        modalDate.textContent = data.date || data.year;
-        modalStatus.textContent = data.status;
-        modalStatus.className = "modal-status";
-
-        const statusClass = data.status.toLowerCase().replace(/\s+/g, "-");
-
-        if (statusClass) {
-            modalStatus.classList.add("status-" + statusClass);
-        }
-
-        renderProjectGallery(data.images, data.title);
-
-        modalLocation.textContent = data.location;
-
-        let eventDateText = "";
-
-        if (data.eventStart && data.eventEnd) {
-            eventDateText =
-                `${formatDate(data.eventStart)} – ${formatDate(data.eventEnd)}`;
-        } else if (data.eventStart) {
-            eventDateText = formatDate(data.eventStart);
-        } else if (data.eventEnd) {
-            eventDateText = formatDate(data.eventEnd);
-        }
-
-        modalEventDate.textContent = eventDateText;
-
-        const locationItem = modalLocation.closest(".modal-info-item");
-        const eventDateItem = modalEventDate.closest(".modal-info-item");
-
-        if (locationItem) {
-            locationItem.hidden = !data.location;
-        }
-
-        if (eventDateItem) {
-            eventDateItem.hidden = !eventDateText;
-        }
-
-        if (infoContainer) {
-            infoContainer.hidden = !data.location && !eventDateText;
-        }
-
-        renderDescription(
-            data.description,
-            document.getElementById("modalDescription")
-        );
-
-        /*
-         * DONATION BUTTON
-         * Invalid, blank, localhost and local development URLs are hidden.
-         */
-
-        modalDonation.replaceChildren();
-
-        const donationUrl = getSafeUrl(data.donationUrl);
-
-        if (donationUrl) {
-            modalDonation.appendChild(
-                createExternalLink(
-                    donationUrl,
-                    "Support This Project"
-                )
-            );
-        }
-
-        /*
-         * PROJECT LINKS
-         */
-
-        modalLinks.replaceChildren();
-
-        const projectLinks = extractProjectLinks(data.updateLinks);
-
-        if (projectLinks.length) {
-            const heading = document.createElement("h3");
-            heading.className = "modal-links-heading";
-            heading.textContent = "Project Links";
-
-            modalLinks.appendChild(heading);
-
-            const linksContainer = document.createElement("div");
-            linksContainer.className = "modal-links-list";
-
-            projectLinks.forEach(item => {
-                linksContainer.appendChild(
-                    createExternalLink(item.url, item.label)
-                );
-            });
-
-            modalLinks.appendChild(linksContainer);
-        }
-
-        /*
-         * Hide the entire action area if there are no valid actions.
-         */
-
-        if (actionsContainer) {
-            actionsContainer.hidden =
-                !donationUrl && projectLinks.length === 0;
-        }
-
-        modal.classList.add("show");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-
-        const scrollArea = modal.querySelector(".project-modal-scroll");
-
-        if (scrollArea) {
-            scrollArea.scrollTop = 0;
-        }
-    }
-
-    function closeModal() {
-        modal.querySelectorAll("video").forEach(video => {
-            video.pause();
-            video.removeAttribute("src");
-            video.load();
-        });
-
-        modal.classList.remove("show");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-    }
-
-    searchInput.addEventListener("input", filterProjects);
-    yearFilter.addEventListener("change", filterProjects);
-    statusFilter.addEventListener("change", filterProjects);
-
-    cards.forEach(card => {
-        card.addEventListener("click", () => openProject(card));
-
-        card.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                openProject(card);
-            }
-        });
+    document.querySelector('#toggle-sticky-note').addEventListener('click', function () {
+        document.querySelector('.sticky-notes').classList.toggle('open');
     });
-
-    if (galleryPrev) {
-        galleryPrev.addEventListener("click", () => moveGallery(-1));
-    }
-
-    if (galleryNext) {
-        galleryNext.addEventListener("click", () => moveGallery(1));
-    }
-
-    if (galleryTrack) {
-        galleryTrack.addEventListener("scroll", updateGalleryArrows);
-        window.addEventListener("resize", updateGalleryArrows);
-    }
-
-    closeButton.addEventListener("click", closeModal);
-    backdrop.addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && modal.classList.contains("show")) {
-            closeModal();
-        }
-    });
-});
 </script>
+
 {% endblock %}

@@ -22,7 +22,8 @@ def brandambassador():
         query = query.filter(
             BrandAmbassador.artist == artist)
     brands = query.order_by(BrandAmbassador.year.desc()).all()
-    return render_template("brandambassadorship.html", endpoint="projects.brandambassador", brands=brands)
+    song_file, song_name = get_page_music("brand ambassadorship")
+    return render_template("brandambassadorship.html", endpoint="projects.brandambassador", brands=brands, song_file=song_file, song_name=song_name)
 
 
 @projects_bp.route('/fanletters-old')

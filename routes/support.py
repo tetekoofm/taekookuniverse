@@ -170,17 +170,9 @@ def shazam():
 
 @support_bp.route('/brandreputation')
 def brandreputation():
-    banners = get_banners('brand_reputation').all()
-    song_file, song_name = get_page_music("brand_reputation")
-    return render_template("brand_reputation.html", banners=banners, song_file=song_file, song_name=song_name)
-
-
-@support_bp.route('/promotions')
-def promotions():
-    ads = Promotion.query.order_by(Promotion.year.desc()).all()
-    banners = get_banners('promotions')
-    song_file, song_name = get_page_music("promotions")
-    return render_template("promotions.html", ads=ads, banners=banners, song_file=song_file, song_name=song_name)
+    banners = get_banners('brand reputation')
+    song_file, song_name = get_page_music("brand reputation")
+    return render_template("brandreputation.html", banners=banners, song_file=song_file, song_name=song_name)
 
 
 @support_bp.route('/endorsements')

@@ -4,125 +4,351 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}">
 {% endblock %}
 
-{% block title %}Brand Reputation Metrics{% endblock %}
+{% block title %}Brand Reputation{% endblock %}
+
 {% block content %}
 
-<!-- Main Content -->
-<div class="page guide-page">
-    <h1>TaeKook Eminence</h1>
-    <p class="caption">Supporting Taehyung and Jungkook by engaging with the platforms that matter!</p>
+<div class="guide-page">
+    <div class="guide-header">
+        <span>📖 GUIDE 08</span>
+        <h1>TaeKook Eminence</h1>
+        <p class="caption">Supporting Taehyung and Jung Kook by engaging with the platforms that matter!
+        </p>
+    </div>
 
-    <!-- 🔹 Auto-Scrolling Banner Section -->
-    {% if banners %}
-    <section class="banner-carousel">
-        <div class="banner-track">
-            {% for banner in banners %}
-            <div class="banner-slide">
-                <h2>{{ banner.title }}</h2>
-                {% if banner.link %}
-                <a href="{{ banner.link }}" class="banner-btn">Learn More</a>
-                {% endif %}
+    {% include "components/banner.html" %}
+
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 01</span>
+        <h2>What Is Brand Reputation?</h2>
+        <p>
+            Brand reputation reflects how the public perceives and engages with a person,
+            artist, or brand. It can be influenced by media coverage, public interest,
+            online conversations, and the way people interact with their content.
+        </p>
+
+        <p>
+            For artists like Taehyung and Jung Kook, a strong public presence can help
+            attract attention from brands, media outlets, and industry partners.
+            It can also contribute to greater visibility and recognition.
+        </p>
+
+        <p>
+            Different rankings and reputation indexes use different methods to
+            measure public interest and engagement. Understanding those methods
+            helps us support our artists in meaningful ways.
+        </p>
+    </section>
+
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 02</span>
+        <h2>What Influences Brand Reputation?</h2>
+
+        <p>
+            Brand reputation is shaped by several kinds of public activity.
+            Some commonly considered areas include:
+        </p>
+
+        <div class="br-factor-grid">
+            <div class="br-factor-card">
+                <span class="br-factor-icon">🔎</span>
+                <h3>Participation</h3>
+                <p>
+                    Public interest, searches, and active engagement with an artist
+                    or their content.
+                </p>
             </div>
-            {% endfor %}
+
+            <div class="br-factor-card">
+                <span class="br-factor-icon">📰</span>
+                <h3>Media Coverage</h3>
+                <p>
+                    News articles, interviews, features, and other media mentions
+                    that keep an artist in the public conversation.
+                </p>
+            </div>
+
+            <div class="br-factor-card">
+                <span class="br-factor-icon">💬</span>
+                <h3>Communication</h3>
+                <p>
+                    Online discussions, social media activity, and conversations
+                    surrounding an artist.
+                </p>
+            </div>
+
+            <div class="br-factor-card">
+                <span class="br-factor-icon">🌐</span>
+                <h3>Community</h3>
+                <p>
+                    Public sentiment, community interest, and the overall conversation
+                    around an artist.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="br-note">
+            These are broad areas commonly used in reputation analysis. The exact
+            categories and calculations depend on the ranking or organization.
+        </p>
+    </section>
+
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 03</span>
+        <h2>How Can Fans Make a Difference?</h2>
+
+        <p>
+            Every positive interaction helps keep our artists visible.
+            Here are some ways we can support Taehyung and Jung Kook:
+        </p>
+
+        <div class="br-support-list">
+            <div class="br-support-item">
+                <span class="br-support-number">01</span>
+                <div>
+                    <h3>Search for Our Artists</h3>
+                    <p>
+                        Visit search platforms such as Naver, Google, Nate, and Daum.
+                        Use relevant search terms and explore the available results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="br-support-item">
+                <span class="br-support-number">02</span>
+                <div>
+                    <h3>Engage Positively on Social Media</h3>
+                    <p>
+                        Like, share, and comment on official content and positive
+                        posts. Keep conversations respectful and welcoming.
+                    </p>
+                </div>
+            </div>
+
+            <div class="br-support-item">
+                <span class="br-support-number">03</span>
+                <div>
+                    <h3>Support Their Music and Content</h3>
+                    <p>
+                        Stream their music, watch official videos, and support their
+                        releases through platforms such as Spotify, Apple Music,
+                        Melon, and YouTube.
+                    </p>
+                </div>
+            </div>
+
+            <div class="br-support-item">
+                <span class="br-support-number">04</span>
+                <div>
+                    <h3>Participate in Rankings and Polls</h3>
+                    <p>
+                        Take part in legitimate voting events and rankings whenever
+                        they are available.
+                    </p>
+                </div>
+            </div>
+
+            <div class="br-support-item">
+                <span class="br-support-number">05</span>
+                <div>
+                    <h3>Share Their Achievements</h3>
+                    <p>
+                        Help spread the word about their music, projects, milestones,
+                        brand activities, and accomplishments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="br-support-item">
+                <span class="br-support-number">06</span>
+                <div>
+                    <h3>Keep the Community Positive</h3>
+                    <p>
+                        Avoid unnecessary arguments and negativity. Focus on
+                        celebrating the artists and creating a positive online presence.
+                    </p>
+                </div>
+            </div>
+
         </div>
     </section>
-    {% endif %}
 
-    <div class="section">
-        <h3>What is Brand Reputation?</h3>
-        <p>Brand reputation reflects how Taehyung and Jungkook are perceived by the public, media, and brands. A strong reputation increases career opportunities, endorsements, and media influence.</p>
-        <p><strong>Why is it important?</strong></p>
-        <ul>
-            <li>Higher brand reputation = More endorsements, collaborations & media exposure.</li>
-            <li>Helps them secure awards, event invitations & top rankings.</li>
-            <li>A strong reputation brings long-term success and influence.</li>
-        </ul>
-    </div>
-    <div class="section">
-        <h3>Factors That Influence Brand Reputation</h3>
-        <p>Brand reputation metrics are not just numbers—they are a reflection of Taehyung and Jungkook's hard work and the collective efforts of their fans. Here are some ways fans can leverage these metrics effectively:</p>
-        <ul>
-            <li><strong style="color: #3dcf64;">Search Volume: </strong> How often people search for them on platforms like Naver and Google.</li>
-            <li><strong style="color: #3dcf64;">Engagement & Buzz: </strong> Social media trends, positive mentions, and news coverage.</li>
-            <li><strong style="color: #3dcf64;">Music & Content Performance: </strong> Streams, sales, and chart rankings.</li>
-            <li><strong style="color: #3dcf64;">Public Sentiment: </strong> General perception from the public, media, and brands.</li>
-        </ul>
-    </div>
-    <div class="section">
-        <h3>How Fans Can Support Brand Reputation</h3>
-        <p>Fans play a vital role in enhancing Taehyung and Jungkook's brand reputation. Here’s how we can help:</p>
-        <ul>
-            <li><strong style="color: #3dcf64;">Search </strong>for them on Naver daily. (E.g., "V 방탄소년단" and "정국 방탄소년단")</li>
-            <li><strong style="color: #3dcf64;">Engage </strong>positively on social media (likes, comments, shares).</li>
-            <li><strong style="color: #3dcf64;">Vote </strong>in brand reputation rankings (if available).</li>
-            <li><strong style="color: #3dcf64;">Avoid </strong>unnecessary fan wars & negativity - focus on supporting them.</li>
-            <li><strong style="color: #3dcf64;">Promote </strong>their projects (singles, albums, collabs and endorsements) to increase their visibility.</li>
-            <li><strong style="color: #3dcf64;">Support </strong>their official content (Melon, YouTube, Spotify, Apple Music).</li>
-        </ul>
-    </div>
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 04</span>
+        <h2>Platforms Worth Engaging With</h2>
 
-    <div class="section">
-        <h3>Platforms That Impact Their Brand Reputation</h3>
-        <ul>
-            <li><strong style="color: #3dcf64;">Naver:</strong> Korea’s top search engine; frequent searches improve rankings.</li>
-            <li><strong style="color: #3dcf64;">Melon:</strong> Korea’s biggest music platform; streams and searches boost visibility.</li>
-            <li><strong style="color: #3dcf64;">Google & YouTube:</strong> Global search and video trends enhance their influence.</li>
-            <li><strong style="color: #3dcf64;">Social Media:</strong> Trending content on X, Instagram, and TikTok increases impact.</li>
-            <li><strong style="color: #3dcf64;">Korean News & Articles:</strong> Reading and sharing their articles boosts recognition.</li>
-        </ul>
+        <p>
+            Different platforms offer different ways to discover, follow, and
+            engage with our artists.
+        </p>
 
-        <p>Please visit the pages below every day to increase traffic. Stay on each page for at least 2 minutes before sharing the links.</p>
-    
-        <div class="link-container">
-            <div class="link-box">
-                <h4>For Tae:</h4>
-                <ul>
-                    <li><strong>Naver:</strong> <a href="https://acortar.link/Rpnq8Z" target="_blank">Click here</a></li>
-                    <li><strong>Nate:</strong> <a href="https://acortar.link/KjsdfI" target="_blank">Click here</a></li>
-                    <li><strong>Daum:</strong> <a href="https://acortar.link/BKzwFi" target="_blank">Click here</a></li>
-                    <li><strong>Google:</strong> <a href="https://acortar.link/HDxtWM" target="_blank">Click here</a></li>
-                    <li><strong>Google KR:</strong> <a href="https://acortar.link/26Kl5e" target="_blank">Click here</a></li>
-                    <li><strong>Wiki:</strong> <a href="https://acortar.link/za8OWU" target="_blank">Click here</a></li>
-                    <li><strong>Wiki KR:</strong> <a href="https://acortar.link/pekLfL" target="_blank">Click here</a></li>
-                </ul>
+        <div class="br-platform-grid">
+            <div class="br-platform-card">
+                <h3>Naver</h3>
+                <p>
+                    A major Korean search platform where users can find news,
+                    articles, and information about our artists.
+                </p>
             </div>
-    
-            <div class="link-box">
-                <h4>For Koo:</h4>
-                <ul>
-                    <li><strong>Naver:</strong> <a href="https://acortar.link/T4d704" target="_blank">Click here</a></li>
-                    <li><strong>Nate:</strong> <a href="https://acortar.link/JvuJT0" target="_blank">Click here</a></li>
-                    <li><strong>Daum:</strong> <a href="https://acortar.link/Zqqq0W" target="_blank">Click here</a></li>
-                    <li><strong>Google:</strong> <a href="https://acortar.link/PcwQ9t" target="_blank">Click here</a></li>
-                    <li><strong>Google KR:</strong> <a href="https://acortar.link/evUh1A" target="_blank">Click here</a></li>
-                    <li><strong>Wiki:</strong> <a href="https://acortar.link/W9f2k2" target="_blank">Click here</a></li>
-                    <li><strong>Wiki KR:</strong> <a href="https://acortar.link/h02aGZ" target="_blank">Click here</a></li>
-                </ul>
+
+            <div class="br-platform-card">
+                <h3>Google</h3>
+                <p>
+                    Explore worldwide news, search results, videos, and other
+                    information about Taehyung and Jung Kook.
+                </p>
+            </div>
+
+            <div class="br-platform-card">
+                <h3>Melon</h3>
+                <p>
+                    Discover and support their music through one of Korea's
+                    major music platforms.
+                </p>
+            </div>
+
+            <div class="br-platform-card">
+                <h3>Social Media</h3>
+                <p>
+                    Follow official accounts and engage with content on X,
+                    Instagram, TikTok, and other platforms.
+                </p>
+            </div>
+
+            <div class="br-platform-card">
+                <h3>Korean News</h3>
+                <p>
+                    Read and share relevant articles and features from
+                    Korean media outlets.
+                </p>
+            </div>
+
+            <div class="br-platform-card">
+                <h3>YouTube</h3>
+                <p>
+                    Watch official music videos, interviews, performances,
+                    and other content.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 05</span>
+        <h2>Daily Search Resources</h2>
+        <p>
+            Use the links below to find Taehyung and Jung Kook across different
+            search platforms. Explore their latest news, articles, and updates.
+        </p>
+
+        <div class="br-artist-search-grid">
+            <!-- TAEHYUNG -->
+            <div class="br-artist-search-card br-tae-search">
+                <div class="br-artist-heading">
+                    <span class="br-artist-label">V</span>
+                    <h3>Kim Taehyung</h3>
+                </div>
+
+                <div class="br-search-links">
+                    <a href="https://acortar.link/Rpnq8Z" target="_blank" rel="noopener noreferrer">Naver</a>
+                    <a href="https://acortar.link/KjsdfI" target="_blank" rel="noopener noreferrer">Nate</a>
+                    <a href="https://acortar.link/BKzwFi" target="_blank" rel="noopener noreferrer">Daum</a>
+                    <a href="https://acortar.link/HDxtWM" target="_blank" rel="noopener noreferrer">Google</a>
+                    <a href="https://acortar.link/26Kl5e" target="_blank" rel="noopener noreferrer">Google Korea</a>
+                    <a href="https://acortar.link/za8OWU" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                    <a href="https://acortar.link/pekLfL" target="_blank" rel="noopener noreferrer">Wikipedia Korea</a>
+                </div>
+            </div>
+
+            <!-- JUNGKOOK -->
+            <div class="br-artist-search-card br-kook-search">
+                <div class="br-artist-heading">
+                    <span class="br-artist-label">JK</span>
+                    <h3>Jeon Jung Kook</h3>
+                </div>
+
+                <div class="br-search-links">
+                    <a href="https://acortar.link/T4d704" target="_blank" rel="noopener noreferrer">Naver</a>
+                    <a href="https://acortar.link/JvuJT0" target="_blank" rel="noopener noreferrer">Nate</a>
+                    <a href="https://acortar.link/Zqqq0W" target="_blank" rel="noopener noreferrer">Daum</a>
+                    <a href="https://acortar.link/PcwQ9t" target="_blank" rel="noopener noreferrer">Google</a>
+                    <a href="https://acortar.link/evUh1A" target="_blank" rel="noopener noreferrer">Google Korea</a>
+                    <a href="https://acortar.link/W9f2k2" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                    <a href="https://acortar.link/h02aGZ" target="_blank" rel="noopener noreferrer">Wikipedia Korea</a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="section">
-        <h3>Join TK Naver Fanbase</h3>
-        <p>Our dedicated fanbase, <a href="https://x.com/naver_taekook">TK Naver</a>, actively shares updates, articles, and blogs about Taehyung and Jungkook on X everyday. Join and participate in them!</p>
+        <p class="br-note">
+            Search links are provided as convenient starting points. Search results
+            and platform features may change over time.
+        </p>
+    </section>
+
+    <section class="guide-chapter">
+        <span class="chapter-number">CHAPTER 06</span>
+        <h2>Join the TK Naver Fanbase</h2>
+        <p>
+            Want to take part in organized Naver support for Taehyung and Jung Kook?
+            Connect with the <a href="https://x.com/naver_taekook">TK Naver Fanbase</a> to find updates, activities, and ways
+            to participate.
+        </p>
         <p>Visit <a href="https://taekooknaver.carrd.co/">TK Naver’s carrd</a> for an in-depth guide on how we can support them.</p>
-    </div>
-</div>
+    </section>
 
-<!-- Quick Tips Sticky Note -->
-<button id="toggle-sticky-note" class="sticky-note-btn">Quick Tips</button>
-<div class="sticky-notes">
-    <ul>
-        <li>Search for them on Naver daily!</li>
-        <li>Engage with social media content positively.</li>
-        <li>Stream and vote to maintain high brand reputation.</li>
-        <li>Reach out to TK Naver fanbase for guidance and participation.</li>
-    </ul>
+    <button id="toggle-sticky-note" class="sticky-note-btn">Quick Tips</button>
+    <div class="sticky-notes">
+        <ul>
+            <li>Search for Taehyung and Jung Kook on Naver regularly.</li>
+            <li>Engage positively with official content and updates.</li>
+            <li>Support their music and videos on official platforms.</li>
+            <li>Participate in available rankings and voting events.</li>
+            <li>Share their achievements and projects.</li>
+            <li>Keep the conversation respectful and positive.</li>
+            <li>Connect with the TK Naver Fanbase for organized activities.</li>
+        </ul>
+    </div>
 </div>
 
 <script>
-    document.querySelector('#toggle-sticky-note').addEventListener('click', function () {
-        document.querySelector('.sticky-notes').classList.toggle('open');
+    const stickyNote = document.querySelector('.sticky-notes');
+    const toggleButton = document.querySelector('#toggle-sticky-note');
+
+    toggleButton.addEventListener('click', function () {
+        stickyNote.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.lightbox').forEach(anchor => {
+        anchor.addEventListener('click', event => {
+            event.preventDefault();
+            const imgSrc = anchor.getAttribute('href');
+            const lightboxOverlay = document.createElement('div');
+            lightboxOverlay.style.position = 'fixed';
+            lightboxOverlay.style.top = '0';
+            lightboxOverlay.style.left = '0';
+            lightboxOverlay.style.width = '100%';
+            lightboxOverlay.style.height = '100%';
+            lightboxOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            lightboxOverlay.style.display = 'flex';
+            lightboxOverlay.style.justifyContent = 'center';
+            lightboxOverlay.style.alignItems = 'center';
+            lightboxOverlay.style.zIndex = '1000';
+
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.style.maxWidth = '90%';
+            img.style.maxHeight = '90%';
+            img.style.border = '2px solid white';
+
+            lightboxOverlay.appendChild(img);
+            document.body.appendChild(lightboxOverlay);
+
+            lightboxOverlay.addEventListener('click', () => {
+                document.body.removeChild(lightboxOverlay);
+            });
+        });
     });
 </script>
 

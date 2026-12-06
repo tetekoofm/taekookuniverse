@@ -1,4 +1,4 @@
-/************************************************** UPCOMING, HIGHLIGHTS & RECAP ****************************************************/
+/************************************************** UPCOMING & RECAP ****************************************************/
 /* =========================================
    FEATURES HERO
 ========================================= */
@@ -91,7 +91,7 @@
     line-height:1.5;
 }
 
-.upcoming-container, .highlights-container {
+.upcoming-container {
     width: 80%;
     margin: 0 auto;
     display: flex;
@@ -100,7 +100,7 @@
 }
 
 /* Horizontal Card */
-.upcoming-card, .highlights-card  {
+.upcoming-card {
     background: #111;
     border-radius: 12px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -110,12 +110,12 @@
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.upcoming-card:hover, .highlights-card:hover  {
+.upcoming-card:hover  {
     transform: translateY(-3px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 
-.upcoming-header, .highlights-header {
+.upcoming-header {
     border-bottom: 1px solid #444;
     padding-bottom: 8px;
     margin-bottom: 12px;
@@ -125,7 +125,7 @@
     align-items: center;  
 }
 
-.upcoming-title, .highlights-title {
+.upcoming-title {
     font-family: 'Fira Sans Condensed', sans-serif;
     font-weight: bold;
     font-size: 1.6rem;
@@ -134,7 +134,7 @@
     text-align: left;
 }
 
-.upcoming-date, .highlights-date  {
+.upcoming-date  {
     font-family: 'Fira Sans Condensed', sans-serif;
     font-weight: bold;
     font-size: 1.2rem;
@@ -143,7 +143,7 @@
     text-align: right;
 }
 
-.upcoming-body, .highlights-body {
+.upcoming-body {
     gap: 25px; 
     display:flex;
     flex-direction:column;
@@ -203,14 +203,14 @@
 .prev { left: 3px; }
 .next { right: 3px; }
 
-.upcoming-content, .highlights-content {
+.upcoming-content {
     flex: 1;
     display: flex;
     align-items: center;
     text-align: justify;
 }
 
-.upcoming-description, .highlights-description {
+.upcoming-description {
     font-family: 'Fira Sans Condensed', sans-serif;
     font-size: 1.1rem;
     line-height: 1.6;
@@ -305,17 +305,17 @@
 
 /* Responsive adjustments */
 @media screen and (min-width: 769px) and (max-width: 1370px) {   
-    .upcoming-title, .highlights-title {
+    .upcoming-title {
         font-size: 1.4rem;
         margin: 0;
     }
     
-    .upcoming-date, .highlights-date {
+    .upcoming-date {
         font-size: 1.4rem;
         margin: 0; 
     }
 
-    .upcoming-body, .highlights-body {
+    .upcoming-body {
         flex-direction: column;
         gap: 10px;
     }
@@ -331,11 +331,11 @@
         height: auto;
     }
 
-    .upcoming-content, .highlights-content {
+    .upcoming-content {
         width: 100%;
     }
 
-    .upcoming-description, .highlights-description {
+    .upcoming-description {
         font-size: 1.1rem;
     }
 
@@ -379,17 +379,17 @@
 
 /* Mobile Styles */
 @media (max-width: 768px) {   
-    .upcoming-title, .highlights-title {
+    .upcoming-title {
         font-size: 0.7rem !important;
         margin: 0;
     }
     
-    .upcoming-date, .highlights-date {
+    .upcoming-date {
         font-size: 0.7rem !important;
         margin: 0; 
     }
 
-    .upcoming-body, .highlights-body {
+    .upcoming-body {
         flex-direction: column; 
         gap: 10px !important;
     }
@@ -416,7 +416,7 @@
         object-fit: cover;
     }
     
-    .upcoming-content, .highlights-content {
+    .upcoming-content {
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -424,7 +424,7 @@
         text-align: justify;
     }
 
-    .upcoming-description, .highlights-description {
+    .upcoming-description {
         font-size: 0.65rem; 
         line-height: 1.2;
     }
