@@ -1,19 +1,44 @@
 {% extends "00.base.html" %}
-{% block title %}Kookie's Golden Kitchen{% endblock %}
+{% block title %}Kookie's Golden Kitchen | TKU Theme Park Recipe Collection{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/kookies_golden_kitchen.css') }}">
 {% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Open the Golden Recipe Collection in Kookie's Golden Kitchen at TKU Theme Park. Browse Jungkook's recipes, cooking steps, ingredients, and memorable kitchen moments.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Kookie's Golden Kitchen | TKU Theme Park Recipe Collection">
+    <meta property="og:description" content="Discover Jungkook's recipes, memories, and kitchen moments across bread, noodles, rice, meat, eggs, snacks, and drinks at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/kookies_golden_kitchen.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Kookie's Golden Kitchen - TKU Theme Park",
+      "description": "Interactive recipe chest and cooking memory collection in Food Street at TKU Theme Park.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 <section class="golden-kitchen">
     <div class="kitchen-header">
-        <img class="ckbook-logo" src="/static/images/games/CKBook.png" alt="Kookie's Golden Kitchen"> 
+        <img class="ckbook-logo" src="/static/images/games/CKBook.webp" alt="Kookie's Golden Kitchen"> 
         <p>Discover recipes, memories, and little moments from Jungkook's kitchen.</p>
     </div>
     <div class="kitchen-room">
         <div class="recipe-chest" id="recipeChest">
             <div class="chest-lid" id="chestLid">
                 <div class="sparkles">✨ ✨ ✨</div>
-                <!-- <img class="jkkitchen-logo" src="/static/images/games/jkkitchen.png" alt="Kookie's Golden Kitchen"> -->
+                <!-- <img class="jkkitchen-logo" src="/static/images/games/jkkitchen.webp" alt="Kookie's Golden Kitchen"> -->
                 <h2>Golden Recipe Collection</h2>
                 <p>Click to Open</p>
             </div>

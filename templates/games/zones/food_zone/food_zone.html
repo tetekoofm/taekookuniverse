@@ -1,9 +1,33 @@
 {% extends "00.base.html" %}
-{% block title %}Food Zone{% endblock %}
+{% block title %}Food Street | TKU Theme Park Cooking Games &amp; Recipes{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Explore Food Street at TKU Theme Park. Step into Kookie's Golden Kitchen for recipes and cooking moments, or play Cook With TaeKook.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Food Street | TKU Theme Park Cooking Games &amp; Recipes">
+    <meta property="og:description" content="Cook, create, and explore culinary experiences in Food Street at TKU Theme Park with Kookie's Golden Kitchen and Cook With TaeKook.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/food_zone.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Food Street - TKU Theme Park",
+      "description": "Culinary zone in TKU Theme Park featuring Kookie's Golden Kitchen and Cook With TaeKook.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="park-zone-page food-zone-page">
-    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/food_zone.png') }}')"></div>
+    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/food_zone.webp') }}')"></div>
 
     <section class="zone-header">
         <h1>🍔 Food Street</h1>
@@ -13,7 +37,7 @@
     <section class="zone-attractions">
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/kookies_golden_kitchen.png') }}">
+            <img src="{{ url_for('static', filename='images/games/kookies_golden_kitchen.webp') }}">
             <h2>🐰 Kookie's Golden Kitchen</h2>
             <p>Step into Jungkook's kitchen and explore his creative recipes, cooking moments and golden memories.</p>
             <!-- <button>Coming Soon</button> -->
@@ -21,7 +45,7 @@
         </div>
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/cook_with_taekook.png') }}">
+            <img src="{{ url_for('static', filename='images/games/cook_with_taekook.webp') }}">
             <h2>👨‍🍳 Cook With TaeKook</h2>
             <p>
                 Help Chef Tae and Chef Koo collect ingredients,

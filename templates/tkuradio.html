@@ -3,7 +3,8 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tkuradio.css') }}">
 {% endblock %}
 
-{% block title %}TKU Radio{% endblock %}
+{% block title %}TKU Radio: TaeKook Music Stream | TaeKook Universe{% endblock %}
+{% block meta_description %}Listen to TKU Radio for non-stop TaeKook music: Taehyung and Jung Kook's songs, playlists and more, streaming anytime.{% endblock %}
 {% block content %}
 
 <div class="main-content">
@@ -75,7 +76,7 @@
             </div>
         </div>
         <div class="dj-message">
-            <img id="dj-avatar" src="{{ url_for('static', filename='images/admins/ily.png') }}" alt="DJ">
+            <img id="dj-avatar" src="{{ url_for('static', filename='images/admins/ily.webp') }}" alt="DJ">
             <div class="dj-info">
                 <h3 id="dj-name">ILY</h3>
                 <p id="dj-text">Welcome to TKU Radio 💜</p>
@@ -207,7 +208,7 @@
 
         ily:{
             name:"🤟 ILY",
-            image:"{{ url_for('static', filename='images/admins/ily.png') }}",
+            image:"{{ url_for('static', filename='images/admins/ily.webp') }}",
             messages:[
                 "Welcome to TKU Radio! Thanks for spending a little time with us. 💜",
                 "Hope today's playlist has one of your favorites.",
@@ -220,7 +221,7 @@
 
         snowy:{
             name:"❄️ Snowy",
-            image:"{{ url_for('static', filename='images/admins/snowy.png') }}",
+            image:"{{ url_for('static', filename='images/admins/snowy.webp') }}",
             messages:[
                 "Snowy here! Hope you're having a wonderful day.",
                 "Enjoy today's random TaeKook playlist.",
@@ -233,7 +234,7 @@
 
         berry:{
             name:"🍓 Berry",
-            image:"{{ url_for('static', filename='images/admins/berry.png') }}",
+            image:"{{ url_for('static', filename='images/admins/berry.webp') }}",
             messages:[
                 "Berry here! Let's enjoy another favorite together.",
                 "Nothing beats good music and good company.",
@@ -246,7 +247,7 @@
 
         ghosty:{
             name:"👻 Ghosty",
-            image:"{{ url_for('static', filename='images/admins/ghosty.png') }}",
+            image:"{{ url_for('static', filename='images/admins/ghosty.webp') }}",
             messages:[
                 "Ghosty checking in!",
                 "Let's see what the shuffle gives us next.",
@@ -259,7 +260,7 @@
 
         clovy:{
             name:"🍀 Clovy",
-            image:"{{ url_for('static', filename='images/admins/clovy.png') }}",
+            image:"{{ url_for('static', filename='images/admins/clovy.webp') }}",
             messages:[
                 "Clovy here! Sending purple vibes your way.",
                 "Hope this playlist brightens your day.",

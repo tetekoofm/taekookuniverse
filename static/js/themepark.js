@@ -18,16 +18,68 @@ document.addEventListener("DOMContentLoaded",()=>{
         hour12:false
     }).format(new Date());
 
-    if(image){
-        if(hour>=6 && hour<18){
-            image.style.backgroundImage=
-            "url('/static/images/games/themepark/themepark_day.png')";
+
+    if (image) {
+        const now = new Date();
+        const hour = now.getHours();
+        const month = now.getMonth() + 1;
+    
+        // Detect hemisphere using the visitor's timezone
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    
+        const southernTimezones = [
+            "Australia/",
+            "Pacific/Auckland",
+            "Pacific/Fiji",
+            "Pacific/Apia",
+            "Pacific/Tongatapu",
+            "Indian/Mauritius",
+            "Indian/Maldives"
+        ];
+    
+        const isSouthern = southernTimezones.some(zone =>
+            timezone.startsWith(zone)
+        );
+    
+        let backgroundImage;
+    
+        // Night theme remains the same worldwide
+        if (hour < 6 || hour >= 18) {
+            backgroundImage = "themepark_night.webp";
+        } else {
+            let season = "day";
+    
+            if (isSouthern) {
+                // Southern Hemisphere
+                if (month >= 3 && month <= 5) {
+                    season = "fall";
+                } else if (month >= 6 && month <= 8) {
+                    season = "winter";
+                } else if (month >= 9 && month <= 11) {
+                    season = "spring";
+                } else {
+                    season = "summer";
+                }
+            } else {
+                // Northern Hemisphere (default)
+                if (month >= 3 && month <= 5) {
+                    season = "spring";
+                } else if (month >= 6 && month <= 8) {
+                    season = "summer";
+                } else if (month >= 9 && month <= 11) {
+                    season = "fall";
+                } else {
+                    season = "winter";
+                }
+            }
+    
+            backgroundImage = `themepark_${season}.webp`;
         }
-        else{
-            image.style.backgroundImage=
-            "url('/static/images/games/themepark/themepark_night.png')";
-        }
+    
+        image.style.backgroundImage =
+            `url('/static/images/games/themepark/${backgroundImage}')`;
     }
+    
 
     if(questionBox){
         fetch("/static/json/themeparkpass.json")

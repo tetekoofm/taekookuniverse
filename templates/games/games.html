@@ -1,5 +1,31 @@
 {% extends "00.base.html" %}
-{% block title %}TKU Theme Park{% endblock %}
+
+{% block title %}TKU Theme Park Entrance | Claim Your Free Park Pass{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <meta name="description" content="Step up to the TKU Theme Park Entrance, answer the Gatekeeper's trivia question, and claim your free TKU Gold Park Pass to explore interactive games and zones.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="TKU Theme Park Entrance | Claim Your Free Park Pass">
+    <meta property="og:description" content="Answer the Gatekeeper's question to unlock your free TKU Gold Park Pass and enter TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/themepark_day.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "TKU Theme Park Entrance",
+      "description": "Interactive entrance gate to TKU Theme Park where visitors answer a question to receive a free Gold Park Pass.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="themepark-entrance">

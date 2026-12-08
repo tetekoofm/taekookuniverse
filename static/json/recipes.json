@@ -4,12 +4,12 @@
       "name":"Strawberry Milkshake",
       "category":"beverages",
       "ingredients":[
-        {"name":"Strawberries","emoji":"🍓","image":"strawberries.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Ice Cream","emoji":"🍦","image":"icecream.png"}
+        {"name":"Strawberries","emoji":"🍓","image":"strawberries.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Ice Cream","emoji":"🍦","image":"icecream.webp"}
       ],
-      "appliance":{"name":"Blender","image":"blender.png"},
+      "appliance":{"name":"Blender","image":"blender.webp"},
       "steps":[
         {
           "step":1,
@@ -32,12 +32,12 @@
       "name":"Banana Milkshake",
       "category":"beverages",
       "ingredients":[
-        {"name":"Banana","emoji":"🍌","image":"banana.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Honey","emoji":"🍯","image":"honey.png"},
-        {"name":"Ice Cream","emoji":"🍦","image":"icecream.png"}
+        {"name":"Banana","emoji":"🍌","image":"banana.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Honey","emoji":"🍯","image":"honey.webp"},
+        {"name":"Ice Cream","emoji":"🍦","image":"icecream.webp"}
       ],
-      "appliance":{"name":"Blender","image":"blender.png"},
+      "appliance":{"name":"Blender","image":"blender.webp"},
       "steps":[
         {
           "step":1,
@@ -60,12 +60,12 @@
       "name":"Hot Chocolate",
       "category":"beverages",
       "ingredients":[
-        {"name":"Cocoa Powder","emoji":"🍫","image":"cocoa.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Whipped Cream","emoji":"🍦","image":"whipped_cream.png"}
+        {"name":"Cocoa Powder","emoji":"🍫","image":"cocoa.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Whipped Cream","emoji":"🍦","image":"whipped_cream.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -93,10 +93,10 @@
       "name":"Chocolate Milk",
       "category":"beverages",
       "ingredients":[
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Chocolate Syrup","emoji":"🍫","image":"chocolate_syrup.png"}
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Chocolate Syrup","emoji":"🍫","image":"chocolate_syrup.webp"}
       ],
-      "appliance":{"name":"Blender","image":"blender.png"},
+      "appliance":{"name":"Blender","image":"blender.webp"},
       "steps":[
         {
           "step":1,
@@ -119,12 +119,12 @@
       "name":"Milk Tea",
       "category":"beverages",
       "ingredients":[
-        {"name":"Water","emoji":"💧","image":"water.png"},
-        {"name":"Tea","emoji":"🍵","image":"tea_powder.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"}
+        {"name":"Water","emoji":"💧","image":"water.webp"},
+        {"name":"Tea","emoji":"🍵","image":"tea_powder.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"}
       ],
-      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.png"},
+      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.webp"},
       "steps":[
         {
           "step":1,
@@ -147,14 +147,14 @@
       "name":"Boba Milk Tea",
       "category":"beverages",
       "ingredients":[
-        {"name":"Water","emoji":"💧","image":"water.png"},
-        {"name":"Tea","emoji":"🍵","image":"tea_powder.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Ice","emoji":"🧊","image":"ice.png"},
-        {"name":"Boba Pearls","emoji":"🟤","image":"boba.png"}
+        {"name":"Water","emoji":"💧","image":"water.webp"},
+        {"name":"Tea","emoji":"🍵","image":"tea_powder.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Ice","emoji":"🧊","image":"ice.webp"},
+        {"name":"Boba Pearls","emoji":"🟤","image":"boba.webp"}
       ],
-      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.png"},
+      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.webp"},
       "steps":[
         {
           "step":1,
@@ -177,12 +177,12 @@
       "name":"Coffee",
       "category":"beverages",
       "ingredients":[
-        {"name":"Water","emoji":"💧","image":"water.png"},
-        {"name":"Coffee Powder","emoji":"☕","image":"coffee_powder.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"}
+        {"name":"Water","emoji":"💧","image":"water.webp"},
+        {"name":"Coffee Powder","emoji":"☕","image":"coffee_powder.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"}
       ],
-      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.png"},
+      "appliance":{"name":"Tea_Coffee","image":"tea_coffee.webp"},
       "steps":[
         {
           "step":1,
@@ -205,12 +205,12 @@
       "name":"Lemonade",
       "category":"beverages",
       "ingredients":[
-        {"name":"Lemon","emoji":"🍋","image":"lemon.png"},
-        {"name":"Water","emoji":"💧","image":"water.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Ice","emoji":"🧊","image":"ice.png"}
+        {"name":"Lemon","emoji":"🍋","image":"lemon.webp"},
+        {"name":"Water","emoji":"💧","image":"water.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Ice","emoji":"🧊","image":"ice.webp"}
       ],
-      "appliance":{"name":"Pitcher","image":"pitcher.png"},
+      "appliance":{"name":"Pitcher","image":"pitcher.webp"},
       "steps":[
         {
           "step":1,
@@ -241,12 +241,12 @@
       "name":"Scrambled Eggs",
       "category":"food",
       "ingredients":[
-        {"name":"Eggs","emoji":"🥚","image":"eggs.png"},
-        {"name":"Salt","emoji":"🧂","image":"salt.png"},
-        {"name":"Butter","emoji":"🧈","image":"butter.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"}
+        {"name":"Eggs","emoji":"🥚","image":"eggs.webp"},
+        {"name":"Salt","emoji":"🧂","image":"salt.webp"},
+        {"name":"Butter","emoji":"🧈","image":"butter.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -274,13 +274,13 @@
       "name":"Mashed Potatoes",
       "category":"food",
       "ingredients":[
-        {"name":"Potatoes","emoji":"🥔","image":"potatoes.png"},
-        {"name":"Butter","emoji":"🧈","image":"butter.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Salt","emoji":"🧂","image":"salt.png"},
-        {"name":"Pepper","emoji":"⚫","image":"pepper.png"}
+        {"name":"Potatoes","emoji":"🥔","image":"potatoes.webp"},
+        {"name":"Butter","emoji":"🧈","image":"butter.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Salt","emoji":"🧂","image":"salt.webp"},
+        {"name":"Pepper","emoji":"⚫","image":"pepper.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -308,14 +308,14 @@
       "name":"Blueberry Pancakes",
       "category":"food",
       "ingredients":[
-        {"name":"Flour","emoji":"🌾","image":"flour.png"},
-        {"name":"Eggs","emoji":"🥚","image":"eggs.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Baking Powder","emoji":"🥣","image":"baking_powder.png"},
-        {"name":"Blueberries","emoji":"🫐","image":"blueberries.png"}
+        {"name":"Flour","emoji":"🌾","image":"flour.webp"},
+        {"name":"Eggs","emoji":"🥚","image":"eggs.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Baking Powder","emoji":"🥣","image":"baking_powder.webp"},
+        {"name":"Blueberries","emoji":"🫐","image":"blueberries.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -343,14 +343,14 @@
       "name":"Strawberry Pancakes",
       "category":"food",
       "ingredients":[
-        {"name":"Flour","emoji":"🌾","image":"flour.png"},
-        {"name":"Eggs","emoji":"🥚","image":"eggs.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Baking Powder","emoji":"🥣","image":"baking_powder.png"},
-        {"name":"Strawberries","emoji":"🍓","image":"strawberries.png"}
+        {"name":"Flour","emoji":"🌾","image":"flour.webp"},
+        {"name":"Eggs","emoji":"🥚","image":"eggs.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Baking Powder","emoji":"🥣","image":"baking_powder.webp"},
+        {"name":"Strawberries","emoji":"🍓","image":"strawberries.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -378,13 +378,13 @@
       "name":"French Toast",
       "category":"food",
       "ingredients":[
-        {"name":"Bread Slices","emoji":"🍞","image":"bread.png"},
-        {"name":"Eggs","emoji":"🥚","image":"eggs.png"},
-        {"name":"Milk","emoji":"🥛","image":"milk.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Cinnamon","emoji":"🌿","image":"cinnamon.png"}
+        {"name":"Bread Slices","emoji":"🍞","image":"bread.webp"},
+        {"name":"Eggs","emoji":"🥚","image":"eggs.webp"},
+        {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Cinnamon","emoji":"🌿","image":"cinnamon.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -412,13 +412,13 @@
       "name":"Salad",
       "category":"food",
       "ingredients":[
-        {"name":"Lettuce","emoji":"🥬","image":"lettuce.png"},
-        {"name":"Tomatoes","emoji":"🍅","image":"tomatoes.png"},
-        {"name":"Cucumber","emoji":"🥒","image":"cucumber.png"},
-        {"name":"Olive Oil","emoji":"🫒","image":"olive_oil.png"},
-        {"name":"Salt","emoji":"🧂","image":"salt.png"}
+        {"name":"Lettuce","emoji":"🥬","image":"lettuce.webp"},
+        {"name":"Tomatoes","emoji":"🍅","image":"tomatoes.webp"},
+        {"name":"Cucumber","emoji":"🥒","image":"cucumber.webp"},
+        {"name":"Olive Oil","emoji":"🫒","image":"olive_oil.webp"},
+        {"name":"Salt","emoji":"🧂","image":"salt.webp"}
       ],
-      "appliance":{"name":"Bowl","image":"bowl.png"},
+      "appliance":{"name":"Bowl","image":"bowl.webp"},
       "steps":[
         {
           "step":1,
@@ -446,11 +446,11 @@
       "name":"Grilled Cheese Sandwich",
       "category":"food",
       "ingredients":[
-        {"name":"Bread Slices","emoji":"🍞","image":"bread.png"},
-        {"name":"Cheese","emoji":"🧀","image":"cheese.png"},
-        {"name":"Butter","emoji":"🧈","image":"butter.png"}
+        {"name":"Bread Slices","emoji":"🍞","image":"bread.webp"},
+        {"name":"Cheese","emoji":"🧀","image":"cheese.webp"},
+        {"name":"Butter","emoji":"🧈","image":"butter.webp"}
       ],
-      "appliance":{"name":"Toaster","image":"toaster.png"},
+      "appliance":{"name":"Toaster","image":"toaster.webp"},
       "steps":[
         {
           "step":1,
@@ -478,13 +478,13 @@
       "name":"Spaghetti",
       "category":"food",
       "ingredients":[
-        {"name":"Spaghetti","emoji":"🍝","image":"spaghetti.png"},
-        {"name":"Tomato Sauce","emoji":"🍅","image":"tomato_sauce.png"},
-        {"name":"Salt","emoji":"🧂","image":"salt.png"},
-        {"name":"Olive Oil","emoji":"🫒","image":"olive_oil.png"},
-        {"name":"Parmesan Cheese","emoji":"🧀","image":"parmesan.png"}
+        {"name":"Spaghetti","emoji":"🍝","image":"spaghetti.webp"},
+        {"name":"Tomato Sauce","emoji":"🍅","image":"tomato_sauce.webp"},
+        {"name":"Salt","emoji":"🧂","image":"salt.webp"},
+        {"name":"Olive Oil","emoji":"🫒","image":"olive_oil.webp"},
+        {"name":"Parmesan Cheese","emoji":"🧀","image":"parmesan.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -512,14 +512,14 @@
       "name":"Kimchi Fried Rice",
       "category":"food",
       "ingredients":[
-        {"name":"Rice","emoji":"🍚","image":"rice.png"},
-        {"name":"Kimchi","emoji":"🥬","image":"kimchi.png"},
-        {"name":"Vegetables","emoji":"🥕","image":"vegetables.png"},
-        {"name":"Egg","emoji":"🥚","image":"egg.png"},
-        {"name":"Soy Sauce","emoji":"🧂","image":"soy_sauce.png"},
-        {"name":"Sesame Oil","emoji":"🫒","image":"sesame_oil.png"}
+        {"name":"Rice","emoji":"🍚","image":"rice.webp"},
+        {"name":"Kimchi","emoji":"🥬","image":"kimchi.webp"},
+        {"name":"Vegetables","emoji":"🥕","image":"vegetables.webp"},
+        {"name":"Egg","emoji":"🥚","image":"egg.webp"},
+        {"name":"Soy Sauce","emoji":"🧂","image":"soy_sauce.webp"},
+        {"name":"Sesame Oil","emoji":"🫒","image":"sesame_oil.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -547,13 +547,13 @@
       "name":"Tteokbokki",
       "category":"food",
       "ingredients":[
-        {"name":"Rice cakes","emoji":"🍚","image":"rice_cakes.png"},
-        {"name":"Fish cakes","emoji":"🐟","image":"fish_cakes.png"},
-        {"name":"Gochujang sauce","emoji":"🌶️","image":"gochujang_sauce.png"},
-        {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-        {"name":"Green onions","emoji":"🧅","image":"green_onions.png"}
+        {"name":"Rice cakes","emoji":"🍚","image":"rice_cakes.webp"},
+        {"name":"Fish cakes","emoji":"🐟","image":"fish_cakes.webp"},
+        {"name":"Gochujang sauce","emoji":"🌶️","image":"gochujang_sauce.webp"},
+        {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+        {"name":"Green onions","emoji":"🧅","image":"green_onions.webp"}
       ],
-      "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+      "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
       "steps":[
         {
           "step":1,
@@ -581,13 +581,13 @@
       "name":"Fruit Salad",
       "category":"food",
       "ingredients":[
-        {"name":"Apple","emoji":"🍎","image":"apple.png"},
-        {"name":"Banana","emoji":"🍌","image":"banana.png"},
-        {"name":"Orange","emoji":"🍊","image":"orange.png"},
-        {"name":"Grapes","emoji":"🍇","image":"grapes.png"},
-        {"name":"Honey","emoji":"🍯","image":"honey.png"}
+        {"name":"Apple","emoji":"🍎","image":"apple.webp"},
+        {"name":"Banana","emoji":"🍌","image":"banana.webp"},
+        {"name":"Orange","emoji":"🍊","image":"orange.webp"},
+        {"name":"Grapes","emoji":"🍇","image":"grapes.webp"},
+        {"name":"Honey","emoji":"🍯","image":"honey.webp"}
       ],
-      "appliance":{"name":"Bowl","image":"bowl.png"},
+      "appliance":{"name":"Bowl","image":"bowl.webp"},
       "steps":[
         {
           "step":1,
@@ -618,17 +618,17 @@
         "name":"Uni Cream Shrimp Pasta",
         "category":"chefKooSpecial",
         "ingredients":[
-          {"name":"Pasta","emoji":"🍝","image":"spaghetti.png"},
-          {"name":"Shrimp","emoji":"🍤","image":"shrimp.png"},
-          {"name":"Garlic","emoji":"🧄","image":"garlic.png"},
-          {"name":"Uni soy sauce","emoji":"🧂","image":"uni_sauce.png"},
-          {"name":"Heavy cream","emoji":"🥛","image":"cream.png"},
-          {"name":"Butter","emoji":"🧈","image":"butter.png"},
-          {"name":"Sugar","emoji":"🍬","image":"sugar.png"},
-          {"name":"Cheese","emoji":"🧀","image":"cheese.png"},
-          {"name":"Green onion","emoji":"🧅","image":"green_onion.png"}
+          {"name":"Pasta","emoji":"🍝","image":"spaghetti.webp"},
+          {"name":"Shrimp","emoji":"🍤","image":"shrimp.webp"},
+          {"name":"Garlic","emoji":"🧄","image":"garlic.webp"},
+          {"name":"Uni soy sauce","emoji":"🧂","image":"uni_sauce.webp"},
+          {"name":"Heavy cream","emoji":"🥛","image":"cream.webp"},
+          {"name":"Butter","emoji":"🧈","image":"butter.webp"},
+          {"name":"Sugar","emoji":"🍬","image":"sugar.webp"},
+          {"name":"Cheese","emoji":"🧀","image":"cheese.webp"},
+          {"name":"Green onion","emoji":"🧅","image":"green_onion.webp"}
         ],
-        "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+        "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
         "steps":[
           {
             "step":1,
@@ -666,15 +666,15 @@
         "name":"Bulguri Ramen",
         "category":"chefKooSpecial",
         "ingredients":[
-          {"name":"Ramen","emoji":"🍜","image":"ramen.png"},
-          {"name":"Buldak sauce","emoji":"🌶️","image":"buldak_sauce.png"},
-          {"name":"Neoguri garnish","emoji":"🦀","image":"neoguri_garnish.png"},
-          {"name":"Water","emoji":"💧","image":"water.png"},
-          {"name":"Sesame","emoji":"🧂","image":"sesame_seeds.png"},
-          {"name":"Mayo","emoji":"🥄","image":"mayo.png"},
-          {"name":"Seaweed","emoji":"🌿","image":"seaweed.png"}
+          {"name":"Ramen","emoji":"🍜","image":"ramen.webp"},
+          {"name":"Buldak sauce","emoji":"🌶️","image":"buldak_sauce.webp"},
+          {"name":"Neoguri garnish","emoji":"🦀","image":"neoguri_garnish.webp"},
+          {"name":"Water","emoji":"💧","image":"water.webp"},
+          {"name":"Sesame","emoji":"🧂","image":"sesame_seeds.webp"},
+          {"name":"Mayo","emoji":"🥄","image":"mayo.webp"},
+          {"name":"Seaweed","emoji":"🌿","image":"seaweed.webp"}
         ],
-        "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+        "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
         "steps":[
           {
             "step":1,
@@ -712,15 +712,15 @@
         "name":"BulMayo Perilla Oil Makguksu",
         "category":"chefKooSpecial",
         "ingredients":[
-          {"name":"Buckwheat noodles","emoji":"🍜","image":"buckwheat_noodles.png"},
-          {"name":"Perilla oil","emoji":"🫒","image":"perilla_oil.png"},
-          {"name":"Cham sauce","emoji":"🌶️","image":"cham_sauce.png"},
-          {"name":"Buldak sauce","emoji":"🌶️","image":"buldak_sauce.png"},
-          {"name":"Buldak mayo","emoji":"🥄","image":"buldak_mayo.png"},
-          {"name":"Egg yolk","emoji":"🥚","image":"egg_yolk.png"},
-          {"name":"Seaweed flakes","emoji":"🌿","image":"seaweed_flakes.png"}
+          {"name":"Buckwheat noodles","emoji":"🍜","image":"buckwheat_noodles.webp"},
+          {"name":"Perilla oil","emoji":"🫒","image":"perilla_oil.webp"},
+          {"name":"Cham sauce","emoji":"🌶️","image":"cham_sauce.webp"},
+          {"name":"Buldak sauce","emoji":"🌶️","image":"buldak_sauce.webp"},
+          {"name":"Buldak mayo","emoji":"🥄","image":"buldak_mayo.webp"},
+          {"name":"Egg yolk","emoji":"🥚","image":"egg_yolk.webp"},
+          {"name":"Seaweed flakes","emoji":"🌿","image":"seaweed_flakes.webp"}
         ],
-        "appliance":{"name":"Pan_Pot","image":"pan_pot.png"},
+        "appliance":{"name":"Pan_Pot","image":"pan_pot.webp"},
         "steps":[
           {
             "step":1,
@@ -758,15 +758,15 @@
         "name":"Scrambled Egg Toast with Jam",
         "category":"chefKooSpecial",
         "ingredients":[
-          {"name":"Bread Slices","emoji":"🍞","image":"bread.png"},
-          {"name":"Eggs","emoji":"🥚","image":"eggs.png"},
-          {"name":"Milk","emoji":"🥛","image":"milk.png"},
-          {"name":"Salt","emoji":"🧂","image":"salt.png"},
-          {"name":"Pepper","emoji":"⚫","image":"pepper.png"},
-          {"name":"Butter","emoji":"🧈","image":"butter.png"},
-          {"name":"Strawberry jam","emoji":"🍓","image":"strawberry_jam.png"}
+          {"name":"Bread Slices","emoji":"🍞","image":"bread.webp"},
+          {"name":"Eggs","emoji":"🥚","image":"eggs.webp"},
+          {"name":"Milk","emoji":"🥛","image":"milk.webp"},
+          {"name":"Salt","emoji":"🧂","image":"salt.webp"},
+          {"name":"Pepper","emoji":"⚫","image":"pepper.webp"},
+          {"name":"Butter","emoji":"🧈","image":"butter.webp"},
+          {"name":"Strawberry jam","emoji":"🍓","image":"strawberry_jam.webp"}
         ],
-        "appliance":{"name":"Toaster","image":"toaster.png"},
+        "appliance":{"name":"Toaster","image":"toaster.webp"},
         "steps":[
           {
             "step":1,

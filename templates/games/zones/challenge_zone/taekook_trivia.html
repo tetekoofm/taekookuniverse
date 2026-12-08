@@ -4,7 +4,31 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/taekook_trivia.css') }}">
 {% endblock %}
 
-{% block title %}Taekook Trivia{% endblock %}
+{% block title %}TaeKook Trivia | TKU Theme Park 60-Second Quiz{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play TaeKook Trivia in the Challenge Zone at TKU Theme Park. Answer as many questions about Tae and Koo as you can in 60 seconds and beat your high score.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="TaeKook Trivia | TKU Theme Park 60-Second Quiz">
+    <meta property="og:description" content="Race the 60-second clock in TaeKook Trivia at TKU Theme Park and see how many questions you can solve.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/taekook_trivia.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "TaeKook Trivia",
+      "description": "60-second timed trivia quiz game in TKU Theme Park testing knowledge about Tae and Koo.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
+{% endblock %}
 
 {% block content %}
 <div class="trivia-game">

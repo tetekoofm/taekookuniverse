@@ -3,7 +3,43 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/discography.css') }}">
 {% endblock %}
 
-{% block title %}Rhythm of Taekook{% endblock %}
+{% block title %}TaeKook Music, Playlists &amp; Performances | TaeKook Universe{% endblock %}
+{% block meta_description %}Explore Taehyung and Jung Kook's music: discography, playlists, performances, lyrics to learn and TKU Radio, all in one place.{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="TaeKook Music, Playlists &amp; Performances | TaeKook Universe">
+    <meta property="og:description" content="Explore Taehyung and Jung Kook's music, playlists, and music videos across streaming platforms on Rhythm of Taekook.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Rhythm of Taekook: Music, Playlists & Performances",
+      "description": "Discography hub featuring playlists and music videos for Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="main-content">

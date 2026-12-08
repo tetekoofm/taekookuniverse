@@ -3,7 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santa's Delivery Dash</title>
+<title>Santa's Delivery Dash | TKU Theme Park Holiday Game</title>
+<meta name="description" content="Play Santa's Delivery Dash in Winter Zone at TKU Theme Park. Catch gifts and stars, dodge snowmen and snowflakes, and beat the 30-second timer.">
+<link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:title" content="Santa's Delivery Dash | TKU Theme Park Holiday Game">
+<meta property="og:description" content="Move Santa across the screen to catch gifts and bonus stars while avoiding obstacles in 30 seconds at TKU Theme Park.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+<meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/christmas/santa.webp') }}">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Santa's Delivery Dash",
+  "description": "30-second holiday arcade mini-game in TKU Theme Park where players catch gifts and power-ups while avoiding obstacles.",
+  "url": "https://www.taekookuniverse.com{{ request.path }}",
+  "applicationCategory": "Game"
+}
+</script>
+
 {% include 'components/pwa_setup.html' %}
 
 <style>
@@ -360,18 +382,18 @@ let timer = 30;
 let objects = [];
 
 // Images
-const santaImgSrc = "{{ url_for('static', filename='images/games/christmas/santa.png') }}";
+const santaImgSrc = "{{ url_for('static', filename='images/games/christmas/santa.webp') }}";
 const giftImages = [
-  "{{ url_for('static', filename='images/games/christmas/tata.png') }}",
-  "{{ url_for('static', filename='images/games/christmas/cooky.png') }}",
-  "{{ url_for('static', filename='images/games/christmas/green_gift.png') }}",
-  "{{ url_for('static', filename='images/games/christmas/purple_gift.png') }}"
+  "{{ url_for('static', filename='images/games/christmas/tata.webp') }}",
+  "{{ url_for('static', filename='images/games/christmas/cooky.webp') }}",
+  "{{ url_for('static', filename='images/games/christmas/green_gift.webp') }}",
+  "{{ url_for('static', filename='images/games/christmas/purple_gift.webp') }}"
 ];
 const obstacleImages = [
-  "{{ url_for('static', filename='images/games/christmas/snowflake.png') }}",
-  "{{ url_for('static', filename='images/games/christmas/snowman.png') }}"
+  "{{ url_for('static', filename='images/games/christmas/snowflake.webp') }}",
+  "{{ url_for('static', filename='images/games/christmas/snowman.webp') }}"
 ];
-const powerupImage = "{{ url_for('static', filename='images/games/christmas/star.png') }}";
+const powerupImage = "{{ url_for('static', filename='images/games/christmas/star.webp') }}";
 
 document.getElementById('startGameBtn').addEventListener('click', () => {
 

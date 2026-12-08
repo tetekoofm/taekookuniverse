@@ -1,10 +1,34 @@
 {% extends "00.base.html" %}
-{% block title %}Winter Zone{% endblock %}
+{% block title %}Festival Village | TKU Theme Park Seasonal &amp; Holiday Games{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Visit Festival Village in the Winter Zone at TKU Theme Park. Play Santa's Delivery Dash and explore seasonal celebrations, holiday surprises, and limited-time adventures.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Festival Village | TKU Theme Park Seasonal &amp; Holiday Games">
+    <meta property="og:description" content="Explore Festival Village at TKU Theme Park—play Santa's Delivery Dash and discover magical seasonal holiday adventures.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/seasonal_zone.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Festival Village - TKU Theme Park",
+      "description": "Seasonal and holiday mini-game zone in TKU Theme Park featuring Santa's Delivery Dash.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="park-zone-page winter-zone-page">
 
-    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/seasonal_zone.png') }}')"></div>
+    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/seasonal_zone.webp') }}')"></div>
 
     <section class="zone-header">
         <h1>❄️ Festival Village</h1>
@@ -17,7 +41,7 @@
     <section class="zone-attractions">
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/santas_delivery_dash.png') }}">
+            <img src="{{ url_for('static', filename='images/games/santas_delivery_dash.webp') }}">
             <h2>🎅 Santa's Delivery Dash</h2>
             <p>
                 Help Santa deliver gifts, avoid obstacles

@@ -3,7 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cook with Taekook</title>
+<title>Cook with Taekook | Bun &amp; Bear Cafe Game</title>
+<meta name="description" content="Ride with Tae &amp; Koo to Bun &amp; Bear Cafe, collect ingredients, cook dishes, and serve happy customers in the Cook with Taekook mini-game.">
+<link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:title" content="Cook with Taekook | Bun &amp; Bear Cafe Game">
+<meta property="og:description" content="Collect ingredients, cook recipes, and serve customers at Bun &amp; Bear Cafe with Tae &amp; Koo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+<meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/cookwithtaekook/restaurant/taekook_welcome.webp') }}">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Cook with Taekook",
+  "description": "Interactive cooking and cafe simulation mini-game set at Bun & Bear Cafe with Tae and Koo.",
+  "url": "https://www.taekookuniverse.com{{ request.path }}",
+  "applicationCategory": "Game"
+}
+</script>
+
 <link rel="stylesheet" href="{{ url_for('static', filename='css/cookwithtaekook.css') }}">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Orbitron:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
 {% include 'components/pwa_setup.html' %}
@@ -37,7 +59,7 @@
     <div class="neon-road"></div>
     <!-- <div class="star" style="top:10%; left:20%;"></div> -->
     <!-- <div class="star" style="top:50%; left:70%;"></div> -->
-    <img id="motorbike" src="{{ url_for('static', filename='images/games/cookwithtaekook/ride/ridetorestaurant1.png') }}" alt="Tae & Koo on Harley">
+    <img id="motorbike" src="{{ url_for('static', filename='images/games/cookwithtaekook/ride/ridetorestaurant1.webp') }}" alt="Tae & Koo on Harley">
 </div>
 <!-- Restaurant Scene -->
 <div id="restaurantScene" class="scene hidden">
@@ -46,7 +68,7 @@
     <!-- Welcome content -->
     <div class="restaurant-content">
         <img class="taekook-welcome" 
-             src="{{ url_for('static', filename='images/games/cookwithtaekook/restaurant/taekook_welcome.png') }}" 
+             src="{{ url_for('static', filename='images/games/cookwithtaekook/restaurant/taekook_welcome.webp') }}" 
              alt="Tae & Koo Welcome">
         <h2>Welcome to</h2>
         <h1>Bun & Bear Cafe!</h1>
@@ -59,7 +81,7 @@
 <!-- Kitchen Scene -->
 <div id="kitchenScene" class="scene hidden">
     <!-- Background -->
-    <div class="kitchen-bg" style="background-image: url('{{ url_for('static', filename='images/games/cookwithtaekook/kitchen/taekook_kitchen.png') }}');"></div>
+    <div class="kitchen-bg" style="background-image: url('{{ url_for('static', filename='images/games/cookwithtaekook/kitchen/taekook_kitchen.webp') }}');"></div>
     <!-- Top Instruction Panel -->
     <div class="instruction-panel" id="instructionPanel">
         <p id="instructionText">Follow Tae & Koo's instructions to learn how the game works!</p>
@@ -191,7 +213,7 @@
 <div id="paymentScene" class="hidden">
 
     <div class="payment-bg"
-         style="background-image:url('{{ url_for('static', filename='images/games/cookwithtaekook/payment/counter.png') }}');">
+         style="background-image:url('{{ url_for('static', filename='images/games/cookwithtaekook/payment/counter.webp') }}');">
     </div>
 
     <div class="payment-options hidden">

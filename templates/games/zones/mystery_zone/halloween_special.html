@@ -3,7 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎃 Taekook Halloween Special</title>
+<title>Taekook Halloween Special | TKU Theme Park Surprise</title>
+<meta name="description" content="Celebrate the Taekook Halloween Special surprise at TKU Theme Park after tracking down Ghosty in the Halloween Hunt.">
+<link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:title" content="Taekook Halloween Special | TKU Theme Park Surprise">
+<meta property="og:description" content="You found Ghosty! Celebrate the Taekook Halloween Special bonus screen at TKU Theme Park.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+<meta property="og:image" content="https://www.taekookuniverse.com/static/images/games/halloween/ghosty.webp">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Taekook Halloween Special",
+  "description": "Halloween celebration screen in TKU Theme Park unlocked after finding Ghosty.",
+  "url": "https://www.taekookuniverse.com{{ request.path }}"
+}
+</script>
+
 <link rel="stylesheet" href="/static/css/halloweenhunt.css">
 {% include 'components/pwa_setup.html' %}
 
@@ -18,7 +39,7 @@
   <h1 class="glow">🎃 Halloween Surprise!</h1>
 
   <div class="avatar-wrapper">
-    <img src="/static/images/games/halloween/ghosty.png" alt="Ghosty Admin" class="avatar">
+    <img src="/static/images/games/halloween/ghosty.webp" alt="Ghosty Admin" class="avatar">
   </div>
 
   <div class="message glow">
@@ -28,8 +49,8 @@
   </div>
 
   <div class="taekook-gallery">
-    <img src="/static/images/games/halloween/taekook1.gif" alt="Taekook Halloween 1" onerror="this.src='/static/images/games/halloween/taekook1.png'">
-    <img src="/static/images/games/halloween/taekook2.gif" alt="Taekook Halloween 2" onerror="this.src='/static/images/games/halloween/taekook2.png'">
+    <img src="/static/images/games/halloween/taekook1.gif" alt="Taekook Halloween 1" onerror="this.src='/static/images/games/halloween/taekook1.webp'">
+    <img src="/static/images/games/halloween/taekook2.gif" alt="Taekook Halloween 2" onerror="this.src='/static/images/games/halloween/taekook2.webp'">
   </div>
 
   <audio id="halloweenAudio" autoplay loop>
@@ -45,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   for(let i=0;i<floatingCount;i++){
     const iconNum = Math.floor(Math.random() * totalHalloweenImages) + 1;
     const img = document.createElement("img");
-    img.src = `/static/images/games/halloween/${iconNum}.png`;
+    img.src = `/static/images/games/halloween/${iconNum}.webp`;
     img.className = "spooky";
 
     // Random starting position

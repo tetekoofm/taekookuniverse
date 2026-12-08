@@ -1,11 +1,33 @@
 {% extends "00.base.html" %}
-{% block title %}TKU Theme Park{% endblock %}
+
+{% block title %}TKU Theme Park | Central Plaza, Attractions & Interactive Zones{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <meta name="description" content="Explore Central Plaza at TKU Theme Park. Jump into Food Street, Melody Lane, The Hidden Trail, Challenge Arena, and Festival Village.">
+    <meta property="og:title" content="TKU Theme Park - Central Plaza & Zones">
+    <meta property="og:description" content="Start at Central Plaza and explore five themed zones at TKU Theme Park: food, music, mystery, challenges, and seasonal festivities.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/games/themepark/themepark_day.webp', _external=True) }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristAttraction",
+      "name": "TKU Theme Park - Central Plaza",
+      "description": "Interactive hub of TKU Theme Park connecting Food Street, Melody Lane, The Hidden Trail, Challenge Arena, and Festival Village.",
+      "url": "{{ request.url }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
     
 <div class="park-plaza">
-    
     <div class="plaza-overlay"></div>
-
     <div class="plaza-header">
         <h1>🎡 Central Plaza</h1>
         <p> Welcome to the heart of TKU Theme Park! 
@@ -14,29 +36,28 @@
     </div>
 
     <div class="zone-map">
-
         <a class="zone-card food-zone" href="{{ url_for('games.food_zone') }}">
-            <img src="{{ url_for('static', filename='images/games/themepark/food_zone_thumb.png') }}">
+            <img src="{{ url_for('static', filename='images/games/themepark/food_zone_thumb.webp') }}">
             <h2>🍔 Food Street</h2>
         </a>
 
         <a class="zone-card music-zone"href="{{ url_for('games.music_zone') }}">
-            <img src="{{ url_for('static', filename='images/games/themepark/music_zone_thumb.png') }}">
+            <img src="{{ url_for('static', filename='images/games/themepark/music_zone_thumb.webp') }}">
             <h2>🎵 Melody Lane</h2>
         </a>
 
         <a class="zone-card mystery-zone" href="{{ url_for('games.mystery_zone') }}">
-            <img src="{{ url_for('static', filename='images/games/themepark/mystery_zone_thumb.png') }}">
+            <img src="{{ url_for('static', filename='images/games/themepark/mystery_zone_thumb.webp') }}">
             <h2>🔎 The Hidden Trail</h2>
         </a>
 
         <a class="zone-card challenge-zone" href="{{ url_for('games.challenge_zone') }}">
-            <img src="{{ url_for('static', filename='images/games/themepark/challenge_zone_thumb.png') }}">
+            <img src="{{ url_for('static', filename='images/games/themepark/challenge_zone_thumb.webp') }}">
             <h2>🏆 Challenge Arena</h2>
         </a>
         
         <a class="zone-card seasonal-zone" href="{{ url_for('games.seasonal_zone') }}">
-            <img src="{{ url_for('static', filename='images/games/themepark/seasonal_zone_thumb.png') }}">
+            <img src="{{ url_for('static', filename='images/games/themepark/seasonal_zone_thumb.webp') }}">
             <h2>🎄 Festival Village</h2>
         </a>
 

@@ -1,9 +1,33 @@
 {% extends "00.base.html" %}
-{% block title %}Mystery Zone{% endblock %}
+{% block title %}The Hidden Trail | TKU Theme Park Mystery &amp; Clue Games{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Explore The Hidden Trail at TKU Theme Park. Play Ghosty's Halloween Hunt, follow hidden clues, and uncover secret surprises across the mystery zone.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="The Hidden Trail | TKU Theme Park Mystery &amp; Clue Games">
+    <meta property="og:description" content="Follow clues, solve puzzles, and play Ghosty's Halloween Hunt in The Hidden Trail at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/mystery_zone.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "The Hidden Trail - TKU Theme Park",
+      "description": "Mystery and scavenger hunt zone in TKU Theme Park featuring Ghosty's Halloween Hunt.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="park-zone-page mystery-zone-page">
-    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/mystery_zone.png') }}')"></div>
+    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/mystery_zone.webp') }}')"></div>
     <section class="zone-header">
         <h1>🔎 The Hidden Trail</h1>
         <!-- <p>
@@ -14,7 +38,7 @@
 
     <section class="zone-attractions">
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/ghostys_halloween_hunt.png') }}">
+            <img src="{{ url_for('static', filename='images/games/ghostys_halloween_hunt.webp') }}">
             <h2>🎃 Halloween Hunt</h2>
             <p>Explore the mysterious park, find hidden clues and complete your spooky adventure.
             </p>

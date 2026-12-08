@@ -3,7 +3,31 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/guess_song_lyrics.css') }}">
 {% endblock %}
 
-{% block title %}Guess the Song with Lyrics{% endblock %}
+{% block title %}Guess the Song with Lyrics | TKU Theme Park Music Quiz{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play Guess the Song with Lyrics in Melody Lane at TKU Theme Park. Read 10 lyric clues, guess the song title, and climb the leaderboard.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Guess the Song with Lyrics | TKU Theme Park Music Quiz">
+    <meta property="og:description" content="Read the lyrics and name the song across 10 rounds at TKU Theme Park. Track your score and beat your personal best.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/music_zone_thumb.png') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Guess the Song with Lyrics",
+      "description": "10-round lyric-guessing music mini-game in TKU Theme Park with score tracking and leaderboard.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
+{% endblock %}
 
 {% block content %}
 <div class="main-content">

@@ -1,9 +1,33 @@
 {% extends "00.base.html" %}
 
-{% block title %}Puzzle Challenge{% endblock %}
+{% block title %}To Find You | TKU Theme Park Clue &amp; Mystery Game{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/to_find_you.css') }}">
+{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play To Find You at TKU Theme Park. Follow the clues Tae left for JK across Birthday Park in this interactive story mystery game.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="To Find You | TKU Theme Park Clue &amp; Mystery Game">
+    <meta property="og:description" content="Follow Tae's clues and search Birthday Park in To Find You at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com/static/images/games/themepark/themepark_night.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "To Find You",
+      "description": "Interactive clue-following story mini-game in TKU Theme Park featuring Tae and JK.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
 {% endblock %}
 
 {% block content %}
@@ -12,15 +36,15 @@
     <div class="tfy-scene" id="tfyIntroScene">
 
         <div class="tfy-background">
-            <img src="/static/images/games/themepark/themepark_night.png" alt="Birthday Park">
+            <img src="/static/images/games/themepark/themepark_night.webp" alt="Birthday Park">
         </div>
 
         <div class="tfy-character tae-character">
-            <img src="/static/images/games/tfy/tae.png" alt="Tae">
+            <img src="/static/images/games/tfy/tae.webp" alt="Tae">
         </div>
         
         <div class="tfy-character jk-character">
-            <img src="/static/images/games/tfy/koo.png" alt="Koo">
+            <img src="/static/images/games/tfy/koo.webp" alt="Koo">
         </div>
 
         <!-- Chat bubbles -->

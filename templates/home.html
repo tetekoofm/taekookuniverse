@@ -5,7 +5,9 @@
       href="{{ url_for('static', filename='css/home.css') }}">
 {% endblock %}
 
-{% block title %}TaeKook Universe{% endblock %}
+<title>{% block title %}TaeKook Universe | TaeKook Fan Site{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Your safe place to support Taehyung and Jung Kook.{% endblock %}">
+
 {% block content %}
 
 <!-- =====================================================

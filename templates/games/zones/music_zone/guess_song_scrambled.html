@@ -4,7 +4,31 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/guess_song_scrambled.css') }}">
 {% endblock %}
 
-{% block title %}Song Scramble{% endblock %}
+{% block title %}Song Scramble | TKU Theme Park Word &amp; Music Game{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play Song Scramble in Melody Lane at TKU Theme Park. Unscramble jumbled letters using clues across 10 rounds, guess the song title, and top the leaderboard.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Song Scramble | TKU Theme Park Word &amp; Music Game">
+    <meta property="og:description" content="Unscramble the jumbled letters and use the clues to guess 10 songs at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/music_zone_thumb.png') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Song Scramble",
+      "description": "10-round word-unscrambling music mini-game in TKU Theme Park with clues, score tracking, and leaderboard.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
+{% endblock %}
 
 {% block content %}
 <div class="main-content">

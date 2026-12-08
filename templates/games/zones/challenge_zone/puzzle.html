@@ -1,9 +1,33 @@
 {% extends "00.base.html" %}
 
-{% block title %}Puzzle Challenge{% endblock %}
+{% block title %}Puzzle Challenge | TKU Theme Park Sliding Tile Game{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/puzzle.css') }}">
+{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play Puzzle Challenge in the Challenge Arena at TKU Theme Park. Choose 3x3, 4x4, or 5x5 grids, beat the clock, and complete the picture.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Puzzle Challenge | TKU Theme Park Sliding Tile Game">
+    <meta property="og:description" content="Swap pieces across 3x3, 4x4, and 5x5 grids to complete pictures and earn high scores at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/puzzle_challenge.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Puzzle Challenge",
+      "description": "Interactive tile-swapping puzzle game in TKU Theme Park with Easy 3x3, Medium 4x4, and Hard 5x5 modes.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
 {% endblock %}
 
 {% block content %}

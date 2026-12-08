@@ -149,7 +149,7 @@ button{
     height:100vh;
     padding:20px;
     position:relative;
-    background:url("/static/images/games/cook_with_taekook.png") center/contain no-repeat;
+    background:url("/static/images/games/cook_with_taekook.webp") center/contain no-repeat;
 }
 
 #landingScene::before{
@@ -633,7 +633,7 @@ button{
 .canvas-background{
     position:absolute;
     inset:0;
-    background:url('/static/images/games/cookwithtaekook/ingredient/refrigerator.png') center/cover no-repeat;
+    background:url('/static/images/games/cookwithtaekook/ingredient/refrigerator.webp') center/cover no-repeat;
     filter:blur(3px) brightness(.2);
 }
 

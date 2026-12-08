@@ -4,7 +4,43 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}">
 {% endblock %}
 
-{% block title %}Donations{% endblock %}
+{% block title %}Donation Guide: Fan Projects and Charity | TaeKook Universe{% endblock %}
+{% block meta_description %}Support fan projects, streaming goals, advertisements and charity initiatives celebrating Taehyung and Jung Kook.{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Donation Guide: Fan Projects and Charity | TaeKook Universe">
+    <meta property="og:description" content="Support fan-led projects, streaming parties, album drives, voting campaigns, and charity initiatives for Kim Taehyung (V) and Jung Kook (JK).">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Token of Love: Fan Projects and Charity Donation Guide",
+      "description": "Guide explaining how fan donations fund streaming parties, album purchases, voting campaigns, and charity projects for Kim Taehyung and Jung Kook.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="guide-page">

@@ -4,14 +4,39 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/halloweenhunt.css') }}">
 {% endblock %}
 
-{% block title %}🎃 Ghosty's Halloween Hunt{% endblock %}
+{% block title %}Ghosty's Halloween Hunt | TKU Theme Park Scavenger Game{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play Ghosty's Halloween Hunt at TKU Theme Park. Follow clues and emojis with Ms. Catty and Mr. Batty to find Ghosty's secret hiding spots.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Ghosty's Halloween Hunt | TKU Theme Park Scavenger Game">
+    <meta property="og:description" content="Track down Ghosty across secret hiding spots using clues and emojis in Ghosty's Halloween Hunt at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/halloween/ghosty.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Ghosty's Halloween Hunt",
+      "description": "Halloween clue-and-emoji scavenger mini-game in TKU Theme Park featuring Ghosty, Ms. Catty, and Mr. Batty.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="halloween-container">
   <!-- Popup content; will be hidden once hunt starts -->
   <div id="ghostyPopupOverlay" class="popup-visible">
     <div class="popup-content ghosty-font">
-      <img src="/static/images/games/halloween/ghosty.png" alt="Ghosty Avatar" class="ghosty-avatar">
+      <img src="/static/images/games/halloween/ghosty.webp" alt="Ghosty Avatar" class="ghosty-avatar">
       <h1>Find Our Ghosty!</h1>
       <p>
         Oh no! Ghosty, our mischievous admin, is missing on her birthday!<br>

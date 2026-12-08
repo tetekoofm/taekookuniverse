@@ -7,9 +7,9 @@ from datetime import date
 main_bp = Blueprint("main", __name__)
 
 
-@main_bp.route('/favicon.png')
+@main_bp.route('/favicon.webp')
 def favicon():
-    return send_from_directory('static', 'favicon.png', mimetype='image/png')
+    return send_from_directory('static', 'favicon.webp', mimetype='image/png')
 
 
 @main_bp.route('/robots.txt')

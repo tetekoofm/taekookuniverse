@@ -1,8 +1,32 @@
 {% extends "00.base.html" %}
-{% block title %}Signal Hunt | TKU Theme Park{% endblock %}
+{% block title %}Signal Hunt | TKU Theme Park Reaction Game{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/signal_hunt.css') }}">
+{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Play Signal Hunt in the Challenge Zone at TKU Theme Park. Test your reaction speed across 7 rounds, tap real signals fast, and avoid the 🚫 trap.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Signal Hunt | TKU Theme Park Reaction Game">
+    <meta property="og:description" content="Test your reflexes across 7 rounds in Signal Hunt at TKU Theme Park—tap real signals fast and avoid the fake signal.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/signal_hunt.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Signal Hunt",
+      "description": "Seven-round reaction speed mini-game in TKU Theme Park where players tap valid signals and avoid fake signals.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "applicationCategory": "Game"
+    }
+    </script>
 {% endblock %}
 
 {% block content %}

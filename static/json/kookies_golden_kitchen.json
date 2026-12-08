@@ -6,7 +6,7 @@
         "category": "Breakfast",
         "difficulty": "Easy",
         "time": "15 minutes",
-        "image": "egg_toastie.png",
+        "image": "egg_toastie.webp",
         "status": "published",
         "memory": {
             "title": "Golden Kitchen Memory",
@@ -17,19 +17,19 @@
             {
                 "name": "Egg",
                 "icon": "🥚",
-                "image": "egg.png",
+                "image": "egg.webp",
                 "quantity": "2"
             },
             {
                 "name": "Bread",
                 "icon": "🍞",
-                "image": "bread.png",
+                "image": "bread.webp",
                 "quantity": "2 slices"
             },
             {
                 "name": "Butter",
                 "icon": "🧈",
-                "image": "butter.png",
+                "image": "butter.webp",
                 "quantity": "1 tablespoon"
             }
         ],
@@ -78,7 +78,7 @@
         "category": "Main Dishes",
         "difficulty": "Medium",
         "time": "40 minutes",
-        "image": "uni_cream_shrimp_pasta.png",
+        "image": "uni_cream_shrimp_pasta.webp",
         "status": "published",
         "memory": {
             "title": "Chef Koo Special",
@@ -87,61 +87,61 @@
         "description": "A creamy seafood pasta with uni-inspired flavors and a rich buttery sauce.",
         "appliance": {
             "name": "Pan Pot",
-            "image": "pan_pot.png"
+            "image": "pan_pot.webp"
         },
         "ingredients": [
             {
                 "name": "Pasta",
                 "icon": "🍝",
-                "image": "pasta.png",
+                "image": "pasta.webp",
                 "quantity": "1 serving"
             },
             {
                 "name": "Shrimp",
                 "icon": "🍤",
-                "image": "shrimp.png",
+                "image": "shrimp.webp",
                 "quantity": "6 pieces"
             },
             {
                 "name": "Garlic",
                 "icon": "🧄",
-                "image": "garlic.png",
+                "image": "garlic.webp",
                 "quantity": "2 cloves"
             },
             {
                 "name": "Uni soy sauce",
                 "icon": "🧂",
-                "image": "uni_sauce.png",
+                "image": "uni_sauce.webp",
                 "quantity": "2 tablespoons"
             },
             {
                 "name": "Heavy cream",
                 "icon": "🥛",
-                "image": "cream.png",
+                "image": "cream.webp",
                 "quantity": "1 cup"
             },
             {
                 "name": "Butter",
                 "icon": "🧈",
-                "image": "butter.png",
+                "image": "butter.webp",
                 "quantity": "1 tablespoon"
             },
             {
                 "name": "Sugar",
                 "icon": "🍬",
-                "image": "sugar.png",
+                "image": "sugar.webp",
                 "quantity": "1 teaspoon"
             },
             {
                 "name": "Cheese",
                 "icon": "🧀",
-                "image": "cheese.png",
+                "image": "cheese.webp",
                 "quantity": "As needed"
             },
             {
                 "name": "Green onion",
                 "icon": "🧅",
-                "image": "green_onion.png",
+                "image": "green_onion.webp",
                 "quantity": "For garnish"
             }
         ],
@@ -216,7 +216,7 @@
         "category": "Noodles",
         "difficulty": "Easy",
         "time": "15 minutes",
-        "image": "bulguri_ramen.png",
+        "image": "bulguri_ramen.webp",
         "status": "published",
         "memory": {
             "title": "Late Night Ramen Moment",
@@ -225,49 +225,49 @@
         "description": "A spicy and creamy ramen combination featuring Buldak and Neoguri flavors.",
         "appliance": {
             "name": "Pan Pot",
-            "image": "pan_pot.png"
+            "image": "pan_pot.webp"
         },
         "ingredients": [
             {
                 "name": "Noodles",
                 "icon": "🍜",
-                "image": "noodles.png",
+                "image": "noodles.webp",
                 "quantity": "1 pack"
             },
             {
                 "name": "Buldak liquid sauce",
                 "icon": "🌶️",
-                "image": "buldak_sauce.png",
+                "image": "buldak_sauce.webp",
                 "quantity": "1 packet"
             },
             {
                 "name": "Neoguri garnish",
                 "icon": "🦀",
-                "image": "neoguri_garnish.png",
+                "image": "neoguri_garnish.webp",
                 "quantity": "1 packet"
             },
             {
                 "name": "Water",
                 "icon": "💧",
-                "image": "water.png",
+                "image": "water.webp",
                 "quantity": "As needed"
             },
             {
                 "name": "Sesame",
                 "icon": "🧂",
-                "image": "sesame.png",
+                "image": "sesame.webp",
                 "quantity": "For topping"
             },
             {
                 "name": "Mayo",
                 "icon": "🥄",
-                "image": "mayo.png",
+                "image": "mayo.webp",
                 "quantity": "1 spoon"
             },
             {
                 "name": "Seaweed",
                 "icon": "🌿",
-                "image": "seaweed.png",
+                "image": "seaweed.webp",
                 "quantity": "For topping"
             }
         ],
@@ -339,7 +339,7 @@
         "category": "Noodles",
         "difficulty": "Medium",
         "time": "25 minutes",
-        "image": "bulmayo_perilla_oil_makguksu.png",
+        "image": "bulmayo_perilla_oil_makguksu.webp",
         "status": "published",
         "memory": {
             "title": "Chef Koo's Noodle Creation",
@@ -348,49 +348,49 @@
         "description": "A flavorful buckwheat noodle dish with perilla oil, spicy sauce, mayo and fresh toppings.",
         "appliance": {
             "name": "Pan Pot",
-            "image": "pan_pot.png"
+            "image": "pan_pot.webp"
         },
         "ingredients": [
             {
                 "name": "Buckwheat noodles",
                 "icon": "🍜",
-                "image": "buckwheat_noodles.png",
+                "image": "buckwheat_noodles.webp",
                 "quantity": "1 serving"
             },
             {
                 "name": "Perilla oil",
                 "icon": "🫒",
-                "image": "perilla_oil.png",
+                "image": "perilla_oil.webp",
                 "quantity": "2 tablespoons"
             },
             {
                 "name": "Cham sauce",
                 "icon": "🌶️",
-                "image": "cham_sauce.png",
+                "image": "cham_sauce.webp",
                 "quantity": "1 tablespoon"
             },
             {
                 "name": "Buldak sauce",
                 "icon": "🌶️",
-                "image": "buldak_sauce.png",
+                "image": "buldak_sauce.webp",
                 "quantity": "1 tablespoon"
             },
             {
                 "name": "Buldak mayo",
                 "icon": "🥄",
-                "image": "buldak_mayo.png",
+                "image": "buldak_mayo.webp",
                 "quantity": "1 spoon"
             },
             {
                 "name": "Egg yolk",
                 "icon": "🥚",
-                "image": "egg_yolk.png",
+                "image": "egg_yolk.webp",
                 "quantity": "1"
             },
             {
                 "name": "Seaweed flakes",
                 "icon": "🌿",
-                "image": "seaweed_flakes.png",
+                "image": "seaweed_flakes.webp",
                 "quantity": "For topping"
             }
         ],
@@ -462,7 +462,7 @@
         "category": "Breakfast",
         "difficulty": "Easy",
         "time": "20 minutes",
-        "image": "scrambled_egg_toast.png",
+        "image": "scrambled_egg_toast.webp",
         "status": "published",
         "memory": {
             "title": "Morning Kitchen Moment",
@@ -471,49 +471,49 @@
         "description": "A sweet and savory toast recipe combining fluffy scrambled eggs with strawberry jam.",
         "appliance": {
             "name": "Toaster",
-            "image": "toaster.png"
+            "image": "toaster.webp"
         },
         "ingredients": [
             {
                 "name": "Bread",
                 "icon": "🍞",
-                "image": "bread.png",
+                "image": "bread.webp",
                 "quantity": "2 slices"
             },
             {
                 "name": "Eggs",
                 "icon": "🥚",
-                "image": "eggs.png",
+                "image": "eggs.webp",
                 "quantity": "2"
             },
             {
                 "name": "Milk",
                 "icon": "🥛",
-                "image": "milk.png",
+                "image": "milk.webp",
                 "quantity": "2 tablespoons"
             },
             {
                 "name": "Salt",
                 "icon": "🧂",
-                "image": "salt.png",
+                "image": "salt.webp",
                 "quantity": "A pinch"
             },
             {
                 "name": "Pepper",
                 "icon": "⚫",
-                "image": "pepper.png",
+                "image": "pepper.webp",
                 "quantity": "A pinch"
             },
             {
                 "name": "Butter",
                 "icon": "🧈",
-                "image": "butter.png",
+                "image": "butter.webp",
                 "quantity": "1 tablespoon"
             },
             {
                 "name": "Strawberry jam",
                 "icon": "🍓",
-                "image": "strawberry_jam.png",
+                "image": "strawberry_jam.webp",
                 "quantity": "As needed"
             }
         ],

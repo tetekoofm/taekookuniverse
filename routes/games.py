@@ -117,7 +117,7 @@ def memory_game():
         image_folder = os.path.join(current_app.static_folder, folder)
         if os.path.exists(image_folder):
             for file in os.listdir(image_folder):
-                if file.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                if file.lower().endswith((".jpg", ".jpeg", ".webp", ".webp")):
                     images.append("/static/" + folder + "/" + file)
     print("Memory images:", len(images))
     return render_template('games/zones/challenge_zone/memory_game.html', images=images)
@@ -132,7 +132,7 @@ def puzzle():
 
         if os.path.exists(image_folder):
             for file in os.listdir(image_folder):
-                if file.lower().endswith((".jpg",".jpeg",".png",".webp")):
+                if file.lower().endswith((".jpg",".jpeg",".webp",".webp")):
                     images.append("/static/"+folder+"/"+file)
 
     random.shuffle(images)

@@ -7,7 +7,7 @@
         rgba(0,0,0,.45),
         rgba(0,0,0,.65)
     ),
-    url("/static/images/games/kitchen_bg.png");
+    url("/static/images/games/kitchen_bg.webp");
     background-size:cover;
     background-position:center;
     background-attachment:fixed;

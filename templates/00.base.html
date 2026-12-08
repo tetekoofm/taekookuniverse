@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% include 'components/pwa_setup.html' %}
 
-    <title>{% block title %}Taekook Universe{% endblock %}</title>
+    <title>{% block title %}TaeKook Universe | TaeKook Fan Site, News, Recaps & Discography{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Your safe place for TaeKook: weekly recaps, news, discography, lyrics, fan projects and ways to support Taehyung and Jung Kook.{% endblock %}">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TaeKook Universe">
+    <meta property="og:title" content="{% block og_title %}TaeKook Universe{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Weekly recaps, news, discography and fan projects celebrating Taehyung and Jung Kook.{% endblock %}">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="{% block og_image %}https://www.taekookuniverse.com/static/images/fanbases/tku.webp{% endblock %}">
+    <meta name="twitter:card" content="summary_large_image">
+    
     <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
     
     {% block extra_css %}{% endblock %}
@@ -18,9 +28,7 @@
     {% if halloween_hunt_active %}
         <script src="{{ url_for('static', filename='js/halloweenhunt.js') }}"></script>
     {% endif %}
-
-    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <meta name="theme-color" content="#008000">
+    
     <meta name="google-site-verification" content="Nr_jyzjFvtpGRoNiZYZigsOkC8nIy2TalKP0Gxl8gmw">
 
     <!-- Google tag (gtag.js) -->
@@ -110,7 +118,7 @@
                 <!-- KO-FI -->
                 <li>
                     <a href="https://ko-fi.com/tetekoofm/" target="_blank" rel="noopener noreferrer" title="Support on Ko-fi" aria-label="Support on Ko-fi">
-                        <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi" class="kofi-icon">
+                        <img src="https://storage.ko-fi.com/cdn/cup-border.webp" alt="Ko-fi" class="kofi-icon">
                     </a>
                 </li>
             </ul>

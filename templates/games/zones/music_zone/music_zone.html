@@ -1,9 +1,33 @@
 {% extends "00.base.html" %}
-{% block title %}Music Zone{% endblock %}
+{% block title %}Melody Lane | TKU Theme Park Music Games &amp; Challenges{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Step into Melody Lane at TKU Theme Park. Play Guess the Song by Emoji, Guess the Song by Lyrics, and Guess the Scrambled Song.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Melody Lane | TKU Theme Park Music Games &amp; Challenges">
+    <meta property="og:description" content="Test your music knowledge in Melody Lane at TKU Theme Park with emoji, lyric, and scrambled song mini-games.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/music_zone.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Melody Lane - TKU Theme Park",
+      "description": "Music mini-game zone in TKU Theme Park featuring emoji, lyric, and scrambled song challenges.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="park-zone-page music-zone-page">
-    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/music_zone.png') }}')"></div>
+    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/music_zone.webp') }}')"></div>
     <section class="zone-header">
         <h1>🎵 Melody Lane</h1>
         <!-- <p>
@@ -15,28 +39,28 @@
     <section class="zone-attractions">
        
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/guess_song_emoji.png') }}">
+            <img src="{{ url_for('static', filename='images/games/guess_song_emoji.webp') }}">
             <h2>🎵 Guess the Song by Emoji</h2>
             <p>Decode the emojis and discover which TaeKook song is hidden. How well do you know their music?</p>
             <a href="{{ url_for('games.guess_song_emoji') }}">Play</a>
         </div>
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/guess_song_lyrics.png') }}">
+            <img src="{{ url_for('static', filename='images/games/guess_song_lyrics.webp') }}">
             <h2>🎤 Guess the Song by Lyrics</h2>
             <p>Read the lyrics, test your memory and guess the song title.</p>
             <a href="{{ url_for('games.guess_song_lyrics') }}">Play</a>
         </div>
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/guess_song_scrambled.png') }}">
+            <img src="{{ url_for('static', filename='images/games/guess_song_scrambled.webp') }}">
             <h2>🔀 Guess the Scrambled Song</h2>
             <p>Unscramble the clues and identify the hidden TaeKook songs.</p>
             <a href="{{ url_for('games.guess_song_scrambled') }}">Play</a>
         </div>
         
         <div class="zone-attraction locked">
-            <img src="{{ url_for('static', filename='images/games/guess_song_random.png') }}">
+            <img src="{{ url_for('static', filename='images/games/guess_song_random.webp') }}">
             <h2>📻 Guess the Song by Random Words</h2>
             <p>Piece the puzzle together from scattered words!</p>
             <button>Coming Soon</button>

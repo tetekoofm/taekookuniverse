@@ -5,15 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% include 'components/pwa_setup.html' %}
     
-    <title>{% block title %}Taekook Universe{% endblock %}</title>
+    <title>{% block title %}Support Guides | TaeKook Universe{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Fan guides for supporting Taehyung and Jung Kook: buying, voting, streaming, Shazam, radio, reporting and donations.{% endblock %}">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TaeKook Universe">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.meta_description() }}">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com/static/images/fanbases/tku.webp">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
-    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
     
     {% block extra_css %}{% endblock %}
     
-    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <meta name="theme-color" content="#008000">
     {% if halloween_hunt_active %}
         <script src="{{ url_for('static', filename='js/halloween-hunt.js') }}"></script>
     {% endif %}

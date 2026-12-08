@@ -1,7 +1,7 @@
 const CACHE_NAME = 'tku-cache-v1';
 const urlsToCache = [
   '/', 
-  '/static/favicon.png',
+  '/static/favicon.webp',
   '/static/manifest.json',
   '/static/style.css', // Add CSS or any other critical assets here
 ];
@@ -60,8 +60,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('push', (event) => {
   const options = {
     body: event.data.text(),
-    icon: '/static/favicon.png',
-    badge: '/static/favicon.png',
+    icon: '/static/favicon.webp',
+    badge: '/static/favicon.webp',
   };
 
   event.waitUntil(

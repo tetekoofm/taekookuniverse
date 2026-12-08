@@ -569,7 +569,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         itemSpawner:null
     };
     const chefImg=new Image();
-    chefImg.src="/static/images/games/cookwithtaekook/ingredient/tae_ingredients.png";
+    chefImg.src="/static/images/games/cookwithtaekook/ingredient/tae_ingredients.webp";
     chefImg.onload=()=>{
         gameState.chef.img=chefImg;
         if(gameState.running){
@@ -958,7 +958,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         scene.classList.remove("hidden");
         title.textContent=recipe.name;
         instructions.textContent=`Step 1: Add ingredients`;
-        const bg=recipe.appliance?.image || "taekook_cooking.png";
+        const bg=recipe.appliance?.image || "taekook_cooking.webp";
         scene.style.backgroundImage=`url("/static/images/games/cookwithtaekook/cooking/${bg}")`;
         ingredientList.innerHTML="";
         stepList.innerHTML="";
@@ -1166,12 +1166,12 @@ document.addEventListener("DOMContentLoaded",()=>{
         // Random customer
         const totalCustomers=9;
         const customerNo=Math.floor(Math.random()*totalCustomers)+1;
-        window.currentCustomer=`customer${customerNo}.png`;
+        window.currentCustomer=`customer${customerNo}.webp`;
         document.getElementById("deliveryBackground").style.backgroundImage =
-            `url("/static/images/games/cookwithtaekook/delivery/customers/customer${customerNo}.png")`;
+            `url("/static/images/games/cookwithtaekook/delivery/customers/customer${customerNo}.webp")`;
         const recipeName = recipe.name;
-        const taeImage = `/static/images/games/cookwithtaekook/delivery/recipes/tae_${recipeName}.png`;
-        const kooImage = `/static/images/games/cookwithtaekook/delivery/recipes/koo_${recipeName}.png`;
+        const taeImage = `/static/images/games/cookwithtaekook/delivery/recipes/tae_${recipeName}.webp`;
+        const kooImage = `/static/images/games/cookwithtaekook/delivery/recipes/koo_${recipeName}.webp`;
         const imgTest = new Image();
         imgTest.onload = ()=>{
             dish.src = taeImage;
@@ -1189,7 +1189,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         dish.onerror=()=>{
             dish.onerror=null;
             dish.src=
-            `/static/images/games/cookwithtaekook/delivery/recipes/Default${defaultRecipeImage}.png`;
+            `/static/images/games/cookwithtaekook/delivery/recipes/Default${defaultRecipeImage}.webp`;
     
             defaultRecipeImage=
             defaultRecipeImage===1?2:1;
@@ -1237,7 +1237,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         document.getElementById("receiptItem").textContent=recipe.name;
         document.getElementById("receiptDishName").textContent=recipe.name;
         document.getElementById("receiptDish").src=
-        `/static/images/games/cookwithtaekook/delivery/recipes/${window.deliveryChef}_${recipe.name}.png`;
+        `/static/images/games/cookwithtaekook/delivery/recipes/${window.deliveryChef}_${recipe.name}.webp`;
         setTimeout(()=>{
             receiptScene.classList.add("hidden");
             startPaymentScene();

@@ -1,10 +1,35 @@
 {% extends "00.base.html" %}
-{% block title %}Challenge Zone{% endblock %}
+{% block title %}Challenge Arena | TKU Theme Park Mini-Games{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <meta name="description" content="Test your skills in the Challenge Arena at TKU Theme Park. Play Memory Vault, TKU Trivia Arena, Puzzle Challenge, Who Said It, and Signal Hunt.">
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Challenge Arena | TKU Theme Park Mini-Games">
+    <meta property="og:description" content="Compete in trivia, memory, puzzles, quotes, and reflex games inside the Challenge Arena at TKU Theme Park.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/games/themepark/challenge_zone.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Challenge Arena - TKU Theme Park",
+      "description": "Mini-game hub in TKU Theme Park featuring trivia, memory matching, puzzles, quote guessing, and reflex games.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}"
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="park-zone-page challenge-zone-page">
 
-    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/challenge_zone.png') }}')"></div>
+    <div class="zone-background" style="background-image:url('{{ url_for('static', filename='images/games/themepark/challenge_zone.webp') }}')"></div>
 
     <section class="zone-header">
         <h1>🏆 Challenge Arena</h1>
@@ -16,35 +41,35 @@
 
     <section class="zone-attractions">
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/memory_vault.png') }}">
+            <img src="{{ url_for('static', filename='images/games/memory_vault.webp') }}">
             <h2>🧠 Taekook Memory Vault</h2>
             <p>Flip, match, and unlock precious Taekook memories. Can you become the Memory Master?</p>
             <button onclick="location.href='/memorygame'">Play Now</button>
         </div>
 
         <div class="zone-attraction">.
-            <img src="{{ url_for('static', filename='images/games/taekook_trivia.png') }}">
+            <img src="{{ url_for('static', filename='images/games/taekook_trivia.webp') }}">
             <h2>🧠 TKU Trivia Arena</h2>
             <p>Let's test to see how much you know about Tae & Kook.</p>
             <button onclick="location.href='/taekooktrivia'">Play Now</button>
         </div>
 
         <div class="zone-attraction">.
-            <img src="{{ url_for('static', filename='images/games/puzzle_challenge.png') }}">
+            <img src="{{ url_for('static', filename='images/games/puzzle_challenge.webp') }}">
             <h2>🧩 Puzzle Challenge</h2>
             <p>Put the pieces together and complete the picture!</p>
             <button onclick="location.href='/puzzle'">Play Now</button>
         </div>
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/who_said_it.png') }}">
+            <img src="{{ url_for('static', filename='images/games/who_said_it.webp') }}">
             <h2>💬 Who Said It? Tae or Koo?</h2>
             <p>Guess who said the quote and see how well you know our duo.</p>
             <button onclick="location.href='/whosaidit'">Play Now</button>
         </div>
 
         <div class="zone-attraction">
-            <img src="{{ url_for('static', filename='images/games/signal_hunt.png') }}">
+            <img src="{{ url_for('static', filename='images/games/signal_hunt.webp') }}">
             <h2>⚡ Signal Hunt</h2>
             <p>Tap fast and test your reflexes.</p>
             <button onclick="location.href='/signalhunt'">Play Now</button>
