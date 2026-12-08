@@ -1,18 +1,24 @@
-# create_table.py
+import sys
 from app import app
-from models import db
-import os
+from extensions import db
+import models  # noqa: F401 — ensures all model classes are registered before create_all()
 
-# Set the database URI to use taekook.db
-project_dir = os.path.abspath(os.path.dirname(__file__))
-db_file = os.path.join(project_dir, 'instance', 'taekook.db')
 
-# Create all tables in taekook.db
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{db_file}"
+def reset_database(force=False):
+    if not force:
+        confirm = input(
+            "WARNING: This will drop ALL tables and data in taekook.db. Continue? (y/N): "
+        ).strip().lower()
+        if confirm != "y":
+            print("Aborted.")
+            return
 
-# Create the tables
-with app.app_context():
-    db.drop_all()
-    print("Tables dropped successfully in taekook.db!")
-    db.create_all()
-    print("Tables created successfully in taekook.db!")
+    with app.app_context():
+        db.drop_all()
+        print("Tables dropped successfully in taekook.db!")
+        db.create_all()
+        print("Tables created successfully in taekook.db!")
+
+
+if __name__ == "__main__":
+    reset_database(force="--force" in sys.argv)

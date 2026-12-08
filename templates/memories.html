@@ -3,10 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taekook Universe Galaxy</title>
+<title>TaeKook Universe Galaxy | TaeKook Fan Site</title>
+<meta name="description" content="Explore the TaeKook Universe Galaxy and shared memories celebrating Kim Taehyung (V) and Jung Kook (JK).">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/memories.css') }}">
 {% include 'components/pwa_setup.html' %}
+
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="TaeKook Universe Galaxy | TaeKook Fan Site">
+    <meta property="og:description" content="Explore the TaeKook Universe Galaxy and shared memories celebrating Kim Taehyung (V) and Jung Kook (JK).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "TaeKook Universe Galaxy",
+      "description": "Interactive galaxy and memories collection celebrating Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>

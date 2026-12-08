@@ -4,7 +4,42 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pride.css') }}">
 {% endblock %}
 
-{% block title %}Happy Pride Month — Taekook Support{% endblock %}
+{% block title %}Happy Pride Month — TaeKook Support | TaeKook Universe{% endblock %}
+{% block meta_description %}Celebrate Pride Month with TaeKook Universe—embracing love, acceptance, and allyship alongside Kim Taehyung (V) and Jung Kook (JK).{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Happy Pride Month — TaeKook Support | TaeKook Universe">
+    <meta property="og:description" content="Celebrate Pride Month with TaeKook Universe—embracing love, acceptance, and allyship alongside Kim Taehyung (V) and Jung Kook (JK).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Happy Pride Month — TaeKook Support",
+      "description": "Pride Month special celebrating love, acceptance, and allyship with the TaeKook community supporting Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
 
 {% block content %}
 

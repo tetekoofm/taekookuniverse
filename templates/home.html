@@ -5,8 +5,43 @@
       href="{{ url_for('static', filename='css/home.css') }}">
 {% endblock %}
 
-<title>{% block title %}TaeKook Universe | TaeKook Fan Site{% endblock %}</title>
-<meta name="description" content="{% block meta_description %}Your safe place to support Taehyung and Jung Kook.{% endblock %}">
+{% block title %}TaeKook Universe | TaeKook Fan Site{% endblock %}
+{% block meta_description %}Your safe place to support Kim Taehyung (V) and Jung Kook (JK)—explore music, fanbases, guides, events, brand ambassadorships, and interactive games.{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="TaeKook Universe | TaeKook Fan Site">
+    <meta property="og:description" content="Your safe place to support Kim Taehyung (V) and Jung Kook (JK)—explore discography, fanbases, support guides, events, and mini-games.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com/">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TaeKook Universe",
+      "alternateName": "TKU",
+      "url": "https://www.taekookuniverse.com/",
+      "description": "Dedicated fan hub supporting Kim Taehyung (V) and Jung Kook (JK) with music, guides, fanbases, events, and interactive games.",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
 
 {% block content %}
 

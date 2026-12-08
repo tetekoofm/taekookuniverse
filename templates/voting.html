@@ -6,6 +6,41 @@
 
 {% block title %}Voting Guide for TaeKook | TaeKook Universe{% endblock %}
 {% block meta_description %}Find voting platforms, schedules and registration steps to help Taehyung and Jung Kook reach their milestones.{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Voting Guide for TaeKook | TaeKook Universe">
+    <meta property="og:description" content="Learn voting types, platform rules, registration steps, and community tips to support Kim Taehyung (V) and Jung Kook (JK).">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Your Voice Matters: TaeKook Voting Guide",
+      "description": "Guide covering voting types, step-by-step voting checklists, and community guidelines for supporting Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="guide-page">

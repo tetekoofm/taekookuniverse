@@ -7,6 +7,40 @@
 {% block title %}Shazam Guide for TaeKook Songs | TaeKook Universe{% endblock %}
 {% block meta_description %}Learn how Shazam works and how to maximize song detections for Taehyung and Jung Kook's music.{% endblock %}
 
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Shazam Guide for TaeKook Songs | TaeKook Universe">
+    <meta property="og:description" content="Learn how Shazam works and how to maximize song detections for Kim Taehyung (V) and Jung Kook (JK)'s music.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "The Shazam Handbook: Maximizing Detections for TaeKook Songs",
+      "description": "Guide covering how Shazam works, Shazam-focused playlists, detection tips, and methods across apps and browsers for Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="guide-page">

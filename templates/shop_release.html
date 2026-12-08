@@ -1,7 +1,46 @@
-
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
 {% include 'components/pwa_setup.html' %}
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="{{ release_title }} — {{ artist }} Buying Guide | TaeKook Universe">
+    <meta property="og:description" content="Find official outlets and formats to buy {{ release_title }} by {{ artist }} on TaeKook Universe.">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/songs/' ~ release.cover_image if release and release.cover_image else ('images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp')) }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicRelease",
+      "name": {{ release_title | tojson }},
+      "byArtist": {
+        "@type": "Person",
+        "name": {{ artist | tojson }}
+      },
+      {% if release and release.release_date %}
+      "datePublished": "{{ release.release_date.strftime('%Y-%m-%d') }}",
+      {% endif %}
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
 {% endblock %}
 
 <!-- Google tag (gtag.js) -->

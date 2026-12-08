@@ -7,6 +7,40 @@
 {% block title %}Wall of Love: TaeKook Fan Letters | TaeKook Universe{% endblock %}
 {% block meta_description %}Read heartfelt fan letters to Taehyung and Jung Kook, collected from fans around the world on X and shared in one place.{% endblock %}
 
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Wall of Love: TaeKook Fan Letters | TaeKook Universe">
+    <meta property="og:description" content="Read heartfelt fan letters and messages dedicated to Kim Taehyung (V) and Jung Kook (JK) from fans around the world.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Wall of Love: TaeKook Fan Letters",
+      "description": "Collection of heartfelt fan letters and messages dedicated to Kim Taehyung (V) and Jung Kook (JK) from fans worldwide.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="fan-letter-page">

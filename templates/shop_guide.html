@@ -1,8 +1,41 @@
-
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/shop_guide.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
 {% include 'components/pwa_setup.html' %}
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="{{ artist }} Buying Guide | TaeKook Universe">
+    <meta property="og:description" content="Find official outlets to buy {{ artist }}'s albums, singles, vinyl, and digital music on TaeKook Universe.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "{{ artist }} Buying Guide",
+      "description": "Directory of releases and official purchasing options for {{ artist }} on TaeKook Universe.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
 {% endblock %}
 
 <!-- Google tag (gtag.js) -->
@@ -15,6 +48,7 @@ gtag('config', 'G-XV96ZR6K10');
 </script>
 
 {% include "components/audio_control.html" %}
+
 {% block content %}
 {% set artist_image = 'images/guide/buying_tae_hero.webp' if artist == 'Taehyung' else 'images/guide/buying_koo_hero.webp' %}
 

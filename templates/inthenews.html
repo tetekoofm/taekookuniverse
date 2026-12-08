@@ -8,6 +8,40 @@
 {% block title %}In The News: TaeKook Headlines | TaeKook Universe{% endblock %}
 {% block meta_description %}Catch up on the latest news, features and headlines about Taehyung and Jung Kook, all collected in one place.{% endblock %}
 
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="In The News: TaeKook Headlines | TaeKook Universe">
+    <meta property="og:description" content="Catch up on the latest news, media features, and headlines about Kim Taehyung (V) and Jung Kook (JK), all collected in one place.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "In The News: TaeKook Headlines",
+      "description": "Curated feed of news updates, media features, and headlines about Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="main-content">

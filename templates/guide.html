@@ -7,6 +7,40 @@
 {% block title %}Fan Support Guide Library | TaeKook Universe{% endblock %}
 {% block meta_description %}A library of fan guides to support Taehyung and Jung Kook: buying, voting, streaming, Shazam, radio, reporting, donations and brand reputation.{% endblock %}
 
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Fan Support Guide Library | TaeKook Universe">
+    <meta property="og:description" content="Explore The Support Hall: step-by-step fan guides on buying, voting, streaming, Shazam, radio, reporting, donations, and brand reputation for Taehyung and Jung Kook.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "The Support Hall: Fan Support Guide Library",
+      "description": "Directory of fan support guides covering music buying, voting, streaming, Shazam, radio requests, reporting, donations, and brand reputation for Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="guide-library">
@@ -54,7 +88,7 @@
         </a>
 
         <a href="/streaming" class="guide-book">
-            <div class="guide-icon">🎵</div>
+            <div class="guide-icon">🎧</div>
             <h3>Streaming</h3>
             <span class="guide-number">📖 GUIDE 03</span>
             <p>Learn the correct way to stream their music, create effective playlists, and support chart performance.</p>
@@ -62,7 +96,7 @@
         </a>
 
         <a href="/shazam" class="guide-book">
-            <div class="guide-icon">🎧</div>
+            <div class="guide-icon">🔎</div>
             <h3>Shazam</h3>
             <span class="guide-number">📖 GUIDE 04</span>
             <p>Learn how Shazam works and how to maximize song detections.</p>

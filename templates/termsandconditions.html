@@ -7,6 +7,40 @@
 {% block title %}Terms and Conditions | TaeKook Universe{% endblock %}
 {% block meta_description %}Read the terms and conditions for using TaeKook Universe, an unofficial fan site celebrating Taehyung and Jung Kook.{% endblock %}
 
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Terms and Conditions | TaeKook Universe">
+    <meta property="og:description" content="Read the terms and conditions, disclaimer, and community guidelines for using TaeKook Universe.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms and Conditions — TaeKook Universe",
+      "description": "Terms and conditions, copyright disclaimer, and community guidelines for TaeKook Universe.",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 
 <div class="terms-page">

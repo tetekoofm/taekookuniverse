@@ -4,7 +4,43 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/projects.css') }}">
 {% endblock %}
 
-{% block title %}Fan Projects{% endblock %}
+{% block title %}Fan Projects | TaeKook Universe{% endblock %}
+{% block meta_description %}Explore TaeKook fan projects, campaigns, fundraisers, and acts of kindness supporting Kim Taehyung (V) and Jung Kook (JK) worldwide.{% endblock %}
+
+{% block extra_head %}
+    <link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Fan Projects | TaeKook Universe">
+    <meta property="og:description" content="Explore TaeKook fan projects, campaigns, fundraisers, and acts of kindness supporting Kim Taehyung (V) and Jung Kook (JK) worldwide.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+    <meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "TaeKook Fan Projects",
+      "description": "Directory of fan-led projects, campaigns, fundraisers, and initiatives for Kim Taehyung (V) and Jung Kook (JK).",
+      "url": "https://www.taekookuniverse.com{{ request.path }}",
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Kim Taehyung",
+          "alternateName": "V"
+        },
+        {
+          "@type": "Person",
+          "name": "Jung Kook",
+          "alternateName": "JK"
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+
 {% block content %}
 <div class="main-content projects-page">
     <div class="projects-hero">
