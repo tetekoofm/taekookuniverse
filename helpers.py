@@ -38,7 +38,7 @@ def get_page_music(page_name):
 
 
 def get_banners(subpage):
-    return Banner.query.filter_by(subpage=subpage).all()
+    return Banner.query.filter_by(subpage=subpage, active=True).all()
 
 
 def get_ordinal(number):

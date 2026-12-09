@@ -219,6 +219,7 @@ class Banner(db.Model):
     title = db.Column(db.String(255), nullable=False)
     link = db.Column(db.String(255), nullable=True)
     date_added = db.Column(db.Date, nullable=True)
+    active = db.Column(db.Boolean, default=True, nullable=False)
 
     def __repr__(self):
         return f'<Banner {self.title}>'

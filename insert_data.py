@@ -501,15 +501,25 @@ def import_brand_ambassadors(excel_file):
 
 def import_banners(excel_file):
     df = read_sheet(excel_file, "Banner")
+
     for idx, row in df.iterrows():
         try:
             subpage = clean_str(row.get("subpage"))
             title = clean_str(row.get("title"))
+
             if not subpage or not title:
                 print(f"Skipping row {idx}: Missing subpage or title")
                 continue
 
-            if Banner.query.filter_by(subpage=subpage, title=title).first():
+            active = clean_bool(row.get("active"), default=True)
+
+            existing = Banner.query.filter_by(
+                subpage=subpage,
+                title=title
+            ).first()
+
+            if existing:
+                existing.active = active
                 continue
 
             db.session.add(
@@ -518,8 +528,10 @@ def import_banners(excel_file):
                     title=title,
                     link=clean_str(row.get("link")),
                     date_added=clean_date(row.get("date_added")),
+                    active=active,
                 )
             )
+
         except Exception as exc:
             print(f"Error inserting row {idx}: {exc}")
 
