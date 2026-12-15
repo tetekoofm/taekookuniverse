@@ -119,6 +119,72 @@
     line-height:1.5;
 }
 
+.event-search-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.event-search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.event-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid #6A0DAD;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.event-search-form input:focus {
+    outline: none;
+    border-color: #a855f7;
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+}
+
+.event-search-form button {
+    padding: 12px 20px;
+    border: 1px solid #6A0DAD;
+    border-radius: 6px;
+    background: #6A0DAD;
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.event-search-form button:hover {
+    background: #a855f7;
+}
+
+.clear-search {
+    color: #a855f7;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.clear-search:hover {
+    color: #fff;
+}
+
+.no-events {
+    text-align: center;
+    padding: 40px 15px;
+    color: #aaa;
+}
+
 .event-card{
     width:1600px;
     margin:30px auto;

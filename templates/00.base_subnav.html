@@ -38,25 +38,26 @@
 <body>
     <div class="wrapper">
         <div class="night-sky" id="night-sky"></div>
-        <nav class="navbar">
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/guide">Back to Guide</a></li>
-            </ul>
-        </nav>
 
-        <nav class="navbar sub-nav">
-            <ul>
-                <li><a href="/buying">Buying</a></li>
-                <li><a href="/voting">Voting</a></li>
-                <li><a href="/streaming">Streaming</a></li>
-                <li><a href="/shazam">Shazam</a></li>
-                <li><a href="/radio">Radio</a></li>
-                <li><a href="/reporting">Reporting</a></li>
-                <li><a href="/donations">Donations</a></li>
-                <li><a href="/brandreputation">Reputation</a></li>
-            </ul>
-        </nav>
+        {% from "components/subnav.html" import render_subnav %}
+
+        <div class="detail-navigation">
+            <a href="{{ landing_url }}" class="back-link">
+                ← Back to {{ section_name }}
+            </a>
+        
+            <div class="detail-subnav">
+                {{ render_subnav(section) }}
+            </div>
+        
+            <a href="/" class="home-link" aria-label="Home" title="Home">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5.5 9.5V21h13V9.5"></path>
+                    <path d="M9.5 21v-7h5v7"></path>
+                </svg>
+            </a>
+        </div>
 
         <main>
             {% block content %}{% endblock %}

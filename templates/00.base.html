@@ -49,16 +49,15 @@
                 <li><a href="/">Home</a></li>
 
                 <li class="dropdown">
-                    <a href="#" class="dropbtn">Features ▾</a>
+                    <a href="/features" class="dropbtn">Features ▾</a>
                     <div class="dropdown-content">
                         <a href="/upcoming">Upcoming</a>
-                        <!-- <a href="/highlights">Highlights</a> -->
                         <a href="/inthenews">In The News</a>
                         <a href="/brandambassador">Ambassadorship</a>
                     </div>
                 </li>
                 
-                <li><a href="/recap">Weekly Recaps</a></li>
+                <li><a href="/recap">Recaps</a></li>
 
                 <li class="dropdown">
                     <a href="/vibe" class="dropbtn">Vibe ▾</a>
@@ -69,36 +68,46 @@
                     </div>
                 </li>
                 
-                <li><a href="/guide">Guide</a></li>
+                <li class="dropdown">
+                    <a href="/guide" class="dropbtn">Guide ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/buying">Buying</a>
+                        <a href="/voting">Voting</a>
+                        <a href="/streaming">Streaming</a>
+                        <a href="/shazam">Shazam</a>
+                        <a href="/radio">Radio</a>
+                        <a href="/reporting">Reporting</a>
+                        <a href="/donations">Donations</a>
+                        <a href="/brandreputation">Brand Reputation</a>
+                    </div>
+                </li>
                 
                 <li class="dropdown">
                     <a href="/projects" class="dropbtn">Projects ▾</a>
                     <div class="dropdown-content">
-                        <a href="/projects">Fan Projects</a>
-                        <a href="/events">Fan Events</a>
-                        <!-- <a href="/promotions">Promotions</a> -->
+                        <a href="/fanprojects">Fan Projects</a>
+                        <a href="/fanevents">Fan Events</a>
                     </div>
                 </li>
 
                 <li class="dropdown">
-                    <a href="#" class="dropbtn">TKU World ▾</a>
+                    <a href="/tkuworld" class="dropbtn">TKU World ▾</a>
                     <div class="dropdown-content">
-                        <a href="/games">Theme Park</a>
+                        <a href="/themepark-entrance">Theme Park</a>
                         <a href="/memories">TK Memories</a>
+                        <a href="https://taekook.bimoribox.com/" target="_blank" rel="noopener noreferrer">Español Hub ↗</a>
                     </div>
                 </li>
 
                 <li class="dropdown">
-                    <a href="#" class="dropbtn">Community ▾</a>
+                    <a href="/community" class="dropbtn">Community ▾</a>
                     <div class="dropdown-content">
                         <a href="/fanbases">Fanbases</a>
                         <a href="/fanletters">Fan Letters</a>
                         <a href="/pride">Pride</a>
                     </div>
                 </li>
-
-                <li><a href="https://taekook.bimoribox.com/">Español Hub</a></li>
-
+                
                 <!-- INSTALL TKU APP -->
                 <li class="install-nav-item">
                     <button type="button" id="pwaInstallButton"
@@ -121,6 +130,22 @@
                         <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi" class="kofi-icon">
                     </a>
                 </li>
+
+                <!-- LANGUAGE TRANSLATOR -->
+                <li class="language-nav-item">
+                    <span class="language-globe" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+                            <path d="M3 12h18"></path>
+                            <path d="M5 7h14M5 17h14"></path>
+                        </svg>
+                    </span>
+                    <div class="gtranslate_wrapper"></div>
+                </li>
+
             </ul>
         </nav>
 
@@ -164,26 +189,52 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // select all dropdowns
         const dropdowns = document.querySelectorAll('.dropdown');
-    
+
         dropdowns.forEach(drop => {
             const btn = drop.querySelector('.dropbtn');
-    
+
             btn.addEventListener('click', function(e) {
+
+                // Guide: allow clicking the menu name to navigate
+                // Only the arrow opens the dropdown
+                if (
+                    ['/features', '/guide', '/vibe', '/projects', '/tkuworld', '/community'].includes(btn.getAttribute('href')) &&
+                    !e.target.closest('.dropdown-arrow')
+                ) {
+                    return;
+                }
+
                 e.preventDefault();
-                // toggle active class
                 drop.classList.toggle('active');
             });
         });
-    
-        // Optional: close dropdown when clicking outside
+
+        // Close dropdowns when clicking outside
         document.addEventListener('click', function(e) {
             dropdowns.forEach(drop => {
                 if (!drop.contains(e.target)) {
                     drop.classList.remove('active');
                 }
             });
+        });
+    });
+
+    // Optional: close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        dropdowns.forEach(drop => {
+            if (!drop.contains(e.target)) {
+                drop.classList.remove('active');
+            }
+        });
+    });
+    
+    // Optional: close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        dropdowns.forEach(drop => {
+            if (!drop.contains(e.target)) {
+                drop.classList.remove('active');
+            }
         });
     });
 
@@ -231,5 +282,16 @@
         });
     }    
 </script>
+
+<!-- GTRANSLATE -->
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "languages": ["en", "ja", "ko", "es", "pt"],
+        "wrapper_selector": ".gtranslate_wrapper"
+    };
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+
 <script src="{{ url_for('static', filename='js/themepark.js') }}"></script>
 </html>

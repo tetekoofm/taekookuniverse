@@ -159,8 +159,8 @@ class Fanbase(db.Model):
         return f"<Fanbase {self.fb_name}>"
 
 
-class Project(db.Model):
-    __tablename__ = 'projects'
+class FanProject(db.Model):
+    __tablename__ = 'fanprojects'
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(255), nullable=False)
     date = db.Column(db.String(50), nullable=False)
@@ -174,10 +174,10 @@ class Project(db.Model):
     donation_url = db.Column(db.String(500), nullable=True)
     update_links = db.Column(db.Text, nullable=True)
     def __repr__(self):
-        return f"<Project {self.title}>"
+        return f"<FanProject {self.title}>"
 
-class Event(db.Model):
-    __tablename__ = 'event'
+class FanEvent(db.Model):
+    __tablename__ = 'fanevent'
 
     id = db.Column(db.Integer, primary_key=True)
     date = db.Column(db.String(50), nullable=False)
@@ -188,20 +188,8 @@ class Event(db.Model):
     trending_position = db.Column(db.String(100), nullable=True)
 
     def __repr__(self):
-        return f'<Event {self.title}>'
+        return f'<FanEvent {self.title}>'
 
-class Promotion(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    artist = db.Column(db.String(100), nullable=False) 
-    brand_name = db.Column(db.String(100), nullable=False)
-    campaign_title = db.Column(db.String(200), nullable=True)
-    image_url = db.Column(db.String(500), nullable=False)
-    video_url = db.Column(db.String(500), nullable=True)
-    description = db.Column(db.Text, nullable=True)
-    year = db.Column(db.Integer, nullable=False)
-
-    def __repr__(self):
-        return f'<Event {self.campaign_title}>'
 
 class BrandAmbassador(db.Model):
     __tablename__ = "brand_ambassador"
@@ -213,6 +201,7 @@ class BrandAmbassador(db.Model):
     link = db.Column(db.String(500), nullable=True)
     year = db.Column(db.Integer, nullable=True)
 
+
 class Banner(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     subpage = db.Column(db.String(50), nullable=False)
@@ -223,7 +212,8 @@ class Banner(db.Model):
 
     def __repr__(self):
         return f'<Banner {self.title}>'
-       
+
+
 class FanLetter(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     fanname = db.Column(db.String(255), nullable=True)  # Optional if image is provided
@@ -236,6 +226,7 @@ class FanLetter(db.Model):
         self.fanname = fanname
         self.image = image
         self.description = description
+
 
 class Lyrics(db.Model):
     __tablename__ = "lyrics"

@@ -149,7 +149,7 @@ button{
     height:100vh;
     padding:20px;
     position:relative;
-    background:url("/static/images/games/cook_with_taekook.webp") center/contain no-repeat;
+    background:url("/static/images/games/cook_with_taekook.png") center/contain no-repeat;
 }
 
 #landingScene::before{
@@ -513,8 +513,9 @@ button{
     background:linear-gradient(90deg,#8affc1,#c88aff);
 }
 
-
-/* ================= INGREDIENT ================= */
+/* ==========================================================
+   INGREDIENT
+========================================================== */
 
 #ingredientScene{
     width:100%;
@@ -543,40 +544,92 @@ button{
     gap:4px;
 }
 
-/* Ingredient containers (emoji + image) */
-#neededIngredients .ingredient-icon,
-#collectedIngredients .ingredient-icon{
-    width:2.5rem!important;
-    height:2.5rem!important;
+
+/* ==========================================================
+   INGREDIENT PREVIEW
+   Ingredients displayed before starting collection
+========================================================== */
+
+.ingredient-preview-icon{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    vertical-align:middle;
-    margin:0 2px;
+    width:45px;
+    height:45px;
+    min-width:45px;
+    min-height:45px;
+    max-width:45px;
+    max-height:45px;
+    flex:0 0 45px;
+    object-fit:contain;
+    margin:0;
+    padding:0;
 }
 
-/* Emoji ingredients */
-#neededIngredients span.ingredient-icon,
-#collectedIngredients span.ingredient-icon{
-    font-size:1.8rem!important;
-    line-height:1!important;
-    transform:scale(1.35);
-    transform-origin:center;
+span.ingredient-preview-icon{
+    font-size:2.5rem;
+    line-height:45px;
+}
+
+img.ingredient-preview-icon{
+    display:block;
+}
+
+
+/* ==========================================================
+   COLLECTION HUD
+========================================================== */
+
+.collection-section{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    color:white;
+    font-weight:bold;
 }
 
 /* Image ingredients */
-#neededIngredients img.ingredient-icon,
-#collectedIngredients img.ingredient-icon{
-    width:2.5rem!important;
-    height:2.5rem!important;
-    object-fit:contain;
+#neededIngredients img.collection-ingredient-icon,
+#collectedIngredients img.collection-ingredient-icon{
+    display:inline-block!important;
+    vertical-align:middle!important;
+    width:25px!important;
+    height:25px!important;
+    min-width:25px!important;
+    min-height:25px!important;
+    max-width:25px!important;
+    max-height:25px!important;
+    flex:0 0 25px!important;
+    object-fit:contain!important;
+    margin:0 2px!important;
+    padding:0!important;
 }
 
-/* Prevent inherited image/span styles */
-#neededIngredients .ingredient-icon,
-#collectedIngredients .ingredient-icon{
-    flex:none;
+/* Emoji ingredients and empty placeholders */
+#neededIngredients span.collection-ingredient-icon,
+#collectedIngredients span.collection-ingredient-icon{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    vertical-align:middle!important;
+    width:28px!important;
+    height:28px!important;
+    min-width:28px!important;
+    min-height:28px!important;
+    max-width:28px!important;
+    max-height:28px!important;
+    flex:0 0 28px!important;
+    font-size:18px!important;
+    line-height:28px!important;
+    transform:none!important;
+    overflow:hidden!important;
+    margin:0 2px!important;
+    padding:0!important;
 }
+
+/* ==========================================================
+   INGREDIENT INSTRUCTIONS
+========================================================== */
 
 #ingredientInstructions{
     margin-bottom:15px;
@@ -596,12 +649,10 @@ button{
     margin-bottom:6px;
 }
 
-.collection-section{
-    display:flex;
-    justify-content:space-around;
-    color:white;
-    font-weight:bold;
-}
+
+/* ==========================================================
+   INGREDIENT TOP BLOCK
+========================================================== */
 
 #ingredientTopBlock{
     width:100%;
@@ -621,6 +672,11 @@ button{
     margin:0!important;
 }
 
+
+/* ==========================================================
+   GAME CANVAS
+========================================================== */
+
 .canvas-holder,
 #gameCanvasContainer{
     width:min(90vw,1000px);
@@ -633,7 +689,7 @@ button{
 .canvas-background{
     position:absolute;
     inset:0;
-    background:url('/static/images/games/cookwithtaekook/ingredient/refrigerator.webp') center/cover no-repeat;
+    background:url('/static/images/games/cookwithtaekook/ingredient/refrigerator.png') center/cover no-repeat;
     filter:blur(3px) brightness(.2);
 }
 
@@ -645,7 +701,9 @@ button{
 }
 
 
-/* ================= INGREDIENT CHAT ================= */
+/* ==========================================================
+   INGREDIENT CHAT
+========================================================== */
 
 #chatLayer.ingredient-mode #taeBubble{
     left:5%;
@@ -658,7 +716,9 @@ button{
 }
 
 
-/* ================= INGREDIENT POPUP ================= */
+/* ==========================================================
+   INGREDIENT POPUP
+========================================================== */
 
 #ingredientCollectedPopup{
     position:fixed;
@@ -673,7 +733,6 @@ button{
     text-align:center;
     z-index:1000;
 }
-
 
 /* ================= COOKING ================= */
 
@@ -723,35 +782,76 @@ button{
     margin:10px auto;
 }
 
-.cook-ingredient-list img,
-.cook-ingredient-list .ingredient-icon,
-.ingredient-icon{
-    display:inline-flex!important;
-    align-items:center!important;
-    justify-content:center!important;
-    object-fit:contain!important;
+/* Cooking ingredient wrappers */
+.cook-ingredient-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:45px;
+    height:45px;
+    flex:0 0 45px;
     vertical-align:middle;
+    font-size:2.5rem;
+    line-height:1;
+}
+
+/* Cooking ingredient images */
+.cook-ingredient-icon img{
+    display:block;
+    width:45px;
+    height:45px;
+    object-fit:contain;
 }
 
 
-/* Image ingredients */
-.cook-ingredient-list img,
-.ingredient-icon img{
-    width:45px!important;
-    height:45px!important;
-    object-fit:contain!important;
-}
+/* ================= MOBILE ================= */
 
+@media(max-width:768px){
 
-/* Emoji ingredients */
-.cook-ingredient-list span.ingredient-icon,
-.ingredient-icon:not(img){
-    width:45px!important;
-    height:45px!important;
-    font-size:2.5rem!important;
-    line-height:1!important;
-    transform:scale(1.1);
-    transform-origin:center;
+    /* Ingredient preview */
+    .ingredient-preview-icon{
+        width:30px;
+        height:30px;
+        min-width:30px;
+        min-height:30px;
+        max-width:30px;
+        max-height:30px;
+        flex:0 0 30px;
+    }
+
+    span.ingredient-preview-icon{
+        font-size:1.3rem;
+        line-height:30px;
+    }
+
+    /* Collection HUD */
+    .collection-ingredient-icon{
+        width:18px!important;
+        height:18px!important;
+        min-width:18px!important;
+        min-height:18px!important;
+        max-width:18px!important;
+        max-height:18px!important;
+        flex:0 0 18px!important;
+    }
+
+    span.collection-ingredient-icon{
+        font-size:10px!important;
+        line-height:18px!important;
+    }
+
+    /* Cooking ingredients */
+    .cook-ingredient-icon{
+        width:30px;
+        height:30px;
+        flex:0 0 30px;
+        font-size:1.8rem;
+    }
+
+    .cook-ingredient-icon img{
+        width:30px;
+        height:30px;
+    }
 }
 
 /* ================= COOK CHAT ================= */
@@ -1139,30 +1239,55 @@ button{
         font-size:0.7rem;
     }
 
-    #neededIngredients span,
-    #collectedIngredients span,
-    .ingredient-display .ingredient-icon{
-        width:2rem!important;
-        height:2rem!important;
-        font-size:2rem!important;
-        line-height:2rem!important;
-    }
-
-    .ingredient-display img,
-    #neededIngredients img,
-    #collectedIngredients img{
-        width:2rem!important;
-        height:2rem!important;
-    }
+    /* ================= TABLET ================= */
 
     #ingredientCollectedPopup{
         width:90%;
         max-width:380px;
         padding:18px 20px;
     }
-      
+     
     #ingredientCollectedPopup h2{
         font-size:1.2rem;
+    }
+
+    /* Ingredient preview */
+    .ingredient-display .ingredient-preview-icon{
+        width:2rem!important;
+        height:2rem!important;
+        min-width:2rem!important;
+        min-height:2rem!important;
+        max-width:2rem!important;
+        max-height:2rem!important;
+        flex:0 0 2rem!important;
+    }
+
+    .ingredient-display span.ingredient-preview-icon{
+        font-size:2rem!important;
+        line-height:2rem!important;
+    }
+
+    /* Collection HUD */
+    #neededIngredients .collection-ingredient-icon,
+    #collectedIngredients .collection-ingredient-icon{
+        width:18px!important;
+        height:18px!important;
+        min-width:18px!important;
+        min-height:18px!important;
+        max-width:18px!important;
+        max-height:18px!important;
+        flex:0 0 18px!important;
+    }
+
+    #neededIngredients span.collection-ingredient-icon,
+    #collectedIngredients span.collection-ingredient-icon{
+        font-size:12px!important;
+        line-height:18px!important;
+    }
+
+    #neededIngredients img.collection-ingredient-icon,
+    #collectedIngredients img.collection-ingredient-icon{
+        object-fit:contain!important;
     }
 
     #chatLayer.ingredient-mode #taeBubble{
@@ -1346,13 +1471,35 @@ button{
         max-height:580px;
         margin:5px auto;
     }
+    
+    /* ================= LANDSCAPE TABLET ================= */
 
-    #neededIngredients span,
-    #collectedIngredients span,
-    .ingredient-display .ingredient-icon{
+    /* Ingredient preview */
+    .ingredient-display .ingredient-preview-icon{
         width:1.5rem!important;
         height:1.5rem!important;
+        min-width:1.5rem!important;
+        min-height:1.5rem!important;
+        max-width:1.5rem!important;
+        max-height:1.5rem!important;
+        flex:0 0 1.5rem!important;
+    }
+
+    .ingredient-display span.ingredient-preview-icon{
         font-size:1.5rem!important;
+        line-height:1.5rem!important;
+    }
+
+    /* Collection HUD remains compact */
+    #neededIngredients .collection-ingredient-icon,
+    #collectedIngredients .collection-ingredient-icon{
+        width:18px!important;
+        height:18px!important;
+        min-width:18px!important;
+        min-height:18px!important;
+        max-width:18px!important;
+        max-height:18px!important;
+        flex:0 0 18px!important;
     }
 
     .cook-title{
@@ -1407,7 +1554,6 @@ button{
         font-size:.7rem;
     }
 }
-
 
 /* ================= MOBILE ================= */
 
@@ -1499,33 +1645,84 @@ button{
         font-size:.9rem;
     }
 
-    #neededIngredients span,
-    #collectedIngredients span,
-    .ingredient-display .ingredient-icon{
-        width:1.5rem!important;
-        height:1.5rem!important;
-        font-size:1.5rem!important;
-        line-height:1rem!important;
+    /* ================= INGREDIENT PREVIEW ================= */
+
+    #ingredientList .ingredient-preview-icon{
+        width:30px!important;
+        height:30px!important;
+        min-width:30px!important;
+        min-height:30px!important;
+        max-width:30px!important;
+        max-height:30px!important;
+        flex:0 0 30px!important;
     }
 
-    .ingredient-display img,
-    #neededIngredients img,
-    #collectedIngredients img{
-        width:1.5rem!important;
-        height:1.5rem!important;
+    #ingredientList span.ingredient-preview-icon{
+        font-size:1.3rem!important;
+        line-height:30px!important;
     }
+
+    #ingredientList{
+        gap:6px;
+    }
+
+    /* ================= COLLECTION HUD ================= */
 
     .collection-section{
         flex-direction:column;
-        gap:6px;
+        align-items:center;
+        gap:4px;
         font-size:.7rem;
     }
+
+    .collection-section > div{
+        display:flex;
+        align-items:center;
+        gap:4px;
+    }
+
+    #neededIngredients,
+    #collectedIngredients{
+        display:inline-flex!important;
+        align-items:center;
+        gap:3px;
+    }
+
+    /* Collection images and emoji */
+    #neededIngredients .collection-ingredient-icon,
+    #collectedIngredients .collection-ingredient-icon{
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        width:18px!important;
+        height:18px!important;
+        min-width:18px!important;
+        min-height:18px!important;
+        max-width:18px!important;
+        max-height:18px!important;
+        flex:0 0 18px!important;
+        padding:0!important;
+        margin:0!important;
+        object-fit:contain!important;
+    }
+
+    #neededIngredients span.collection-ingredient-icon,
+    #collectedIngredients span.collection-ingredient-icon{
+        font-size:10px!important;
+        line-height:18px!important;
+        overflow:hidden!important;
+        transform:none!important;
+    }
+
+    /* ================= GAME CANVAS ================= */
 
     .canvas-holder,
     #gameCanvasContainer{
         width:95%;
         height:45vh;
     }
+
+    /* ================= COOKING ================= */
 
     #cookingScene{
         background-position:48% center;
@@ -1547,12 +1744,19 @@ button{
         gap:6px;
     }
 
-    .ingredient-icon,
-    .cook-ingredient-list img{
-        width:30px!important;
-        height:30px!important;
-        font-size:30px!important;
+    .cook-ingredient-icon{
+        width:30px;
+        height:30px;
+        flex:0 0 30px;
+        font-size:1.8rem;
     }
+
+    .cook-ingredient-icon img{
+        width:30px;
+        height:30px;
+    }
+
+    /* ================= COOKING CHAT ================= */
 
     #chatLayer.cooking-mode #taeBubble{
         left:0;
@@ -1561,6 +1765,8 @@ button{
     #chatLayer.cooking-mode #kooBubble{
         right:0;
     }
+
+    /* ================= DELIVERY ================= */
 
     .delivery-panel{
         top:80px;
@@ -1594,14 +1800,18 @@ button{
         to{left:25%;}
     }
 
+    /* ================= EATING ================= */
+
     .eating-timer{
         width:min(30vw,200px);
         height:min(30vw,200px);
     }
 
     #eatingOverlay h2{
-        font-size: 0.8rem;
+        font-size:.8rem;
     }
+
+    /* ================= RECEIPT ================= */
 
     .receipt-paper{
         width:90vw;
@@ -1610,7 +1820,7 @@ button{
     }
 
     .receipt-paper p{
-        font-size:0.8rem;
+        font-size:.8rem;
         padding-top:10px;
     }
 
@@ -1619,7 +1829,7 @@ button{
     }
 
     .receipt-paper h4{
-        font-size:0.8rem;
+        font-size:.8rem;
         padding:0;
         margin-top:2px;
     }
@@ -1639,9 +1849,11 @@ button{
     }
 
     .receipt-footer{
-        font-size:0.8rem !important;
-        margin-bottom: 0;
+        font-size:.8rem!important;
+        margin-bottom:0;
     }
+
+    /* ================= PAYMENT ================= */
 
     .payment-bg{
         background-size:auto 100%;
@@ -1652,12 +1864,12 @@ button{
         left:1%;
         top:35%;
     }
-    
+
     #chatLayer.receipt-mode #kooBubble{
         right:2px;
         top:35%;
     }
-    
+
     #chatLayer.receipt-mode #customerBubble{
         left:32%;
         top:15%;
@@ -1665,7 +1877,7 @@ button{
     }
 
     .payment-options button{
-        font-size:0.7rem;
+        font-size:.7rem;
     }
 }
 

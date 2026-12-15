@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
     
         image.style.backgroundImage =
-            `url('/static/images/games/themepark/${backgroundImage}')`;
+            `url('/static/images/themepark/${backgroundImage}')`;
     }
     
 

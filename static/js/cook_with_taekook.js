@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     /* -------------------------------------------
        TEST MODE
     -------------------------------------------*/
-    const TEST_MODE=false; // change to true for direct scene testing
-    const TEST_SCENE="delivery"; // landing, ride, restaurant, kitchen, ingredient, cooking, delivery, receipt
+    const TEST_MODE=true; // change to true for direct scene testing
+    const TEST_SCENE="ingredient"; // landing, ride, restaurant, kitchen, ingredient, cooking, delivery, receipt
     const TEST_RECIPE=
     // "Strawberry Milkshake";
     // "Banana Milkshake";
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     // "Chocolate Milk"
     // "Milk Tea"
     // "Boba Milk Tea"
-    "Coffee";
+    // "Coffee";
     // "Lemonade";
     // "Scrambled Eggs"
     // "Mashed Potatoes"
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     // "Fruit Salad";
     // "Uni Cream Shrimp Pasta";
     // "Bulguri Ramen"
-    // "BulMayo Perilla Oil Makguksu"
+    "BulMayo Perilla Oil Makguksu"
     // "Scrambled Egg Toast with Jam"
 
     /* -------------------------------------------
@@ -686,6 +686,12 @@ document.addEventListener("DOMContentLoaded",()=>{
 
         if(!gameState.running) return;
         ctx.clearRect(0,0,gameCanvas.width,gameCanvas.height);
+
+        console.log(
+            "Canvas:", gameCanvas.width, gameCanvas.height,
+            "Items:", gameState.items.length
+        );
+
         if(gameState.chef.img && gameState.chef.img.complete){
 
             const ratio = Math.min(
@@ -796,17 +802,17 @@ document.addEventListener("DOMContentLoaded",()=>{
         if(item.image){
             el=document.createElement("img");
             el.src=`/static/images/games/cookwithtaekook/ingredient/${item.image}`;
-            el.className="ingredient-icon";
+            el.className="collection-ingredient-icon";
             el.onerror=()=>{
                 const span=document.createElement("span");
-                span.className="ingredient-icon";
+                span.className="collection-ingredient-icon";
                 span.textContent=item.emoji;
                 el.replaceWith(span);
             };
         }
         else{
             el=document.createElement("span");
-            el.className="ingredient-icon";
+            el.className="collection-ingredient-icon";
             el.textContent=item.emoji;
         }
         holder.replaceWith(el);
@@ -846,75 +852,105 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
 
     /* -------------------------------------------
-       INGREDIENT SCENE
+    INGREDIENT SCENE
     -------------------------------------------*/
     function startIngredientScene(recipe){
         console.log("Entering ingredient scene", recipe.name);
+
         resetIngredientScene();
+
         kitchenScene.classList.add("hidden");
         ingredientScene.classList.remove("hidden");
+
         document.getElementById("dishTitle").textContent=recipe.name;
         document.getElementById("ingredientLabel").textContent="Ingredients:";
+
         const ingredientList=document.getElementById("ingredientList");
         ingredientList.innerHTML="";
+
+        /* INGREDIENT PREVIEW */
         recipe.ingredients.forEach(item=>{
             let el;
+
             if(item.image){
                 el=document.createElement("img");
                 el.src=`/static/images/games/cookwithtaekook/ingredient/${item.image}`;
                 el.alt=item.name;
                 el.title=item.name;
-                el.className="ingredient-icon";
+                el.className="ingredient-preview-icon";
+
                 el.onerror=()=>{
                     const span=document.createElement("span");
-                    span.className="ingredient-icon";
+                    span.className="ingredient-preview-icon";
                     span.textContent=item.emoji;
                     el.replaceWith(span);
                 };
             }
             else{
                 el=document.createElement("span");
-                el.className="ingredient-icon";
+                el.className="ingredient-preview-icon";
                 el.textContent=item.emoji;
             }
+
             ingredientList.appendChild(el);
         });
+
+
+        /* START COLLECTING INGREDIENTS */
         document.getElementById("startCollectIngredientsBtn").onclick=()=>{
+
             setChatMode("ingredient");
+
             document.getElementById("ingredientTopBlock").style.display="none";
             document.getElementById("ingredientInstructions").style.display="none";
             document.getElementById("gameReadyUI").classList.remove("hidden");
+
             document.getElementById("dishTitle2").textContent=window.currentOrder.name;
+
             const needed=document.getElementById("neededIngredients");
             const collected=document.getElementById("collectedIngredients");
+
             needed.innerHTML="";
             collected.innerHTML="";
-            const size=window.innerWidth<=600?24:window.innerWidth<=1024?36:48;
+
             window.currentOrder.ingredients.forEach(item=>{
                 let el;
+
+                /* Needed ingredient image */
                 if(item.image){
                     el=document.createElement("img");
                     el.src=`/static/images/games/cookwithtaekook/ingredient/${item.image}`;
-                    el.className="ingredient-icon";
+                    el.alt=item.name;
+                    el.title=item.name;
+                    el.className="collection-ingredient-icon";
+
                     el.onerror=()=>{
                         const span=document.createElement("span");
-                        span.className="ingredient-icon";
+                        span.className="collection-ingredient-icon";
                         span.textContent=item.emoji;
                         el.replaceWith(span);
                     };
                 }
+
+                /* Needed ingredient emoji */
                 else{
                     el=document.createElement("span");
-                    el.className="ingredient-icon";
+                    el.className="collection-ingredient-icon";
                     el.textContent=item.emoji;
                 }
+
                 needed.appendChild(el);
+
+                /* Empty collected placeholder */
                 const box=document.createElement("span");
+                box.className="collection-ingredient-icon";
                 box.textContent="⬜";
-                box.style.fontSize=size+"px";
+
                 collected.appendChild(box);
             });
+
             gameCanvas.style.display="block";
+
             setTimeout(startGameCanvas,50);
         };
     }
@@ -965,7 +1001,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         stepList.classList.add("hidden");
         recipe.ingredients.forEach(ing=>{
             const item=document.createElement("span");
-            item.className="ingredient-icon";
+            item.className="cook-ingredient-icon";
             item.title=ing.name;
             if(ing.image){
                 const img=document.createElement("img");
@@ -1057,7 +1093,7 @@ document.addEventListener("DOMContentLoaded",()=>{
             const ing=recipe.ingredients.find(i=>i.name===name);
             if(!ing)return;
             const item=document.createElement("span");
-            item.className="ingredient-icon";
+            item.className="cook-ingredient-icon";
             item.title=ing.name;
             if(ing.image){
                 const img=document.createElement("img");

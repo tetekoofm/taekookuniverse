@@ -1,0 +1,86 @@
+
+{% extends "00.base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}">
+{% endblock %}
+
+{% block title %}{{ landing.meta_title }}{% endblock %}
+{% block meta_description %}{{ landing.meta_description }}{% endblock %}
+
+{% block extra_head %}
+<link rel="canonical" href="https://www.taekookuniverse.com{{ request.path }}">
+
+<meta property="og:title" content="{{ landing.meta_title }}">
+<meta property="og:description" content="{{ landing.og_description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.taekookuniverse.com{{ request.path }}">
+<meta property="og:image" content="https://www.taekookuniverse.com{{ url_for('static', filename='images/fanbases/tku.webp') }}">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{{ landing.heading }}",
+    "description": "{{ landing.meta_description }}",
+    "url": "https://www.taekookuniverse.com{{ request.path }}",
+    "about": [
+        {
+            "@type": "Person",
+            "name": "Kim Taehyung",
+            "alternateName": "V"
+        },
+        {
+            "@type": "Person",
+            "name": "Jung Kook",
+            "alternateName": "JK"
+        }
+    ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<div class="guide-library">
+    <div class="library-magic">
+        <span>📖</span>
+        <span>📜</span>
+        <span>✒️</span>
+        <span>🪶</span>
+        <span>✏️</span>
+        <span>📖</span>
+        <span>📜</span>
+        <span>✨</span>
+        <span>📚</span>
+    </div>
+
+    <div class="library-overlay"></div>
+
+    <div class="library-hero">
+        <div class="library-title">
+            <span>{{ landing.eyebrow }}</span>
+            <h1>{{ landing.heading }}</h1>
+        </div>
+
+        <div class="library-description">
+            {% for paragraph in landing.description %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="book-container">
+        {% for card in landing.cards %}
+        <a href="{{ card.url }}" class="guide-book">
+            <div class="guide-icon">{{ card.icon }}</div>
+            <h3>{{ card.title }}</h3>
+            <span class="guide-number">📖 {{ landing.card_number }} {{ card.number }}</span>
+            <p>{{ card.description }}</p>
+            <span class="open-guide">{{ landing.card_action }} →</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

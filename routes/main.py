@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, send_from_directory, send_file, current_app
-from models import BackgroundMusic, TKURadio, Celebration, Project, Banner
+from models import BackgroundMusic, TKURadio, Celebration, FanProject, Banner
 import os, random
-from helpers import get_page_music, get_celebration_display, get_banners
+from helpers import get_page_music, get_celebration_display, get_banners, get_landing
 from datetime import date
 
 main_bp = Blueprint("main", __name__)
@@ -69,13 +69,15 @@ def home():
 @main_bp.route('/meet-tae')
 def meet_tae():
     song_file, song_name = get_page_music("meet tae")
-    return render_template("meettae.html", song_file=song_file, song_name=song_name)
+    return render_template("meettae.html", song_file=song_file, song_name=song_name
+    )
 
 
 @main_bp.route('/meet-koo')
 def meet_koo():
     song_file, song_name = get_page_music("meet koo")
-    return render_template("meetkoo.html", song_file=song_file, song_name=song_name)
+    return render_template("meetkoo.html", song_file=song_file, song_name=song_name
+    )
 
 
 @main_bp.route('/termsandconditions')
@@ -83,9 +85,29 @@ def termsandconditions():
     return render_template("termsandconditions.html")
 
 
+@main_bp.route('/tkuworld')
+def tkuworld():
+    song_file, song_name = get_page_music("tkuworld")
+    return render_template(
+        "section_landing.html", landing=get_landing("tkuworld"),
+        song_file=song_file, song_name=song_name
+    )
+
+@main_bp.route('/community')
+def community():
+    song_file, song_name = get_page_music("community")
+    return render_template(
+        "section_landing.html", landing=get_landing("community"),
+        song_file=song_file, song_name=song_name
+    )
+
 @main_bp.route('/pride')
 def pride():
-    return render_template("pride.html")
+    song_file, song_name = get_page_music("pride")
+    return render_template(
+        "pride.html", song_file=song_file, song_name=song_name, 
+        section="community", section_name="community", landing_url="/community"
+    )
 
 
 @main_bp.route('/demo')
@@ -95,4 +117,6 @@ def demo():
     random.shuffle(images)
     projects = Project.query.order_by(Project.date.desc()).all()
     song_file, song_name = get_page_music("home")
-    return render_template('Demo.html',song_file=song_file,song_name=song_name,images=images, projects=projects)
+    return render_template('Demo.html', song_file=song_file, song_name=song_name,
+        images=images, projects=projects
+    )

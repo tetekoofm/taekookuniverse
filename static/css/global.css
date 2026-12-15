@@ -173,11 +173,31 @@ main{
     text-shadow:0 0 10px rgba(15,255,80,.6);
 }
 
+/*======== NAV UTILITY ICONS ========*/
+
+/* Shared alignment and clickable area */
+.nav-utility-icon,
+.install-app-btn,
+.language-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 0;
+}
+
+/* KOFI */
 .kofi-icon {
-    width: 28px;
-    height: 28px;
+    display: block;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
-    vertical-align: middle;
+    margin: 0;
     transition: transform 0.3s ease;
 }
 
@@ -185,35 +205,179 @@ main{
     transform: scale(1.12);
 }
 
-/*======== PWA INSTALL ICON ========*/
-/*======== PWA INSTALL ICON ========*/
-.install-app-btn{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:none;
-    border:none;
-    padding:0;
-    color:#a855f7;
-    cursor:pointer;
-    transition:all .3s ease;
-    filter:drop-shadow(0 0 5px rgba(168,85,247,.5));
+li:has(.kofi-icon) > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
 }
 
-.install-app-btn svg{
-    width:23px;
-    height:23px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
+/* PWA INSTALL */
+.install-app-btn {
+    background: none;
+    border: none;
+    color: #a855f7;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px rgba(168,85,247,.5));
+    transition: all .3s ease;
 }
 
-.install-app-btn:hover{
-    color:#0FFF50;
-    filter:drop-shadow(0 0 7px rgba(15,255,80,.6));
-    transform:scale(1.12);
+.install-app-btn svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.install-app-btn:hover {
+    color: #0FFF50;
+    filter: drop-shadow(0 0 7px rgba(15,255,80,.6));
+    transform: scale(1.12);
+}
+
+/* LANGUAGE */
+.language-nav-item .gtranslate_wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.language-globe {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a855f7;
+    pointer-events: none;
+    transition: color .3s ease, transform .3s ease;
+}
+
+.language-globe svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.language-nav-item:hover .language-globe {
+    color: #d8b4fe;
+    transform: scale(1.1);
+}
+
+.language-nav-item .gt_selector {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 2;
+    cursor: pointer;
+    margin: 0;
+}
+
+/*======== Sub Nav =======*/
+
+/*======== DETAIL PAGE NAVIGATION ========*/
+
+.detail-navigation {
+    width: 100%;
+    min-height: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 5px 3%;
+    position: relative;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* BACK TO SECTION - LEFT */
+.back-link {
+    justify-self: start;
+    color: #d4af37;
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+/* HOME - RIGHT */
+.home-link {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #d4af37;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.home-link svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-link:hover,
+.back-link:hover {
+    color: #a855f7;
+}
+
+.home-link:hover {
+    transform: scale(1.1);
+}
+
+/* CENTER SUBMENU */
+.detail-subnav {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.detail-subnav .sub-nav {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    position: static;
+    background: transparent;
+    box-shadow: none;
+}
+
+.detail-subnav .sub-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail-subnav .sub-nav li {
+    margin: 0;
+}
+
+.detail-subnav .sub-nav a {
+    font-size: 0.9rem;
 }
 
 /*======== Dropdown ========*/
@@ -822,6 +986,62 @@ footer a:hover{
 
     .navbar .submenu a{
         font-size:.75rem;
+    }
+
+    /* DETAIL NAVIGATION - MOBILE */
+    .detail-navigation {
+        grid-template-columns: auto minmax(0, 1fr) 28px;
+        gap: 16px;
+        padding: 10px 14px;
+        min-height: 42px;
+    }
+
+    .back-link {
+        font-size: 0.72rem;
+        white-space: nowrap;
+    }
+
+    .home-link {
+        width: 28px;
+        height: 28px;
+    }
+
+    .home-link svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .detail-subnav {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .detail-subnav .sub-nav {
+        max-width: 100%;
+    }
+
+    .detail-subnav .sub-nav ul {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .detail-subnav .sub-nav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .detail-subnav .sub-nav li {
+        flex: 0 0 auto;
+    }
+
+    .detail-subnav .sub-nav a {
+        font-size: 0.72rem;
+        white-space: nowrap;
     }
 
     .main-content .heading{

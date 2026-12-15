@@ -1,7 +1,7 @@
-{% extends "00.base.html" %}
+{% extends "00.base_subnav.html" %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/events.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fanevents.css') }}">
 {% endblock %}
 
 {% block title %}TaeKook Fan Events and Streaming Parties | TaeKook Universe{% endblock %}
@@ -72,6 +72,23 @@
     </section>
     {% endif %}
 
+    <div class="event-search-container">
+        <form method="GET" action="{{ url_for('projects.events') }}" class="event-search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search events..."
+                value="{{ search_term }}"
+                aria-label="Search events"
+            >
+            <button type="submit">Search</button>
+    
+            {% if search_term %}
+                <a href="{{ url_for('projects.events') }}" class="clear-search">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
     {% for event in events %}
     <div class="event-card">
         <div class="event-header">
@@ -134,6 +151,12 @@
             {% endif %}
         </div>
     </div>
+
+    {% else %}
+    <div class="no-events">
+        <p>No events found{% if search_term %} for "{{ search_term }}"{% endif %}.</p>
+    </div>
+
     {% endfor %}
 
     {% include "components/pagination.html" with context %}

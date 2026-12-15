@@ -1,0 +1,89 @@
+
+{% macro render_subnav(section) %}
+
+{% set menus = {
+    'features': [
+        {'label': 'Upcoming', 'url': '/upcoming'},
+        {'label': 'In the News', 'url': '/inthenews'},
+        {'label': 'Brand Ambassador', 'url': '/brandambassador'}
+    ],
+    'vibe': [
+        {'label': 'Discography', 'url': '/discography'},
+        {'label': 'Learn the Lyrics', 'url': '/learnthelyrics'},
+        {'label': 'TKU Radio', 'url': '/tkuradio'}
+    ],
+    'guide': [
+        {'label': 'Buying', 'url': '/buying'},
+        {'label': 'Voting', 'url': '/voting'},
+        {'label': 'Streaming', 'url': '/streaming'},
+        {'label': 'Shazam', 'url': '/shazam'},
+        {'label': 'Radio', 'url': '/radio'},
+        {'label': 'Reporting', 'url': '/reporting'},
+        {'label': 'Donations', 'url': '/donations'},
+        {'label': 'Brand Reputation', 'url': '/brandreputation'}
+    ],
+    'projects': [
+        {'label': 'Fan Projects', 'url': '/fanprojects'},
+        {'label': 'Fan Events', 'url': '/fanevents'}
+    ],
+    'tkuworld': [
+        {'label': 'Theme Park', 'url': '/themepark-entrance'},
+        {'label': 'TK Memories', 'url': '/memories'},
+        {'label': 'Español Hub · TK Mexico', 'url': 'https://taekook.bimoribox.com/', 'external': true}
+    ],
+    'community': [
+        {'label': 'Fan Bases', 'url': '/fanbases'},
+        {'label': 'Fan Letters', 'url': '/fanletters'},
+        {'label': 'Pride', 'url': '/pride'}
+    ]
+} %}
+
+<nav class="navbar sub-nav">
+    <ul>
+        {% for item in menus.get(section, []) %}
+            <li>
+                <a href="{{ item.url }}"
+                   class="{% if not item.external|default(false) and request.path == item.url %}active{% endif %}"
+                   {% if item.external|default(false) %}
+                       target="_blank" rel="noopener noreferrer"
+                   {% endif %}>
+                    {{ item.label }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>
+
+{% endmacro %}
+
+{% macro get_landing(section) %}
+
+{% set landings = {
+    'guide': {
+        'meta_title': 'Fan Support Guide Library | TaeKook Universe',
+        'meta_description': 'A library of fan guides to support Taehyung and Jung Kook: buying, voting, streaming, Shazam, radio, reporting, donations and brand reputation.',
+        'og_description': 'Explore The Support Hall: step-by-step fan guides on buying, voting, streaming, Shazam, radio, reporting, donations, and brand reputation for Taehyung and Jung Kook.',
+        'eyebrow': '✦ WELCOME TO THE GUIDE LIBRARY ✦',
+        'heading': 'The Support Hall',
+        'description': [
+            'A collection of guides created to help fans support Taehyung and Jung Kook.',
+            'Choose a guide, learn at your own pace, and contribute in the ways that feel right for you.'
+        ],
+        'card_action': 'Open Guide',
+        'card_number': 'GUIDE',
+        'cards': [
+            {'url': '/buying', 'icon': '💿', 'title': 'Buying', 'number': '01', 'description': 'Learn where and how to purchase music through official platforms and understand chart contributions.'},
+            {'url': '/voting', 'icon': '🗳️', 'title': 'Voting', 'number': '02', 'description': 'Discover voting platforms, schedules, registration steps, and strategies to help them achieve milestones.'},
+            {'url': '/streaming', 'icon': '🎧', 'title': 'Streaming', 'number': '03', 'description': 'Learn the correct way to stream their music, create effective playlists, and support chart performance.'},
+            {'url': '/shazam', 'icon': '🔎', 'title': 'Shazam', 'number': '04', 'description': 'Learn how Shazam works and how to maximize song detections.'},
+            {'url': '/radio', 'icon': '🎙️', 'title': 'Radio', 'number': '05', 'description': 'Increase radio visibility through requests, station information, templates, and best practices.'},
+            {'url': '/reporting', 'icon': '🚨', 'title': 'Reporting', 'number': '06', 'description': 'Learn how to report harmful content and help protect their online presence.'},
+            {'url': '/donations', 'icon': '❤️', 'title': 'Donations', 'number': '07', 'description': 'Support fan projects, streaming goals, advertisements, and charity initiatives.'},
+            {'url': '/brandreputation', 'icon': '✨', 'title': 'Reputation', 'number': '08', 'description': "Explore Taehyung and Jung Kook's brand reputation rankings, recognition, and global influence."}
+        ]
+    }
+} %}
+
+{{ landings.get(section) }}
+
+{% endmacro %}

@@ -9,9 +9,9 @@ games_bp = Blueprint("games", __name__)
 LEADERBOARD_FILE = "leaderboard.json"
 
 
-@games_bp.route('/games')
+@games_bp.route('/themepark-entrance')
 def games():
-    return render_template('games/games.html', themepark=True)
+    return render_template('games/themepark_entrance.html', themepark=True)
 
 @games_bp.route("/themepark")
 def themepark():
