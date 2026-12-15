@@ -1,0 +1,114 @@
+
+<!-- GTRANSLATE CONFIGURATION -->
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "languages": [
+            "en",
+            "fr",
+            "hi",
+            "id",
+            "ja",
+            "ko",
+            "my",
+            "pt",
+            "es",
+            "th",
+            "zh-CN"
+        ],
+        "wrapper_selector": ".gtranslate_wrapper"
+    };
+    </script>
+    
+    <!-- GTRANSLATE SCRIPT -->
+    <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+    
+    <!-- CUSTOM LANGUAGE MENU -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    
+        const languageItem = document.querySelector(".language-nav-item");
+        const toggle = document.getElementById("languageToggle");
+        const menu = document.getElementById("languageMenu");
+    
+        if (!languageItem || !toggle || !menu) return;
+    
+        function closeMenu() {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    
+        function buildLanguageMenu() {
+            const selector = languageItem.querySelector(".gt_selector");
+    
+            if (!selector || !selector.options.length) {
+                return false;
+            }
+    
+            menu.innerHTML = "";
+    
+            Array.from(selector.options).forEach(option => {
+                if (!option.value) return;
+    
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = option.textContent.trim();
+                button.dataset.language = option.value;
+    
+                button.addEventListener("click", function () {
+                    selector.value = option.value;
+    
+                    selector.dispatchEvent(
+                        new Event("change", { bubbles: true })
+                    );
+    
+                    closeMenu();
+                });
+    
+                menu.appendChild(button);
+            });
+    
+            return true;
+        }
+    
+        let attempts = 0;
+    
+        const languageTimer = setInterval(function () {
+            attempts++;
+    
+            if (buildLanguageMenu() || attempts >= 40) {
+                clearInterval(languageTimer);
+            }
+        }, 250);
+    
+        toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+    
+            if (!menu.children.length) {
+                buildLanguageMenu();
+            }
+    
+            menu.hidden = !menu.hidden;
+    
+            toggle.setAttribute(
+                "aria-expanded",
+                String(!menu.hidden)
+            );
+        });
+    
+        document.addEventListener("click", function (event) {
+            if (!languageItem.contains(event.target)) {
+                closeMenu();
+            }
+        });
+    
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeMenu();
+                toggle.focus();
+            }
+        });
+    
+    });
+    </script>
+    
