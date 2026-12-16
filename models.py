@@ -325,3 +325,27 @@ class VotingGuide(db.Model):
     display_order = db.Column(db.Integer, default=1)
     last_verified = db.Column(db.Date)
     active = db.Column(db.Boolean, default=True)
+
+class Translation(db.Model):
+    __tablename__ = 'translations'
+
+    id = db.Column(db.Integer, primary_key=True)
+    content_key = db.Column(db.String(255), nullable=False)
+    language = db.Column(db.String(10), nullable=False)
+    source_text = db.Column(db.Text, nullable=False)
+    translated_text = db.Column(db.Text)
+    source_hash = db.Column(db.String(64), nullable=False)
+    status = db.Column(db.String(20), default='draft', nullable=False)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        db.UniqueConstraint('content_key', 'language', name='uq_translation_key_language'),
+        db.Index('ix_translation_language_status', 'language', 'status'),
+        db.CheckConstraint(
+            "status IN ('draft', 'review', 'approved', 'needs_update')",
+            name='ck_translation_status'
+        ),
+    )
+
+    def __repr__(self):
+        return f"<Translation {self.content_key} [{self.language}]>"

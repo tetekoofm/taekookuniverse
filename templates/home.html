@@ -242,9 +242,9 @@
     <section class="recent-updates-section" id="recent-updates">
 
         <div class="recent-updates-heading">
-            <span class="section-kicker">✦ FRESH FROM THE UNIVERSE</span>
-            <h2 class="home-section-title">Recently Added to TKU</h2>
-            <p>Discover what's new across TaeKook Universe.</p>
+            <span class="section-kicker">{{ t('home.recent_updates.kicker', '✦ FRESH FROM THE UNIVERSE') }}</span>
+            <h2 class="home-section-title">{{ t('home.recent_updates.heading', 'Recently Added to TKU') }}</h2>
+            <p>{{ t('home.recent_updates.description', "Discover what's new across TaeKook Universe.") }}</p>
         </div>
 
         <div class="recent-updates-grid">
@@ -261,16 +261,12 @@
                 {% endif %}
 
                 <div class="recent-update-content">
-                    <span class="recent-update-category">
-                        {{ update.category }}
-                    </span>
-
-                    <h3>{{ update.title }}</h3>
-
-                    <p>{{ update.description }}</p>
+                    <span class="recent-update-category">{{ t('recent_update.' ~ update.id ~ '.category', update.category) }}</span>
+                    <h3>{{ t('recent_update.' ~ update.id ~ '.title', update.title) }}</h3>
+                    <p>{{ t('recent_update.' ~ update.id ~ '.description', update.description) }}</p>
 
                     <span class="recent-update-link">
-                        Explore <span aria-hidden="true">↗</span>
+                        {{ t('home.recent_updates.explore', 'Explore') }} <span aria-hidden="true">↗</span>
                     </span>
                 </div>
 
