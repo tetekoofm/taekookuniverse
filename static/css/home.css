@@ -492,6 +492,160 @@
     border-bottom-right-radius:18px;
 }
 
+
+/* =================================================
+   RECENTLY ADDED TO TKU
+================================================= */
+
+.recent-updates-section{
+    width:min(1200px,92%);
+    margin:0 auto 120px;
+    position:relative;
+}
+
+.recent-updates-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.recent-updates-heading .section-kicker{
+    display:block;
+    margin-bottom:8px;
+}
+
+.recent-updates-heading .home-section-title{
+    margin:0 0 12px;
+}
+
+.recent-updates-heading p{
+    margin:0;
+    color:rgba(255,255,255,.48);
+    font-size:1rem;
+    letter-spacing:1px;
+}
+
+.recent-updates-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+}
+
+.recent-update-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:250px;
+    overflow:hidden;
+    border-radius:18px;
+    background:#090909;
+    border:1px solid rgba(255,255,255,.08);
+    color:#fff;
+    text-decoration:none;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+}
+
+.recent-update-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+        circle at 15% 10%,
+        rgba(168,85,247,.10),
+        transparent 55%
+    );
+    opacity:.8;
+    pointer-events:none;
+}
+
+.recent-update-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(168,85,247,.5);
+    background:#0c0c0c;
+    box-shadow:
+        0 12px 35px rgba(106,13,173,.13),
+        0 0 25px rgba(15,255,80,.04);
+}
+
+.recent-update-image{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.recent-update-image img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+}
+
+.recent-update-card:hover .recent-update-image img{
+    transform:scale(1.04);
+}
+
+.recent-update-content{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    flex:1;
+    padding:23px 21px;
+}
+
+.recent-update-category{
+    display:inline-block;
+    margin-bottom:14px;
+    padding:5px 11px;
+    border:1px solid rgba(168,85,247,.3);
+    border-radius:20px;
+    background:rgba(106,13,173,.12);
+    color:#c49aff;
+    font-size:.7rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.recent-update-content h3{
+    margin:0 0 12px;
+    font-family:'Orbitron',sans-serif;
+    font-size:1rem;
+    line-height:1.45;
+    letter-spacing:.3px;
+}
+
+.recent-update-content p{
+    margin:0 0 22px;
+    color:rgba(255,255,255,.52);
+    font-size:.9rem;
+    line-height:1.65;
+}
+
+.recent-update-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:auto;
+    color:#0FFF50;
+    font-family:'Fira Sans Condensed',sans-serif;
+    font-size:.9rem;
+    letter-spacing:1px;
+    transition:gap .3s ease;
+}
+
+.recent-update-card:hover .recent-update-link{
+    gap:13px;
+}
+
+
 /* =================================================
    NAVIGATOR
 ================================================= */
@@ -1012,6 +1166,19 @@
         max-height:65vh;
     }
 
+    .recent-updates-section{
+        width:90%;
+        margin-bottom:100px;
+    }
+
+    .recent-updates-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+    }
+
+    .recent-update-card{
+        min-height:220px;
+    }
 
     /* =========================
        NAVIGATOR
@@ -1390,6 +1557,53 @@
         bottom:-3px;
         border-width:3px;
         border-bottom-right-radius:12px;
+    }
+
+    .recent-updates-section{
+        width:90%;
+        margin-bottom:70px;
+    }
+
+    .recent-updates-heading{
+        margin-bottom:24px;
+    }
+
+    .recent-updates-heading .home-section-title{
+        margin-bottom:8px;
+    }
+
+    .recent-updates-heading p{
+        font-size:.85rem;
+        line-height:1.5;
+    }
+
+    .recent-updates-grid{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .recent-update-card{
+        min-height:0;
+        border-radius:15px;
+    }
+
+    .recent-update-content{
+        padding:19px;
+    }
+
+    .recent-update-category{
+        margin-bottom:11px;
+        font-size:.65rem;
+    }
+
+    .recent-update-content h3{
+        font-size:.95rem;
+    }
+
+    .recent-update-content p{
+        font-size:.85rem;
+        line-height:1.55;
+        margin-bottom:17px;
     }
 
     .navigator-section{

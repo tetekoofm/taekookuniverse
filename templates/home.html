@@ -114,99 +114,99 @@
          CELEBRATIONS OF THE DAY
     ================================================== -->
 
-{% if celebration %}
-<section class="celebration-section" id="celebration">
+    {% if celebration %}
+    <section class="celebration-section" id="celebration">
 
-    <div class="celebration-content">
+        <div class="celebration-content">
 
-        {% if celebration.status == "countdown" %}
+            {% if celebration.status == "countdown" %}
 
-        <span class="section-kicker">✦ TOMORROW IN THE UNIVERSE ✦</span>
+            <span class="section-kicker">✦ TOMORROW IN THE UNIVERSE ✦</span>
 
-        <h2 class="celebration-title">
-            {{ celebration.title }}
-        </h2>
-
-        <p class="celebration-countdown-label">
-            The celebration begins in
-        </p>
-
-        <div
-            class="celebration-countdown"
-            data-target="{{ celebration.target }}"
-        >
-            <span class="countdown-days">00</span>
-            <small>DAYS</small>
-
-            <span class="countdown-hours">00</span>
-            <small>HOURS</small>
-
-            <span class="countdown-minutes">00</span>
-            <small>MINUTES</small>
-
-            <span class="countdown-seconds">00</span>
-            <small>SECONDS</small>
-        </div>
-
-        {% elif celebration.status == "celebration" %}
-
-        <span class="section-kicker">✦ TODAY'S CELEBRATION ✦</span>
-
-        <h2 class="celebration-title celebration-{{ celebration.image_key|lower }}">
-            {% if celebration.title_first %}
-                <span>{{ celebration.title_first }}</span>
-                <span>{{ celebration.title_second }}</span>
-            {% else %}
+            <h2 class="celebration-title">
                 {{ celebration.title }}
-            {% endif %}
-        </h2>
+            </h2>
 
-        <p class="celebration-message">
-            {{ celebration.message }}
-        </p>
+            <p class="celebration-countdown-label">
+                The celebration begins in
+            </p>
 
-        {% if celebration_images %}
-        <div class="celebration-image-frame">
-
-            {% for image in celebration_images %}
-            <img
-                src="{{ url_for('static', filename='images/home/pictureoftheday/' ~ image) }}"
-                alt="{{ celebration.title }}"
-                class="celebration-image"
-                {% if not loop.first %}style="display:none;"{% endif %}
+            <div
+                class="celebration-countdown"
+                data-target="{{ celebration.target }}"
             >
-            {% endfor %}
+                <span class="countdown-days">00</span>
+                <small>DAYS</small>
+
+                <span class="countdown-hours">00</span>
+                <small>HOURS</small>
+
+                <span class="countdown-minutes">00</span>
+                <small>MINUTES</small>
+
+                <span class="countdown-seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+            {% elif celebration.status == "celebration" %}
+
+            <span class="section-kicker">✦ TODAY'S CELEBRATION ✦</span>
+
+            <h2 class="celebration-title celebration-{{ celebration.image_key|lower }}">
+                {% if celebration.title_first %}
+                    <span>{{ celebration.title_first }}</span>
+                    <span>{{ celebration.title_second }}</span>
+                {% else %}
+                    {{ celebration.title }}
+                {% endif %}
+            </h2>
+
+            <p class="celebration-message">
+                {{ celebration.message }}
+            </p>
+
+            {% if celebration_images %}
+            <div class="celebration-image-frame">
+
+                {% for image in celebration_images %}
+                <img
+                    src="{{ url_for('static', filename='images/home/pictureoftheday/' ~ image) }}"
+                    alt="{{ celebration.title }}"
+                    class="celebration-image"
+                    {% if not loop.first %}style="display:none;"{% endif %}
+                >
+                {% endfor %}
+
+            </div>
+            {% endif %}
+
+            <p class="celebration-countdown-label">
+                Celebration ends in
+            </p>
+
+            <div
+                class="celebration-countdown"
+                data-target="{{ celebration.target }}"
+            >
+                <span class="countdown-days">00</span>
+                <small>DAYS</small>
+
+                <span class="countdown-hours">00</span>
+                <small>HOURS</small>
+
+                <span class="countdown-minutes">00</span>
+                <small>MINUTES</small>
+
+                <span class="countdown-seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+            {% endif %}
 
         </div>
-        {% endif %}
 
-        <p class="celebration-countdown-label">
-            Celebration ends in
-        </p>
-
-        <div
-            class="celebration-countdown"
-            data-target="{{ celebration.target }}"
-        >
-            <span class="countdown-days">00</span>
-            <small>DAYS</small>
-
-            <span class="countdown-hours">00</span>
-            <small>HOURS</small>
-
-            <span class="countdown-minutes">00</span>
-            <small>MINUTES</small>
-
-            <span class="countdown-seconds">00</span>
-            <small>SECONDS</small>
-        </div>
-
-        {% endif %}
-
-    </div>
-
-</section>
-{% endif %}
+    </section>
+    {% endif %}
 
     <!-- =================================================
          PICTURE OF THE DAY
@@ -235,7 +235,55 @@
     </section>
 
     <!-- =================================================
-         UNIVERSE NAVIGATOR
+         RECENTLY ADDED TO TKU
+    ================================================== -->
+
+    {% if recent_updates %}
+    <section class="recent-updates-section" id="recent-updates">
+
+        <div class="recent-updates-heading">
+            <span class="section-kicker">✦ FRESH FROM THE UNIVERSE</span>
+            <h2 class="home-section-title">Recently Added to TKU</h2>
+            <p>Discover what's new across TaeKook Universe.</p>
+        </div>
+
+        <div class="recent-updates-grid">
+            {% for update in recent_updates %}
+            <a href="{{ update.url }}" class="recent-update-card">
+
+                {% if update.image %}
+                <div class="recent-update-image">
+                    <img
+                        src="{{ url_for('static', filename=update.image) }}"
+                        alt="{{ update.title }}"
+                        loading="lazy">
+                </div>
+                {% endif %}
+
+                <div class="recent-update-content">
+                    <span class="recent-update-category">
+                        {{ update.category }}
+                    </span>
+
+                    <h3>{{ update.title }}</h3>
+
+                    <p>{{ update.description }}</p>
+
+                    <span class="recent-update-link">
+                        Explore <span aria-hidden="true">↗</span>
+                    </span>
+                </div>
+
+            </a>
+            {% endfor %}
+        </div>
+
+    </section>
+    {% endif %}
+
+
+    <!-- =================================================
+        UNIVERSE NAVIGATOR
     ================================================== -->
 
     <section class="navigator-section">
@@ -244,15 +292,16 @@
             <h2 class="home-section-title">Your Favorite Corner</h2>
             <p>Choose your path through the universe.</p>
         </div>
+
         <div class="universe-nav">
+
             <a href="/themepark-entrance" class="nav-feature nav-purple">
                 <div class="nav-number">01</div>
                 <div class="nav-content">
-                    <span class="nav-icon">✦</span>
+                    <span class="nav-icon">🎮</span>
                     <h3>FunTime</h3>
                     <p>Play games, take on challenges and explore the fun side of TKU.</p>
                 </div>
-            
                 <span class="nav-arrow">↗</span>
             </a>
 
@@ -266,12 +315,13 @@
                 <span class="nav-arrow">↗</span>
             </a>
 
-            <a href="/recap" class="nav-feature nav-gold">
+            <a href="/kookies-golden-kitchen" class="nav-feature nav-gold">
                 <div class="nav-number">03</div>
                 <div class="nav-content">
-                    <span class="nav-icon">🔄</span>
-                    <h3>Recaps</h3>
-                    <p>A weekly roundup of TaeKook moments, updates, news and everything that happened in the TaeKook world.</p>                </div>
+                    <span class="nav-icon">♨</span>
+                    <h3>Kookie's Golden Kitchen</h3>
+                    <p>Discover delicious moments and explore the fun world of food with Kookie.</p>
+                </div>
                 <span class="nav-arrow">↗</span>
             </a>
 
@@ -295,17 +345,19 @@
                 <span class="nav-arrow">↗</span>
             </a>
 
-            <a href="/inthenews" class="nav-feature nav-green">
+            <a href="/fanletters" class="nav-feature nav-green">
                 <div class="nav-number">06</div>
                 <div class="nav-content">
-                    <span class="nav-icon">◈</span>
-                    <h3>In The News</h3>
-                    <p>Updates, features and moments making headlines.</p>
+                    <span class="nav-icon">💌</span>
+                    <h3>TaeKook Postbox</h3>
+                    <p>A little corner for heartfelt messages and love from the fan community.</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
+
         </div>
     </section>
+
 
     <!-- =================================================
          CLOSING CTA

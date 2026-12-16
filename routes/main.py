@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, send_from_directory, send_file, current_app
-from models import BackgroundMusic, TKURadio, Celebration, FanProject, Banner
+from models import BackgroundMusic, TKURadio, Celebration, FanProject, Banner, RecentUpdate
 import os, random
 from helpers import get_page_music, get_celebration_display, get_banners, get_landing
 from datetime import date
@@ -60,11 +60,16 @@ def home():
             if image_key in f.upper()
         ])
 
+    recent_updates = RecentUpdate.query.filter_by(active=True).order_by(
+        RecentUpdate.date_added.desc(),
+        RecentUpdate.id.desc()
+    ).limit(5).all()
+
     song_file, song_name = get_page_music("home")
     banners = get_banners('home')
     return render_template('home.html', song_file=song_file, song_name=song_name, picture_of_the_day=picture_of_the_day, 
-                            celebration=celebration, celebration_images=celebration_images, banners=banners)
-
+            celebration=celebration, celebration_images=celebration_images, banners=banners, recent_updates=recent_updates
+    )
 
 @main_bp.route('/meet-tae')
 def meet_tae():

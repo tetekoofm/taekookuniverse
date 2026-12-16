@@ -7,7 +7,7 @@ from models import (
     BackgroundMusic, Banner, BrandAmbassador, BuyingGuide,
     Celebration, Discography, FanEvent, FanLetter, Fanbase,
     Highlights, InTheNews, Lyrics, Memory, MusicVideo,
-    FanProject, Radio, Recap, Recipe, TKURadio,
+    FanProject, Radio, RecentUpdate, Recap, Recipe, TKURadio,
     Upcoming, Vote,
 )
 
@@ -916,6 +916,49 @@ def import_celebrations(excel_file):
 
     print("Celebration rows loaded.")
 
+def import_recent_updates(excel_file):
+    sheet = "RecentUpdates"
+    df = read_sheet(excel_file, sheet)
+    seen = set()
+
+    for excel_row, row in excel_rows(df):
+        title = required(
+            row.get("title"), sheet, excel_row, "title"
+        )
+        category = required(
+            row.get("category"), sheet, excel_row, "category"
+        )
+        description = required(
+            row.get("description"), sheet, excel_row, "description"
+        )
+        url = required(
+            row.get("url"), sheet, excel_row, "url"
+        )
+        date_added = required_date(
+            row.get("date_added"), sheet, excel_row, "date_added"
+        )
+
+        key = (title, date_added)
+        check_duplicate(
+            seen, key, sheet, excel_row, "title/date_added"
+        )
+
+        db.session.add(
+            RecentUpdate(
+                title=title,
+                category=category,
+                description=description,
+                image=clean_str(row.get("image")),
+                url=url,
+                date_added=date_added,
+                active=clean_bool(
+                    row.get("active"),
+                    sheet, excel_row, "active", default=True
+                ),
+            )
+        )
+
+    print("Recent Updates rows loaded.")
 
 # --------------------------------------------------
 # BUYING GUIDES
@@ -1012,9 +1055,10 @@ def insert_data_from_excel(excel_file="taekook_universe.xlsx"):
             import_banners(excel_file)
             import_fan_letters(excel_file)
             import_celebrations(excel_file)
+            import_recent_updates(excel_file)
             import_buying_guides(excel_file)
 
-            # Voting Guide intentionally excluded until its data is ready.
+            # Voting Guide to be added
 
             db.session.commit()
             print("\nAll Excel data imported successfully!")
