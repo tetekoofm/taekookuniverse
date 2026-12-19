@@ -66,19 +66,16 @@
 <div class="main-content hidden">
     <section class="home-hero">
         <div class="hero-copy">
-            <span class="hero-eyebrow">✦ OUR SAFE PLACE</span>
+            <span class="hero-eyebrow{% if has_custom_translation('home.hero.eyebrow') %} notranslate{% endif %}">{{ t('home.hero.eyebrow', '✦ OUR SAFE PLACE') }}</span>
             <h1 class="home-title">
-                <span>Welcome</span>
-                <span>to the</span>
+                <span{% if has_custom_translation('home.hero.welcome') %} class="notranslate"{% endif %}>{{ t('home.hero.welcome', 'Welcome') }}</span>
+                <span{% if has_custom_translation('home.hero.to_the') %} class="notranslate"{% endif %}>{{ t('home.hero.to_the', 'to the') }}</span>
                 <span class="title-gradient">TaeKook Universe.</span>
             </h1>
-            <p class="home-description">
-                A fanpage celebrating Kim Taehyung and Jeon Jung Kook, and everything that makes their story unforgettable. 
-                Follow their incredible journey from debut to today!
-            </p>
+            <p class="home-description{% if has_custom_translation('home.hero.description') %} notranslate{% endif %}">{{ t('home.hero.description', 'A fanpage celebrating Kim Taehyung and Jeon Jung Kook, and everything that makes their story unforgettable. Follow their incredible journey from debut to today!') }}</p>
             <div class="hero-actions">
-                <a href="#picture-of-the-day" class="universe-btn primary-btn">Enter The Universe ✦</a>
-                <a href="/discography" class="universe-btn secondary-btn">Explore TK Discography</a>
+                <a href="#picture-of-the-day" class="universe-btn primary-btn{% if has_custom_translation('home.hero.enter') %} notranslate{% endif %}">{{ t('home.hero.enter', 'Enter The Universe ✦') }}</a>
+                <a href="/discography" class="universe-btn secondary-btn{% if has_custom_translation('home.hero.discography') %} notranslate{% endif %}">{{ t('home.hero.discography', 'Explore TK Discography') }}</a>
             </div>
         </div>
 
@@ -88,16 +85,16 @@
             <div class="orbit-ring ring-green"></div>
 
             <a href="/meet-tae"
-            class="artist-node tae-node"
-            aria-label="Meet Tae">
+                class="artist-node tae-node"
+                aria-label="{{ t('home.hero.meet_tae', 'Meet Tae') }}">
                 <span class="node-dot"></span>
                 <strong>TAE</strong>
                 <small>V</small>
             </a>
 
             <a href="/meet-koo"
-            class="artist-node koo-node"
-            aria-label="Meet Koo">
+                class="artist-node koo-node"
+                aria-label="{{ t('home.hero.meet_koo', 'Meet Koo') }}">
                 <span class="node-dot"></span>
                 <strong>KOOK</strong>
                 <small>JK</small>
@@ -109,7 +106,7 @@
             <div class="orbit-star star-d">✧</div>
         </div>
     </section>
-    
+
     <!-- =================================================
          CELEBRATIONS OF THE DAY
     ================================================== -->
@@ -121,14 +118,14 @@
 
             {% if celebration.status == "countdown" %}
 
-            <span class="section-kicker">✦ TOMORROW IN THE UNIVERSE ✦</span>
+            <span class="section-kicker{% if has_custom_translation('home.celebration.tomorrow') %} notranslate{% endif %}">{{ t('home.celebration.tomorrow', '✦ TOMORROW IN THE UNIVERSE ✦') }}</span>
 
             <h2 class="celebration-title">
                 {{ celebration.title }}
             </h2>
 
-            <p class="celebration-countdown-label">
-                The celebration begins in
+            <p class="celebration-countdown-label{% if has_custom_translation('home.celebration.countdown_label') %} notranslate{% endif %}">
+                {{ t('home.celebration.countdown_label', 'The celebration begins in') }}
             </p>
 
             <div
@@ -136,21 +133,21 @@
                 data-target="{{ celebration.target }}"
             >
                 <span class="countdown-days">00</span>
-                <small>DAYS</small>
+                <small>{{ t('home.celebration.days', 'DAYS') }}</small>
 
                 <span class="countdown-hours">00</span>
-                <small>HOURS</small>
+                <small>{{ t('home.celebration.hours', 'HOURS') }}</small>
 
                 <span class="countdown-minutes">00</span>
-                <small>MINUTES</small>
+                <small>{{ t('home.celebration.minutes', 'MINUTES') }}</small>
 
                 <span class="countdown-seconds">00</span>
-                <small>SECONDS</small>
+                <small>{{ t('home.celebration.seconds', 'SECONDS') }}</small>
             </div>
 
             {% elif celebration.status == "celebration" %}
 
-            <span class="section-kicker">✦ TODAY'S CELEBRATION ✦</span>
+            <span class="section-kicker{% if has_custom_translation('home.celebration.today') %} notranslate{% endif %}">{{ t('home.celebration.today', "✦ TODAY'S CELEBRATION ✦") }}</span>
 
             <h2 class="celebration-title celebration-{{ celebration.image_key|lower }}">
                 {% if celebration.title_first %}
@@ -180,8 +177,8 @@
             </div>
             {% endif %}
 
-            <p class="celebration-countdown-label">
-                Celebration ends in
+            <p class="celebration-countdown-label{% if has_custom_translation('home.celebration.ends_label') %} notranslate{% endif %}">
+                {{ t('home.celebration.ends_label', 'Celebration ends in') }}
             </p>
 
             <div
@@ -189,16 +186,16 @@
                 data-target="{{ celebration.target }}"
             >
                 <span class="countdown-days">00</span>
-                <small>DAYS</small>
+                <small{% if has_custom_translation('home.celebration.days') %} class="notranslate"{% endif %}>{{ t('home.celebration.days', 'DAYS') }}</small>
 
                 <span class="countdown-hours">00</span>
-                <small>HOURS</small>
+                <small{% if has_custom_translation('home.celebration.hours') %} class="notranslate"{% endif %}>{{ t('home.celebration.hours', 'HOURS') }}</small>
 
                 <span class="countdown-minutes">00</span>
-                <small>MINUTES</small>
+                <small{% if has_custom_translation('home.celebration.minutes') %} class="notranslate"{% endif %}>{{ t('home.celebration.minutes', 'MINUTES') }}</small>
 
                 <span class="countdown-seconds">00</span>
-                <small>SECONDS</small>
+                <small{% if has_custom_translation('home.celebration.seconds') %} class="notranslate"{% endif %}>{{ t('home.celebration.seconds', 'SECONDS') }}</small>
             </div>
 
             {% endif %}
@@ -215,19 +212,19 @@
     <section id="picture-of-the-day" class="featured-moment-section">
         <div class="featured-heading">
             <div class="featured-heading-copy">
-                <span class="section-kicker">✦ TODAY'S FEATURE</span>
-                <h2 class="home-section-title">Picture of the Day</h2>
-                <p>One moment. One memory.</p>
+                <span class="section-kicker{% if has_custom_translation('home.potd.kicker') %} notranslate{% endif %}">{{ t('home.potd.kicker', "✦ TODAY'S FEATURE") }}</span>
+                <h2 class="home-section-title{% if has_custom_translation('home.potd.heading') %} notranslate{% endif %}">{{ t('home.potd.heading', 'Picture of the Day') }}</h2>
+                <p{% if has_custom_translation('home.potd.description') %} class="notranslate"{% endif %}>{{ t('home.potd.description', 'One moment. One memory.') }}</p>
             </div>
         </div>
 
         {% if picture_of_the_day %}
         <div class="potd-stage">
-            <div class="potd-image-frame">      
+            <div class="potd-image-frame">
                 <span class="potd-corner tl"></span>
                 <span class="potd-corner br"></span>
                 <img src="{{ url_for('static',filename='images/home/pictureoftheday/' ~ picture_of_the_day) }}"
-                    alt="TaeKook Universe Picture of the Day"
+                    alt="{{ t('home.potd.alt', 'TaeKook Universe Picture of the Day') }}"
                     loading="lazy">
             </div>
         </div>
@@ -242,9 +239,9 @@
     <section class="recent-updates-section" id="recent-updates">
 
         <div class="recent-updates-heading">
-            <span class="section-kicker">{{ t('home.recent_updates.kicker', '✦ FRESH FROM THE UNIVERSE') }}</span>
-            <h2 class="home-section-title">{{ t('home.recent_updates.heading', 'Recently Added to TKU') }}</h2>
-            <p>{{ t('home.recent_updates.description', "Discover what's new across TaeKook Universe.") }}</p>
+            <span class="section-kicker{% if has_custom_translation('home.recent_updates.kicker') %} notranslate{% endif %}">{{ t('home.recent_updates.kicker', '✦ FRESH FROM THE UNIVERSE') }}</span>
+            <h2 class="home-section-title{% if has_custom_translation('home.recent_updates.heading') %} notranslate{% endif %}">{{ t('home.recent_updates.heading', 'Recently Added to TKU') }}</h2>
+            <p{% if has_custom_translation('home.recent_updates.description') %} class="notranslate"{% endif %}>{{ t('home.recent_updates.description', "Discover what's new across TaeKook Universe.") }}</p>
         </div>
 
         <div class="recent-updates-grid">
@@ -261,12 +258,12 @@
                 {% endif %}
 
                 <div class="recent-update-content">
-                    <span class="recent-update-category">{{ t('recent_update.' ~ update.id ~ '.category', update.category) }}</span>
-                    <h3>{{ t('recent_update.' ~ update.id ~ '.title', update.title) }}</h3>
-                    <p>{{ t('recent_update.' ~ update.id ~ '.description', update.description) }}</p>
+                    <span class="recent-update-category{% if has_custom_translation('recent_update.' ~ update.id ~ '.category') %} notranslate{% endif %}">{{ t('recent_update.' ~ update.id ~ '.category', update.category) }}</span>
+                    <h3{% if has_custom_translation('recent_update.' ~ update.id ~ '.title') %} class="notranslate"{% endif %}>{{ t('recent_update.' ~ update.id ~ '.title', update.title) }}</h3>
+                    <p{% if has_custom_translation('recent_update.' ~ update.id ~ '.description') %} class="notranslate"{% endif %}>{{ t('recent_update.' ~ update.id ~ '.description', update.description) }}</p>
 
                     <span class="recent-update-link">
-                        {{ t('home.recent_updates.explore', 'Explore') }} <span aria-hidden="true">↗</span>
+                        <span{% if has_custom_translation('home.recent_updates.explore') %} class="notranslate"{% endif %}>{{ t('home.recent_updates.explore', 'Explore') }}</span> <span aria-hidden="true">↗</span>
                     </span>
                 </div>
 
@@ -284,9 +281,9 @@
 
     <section class="navigator-section">
         <div class="navigator-heading">
-            <span class="section-kicker">✦ DISCOVER</span>
-            <h2 class="home-section-title">Your Favorite Corner</h2>
-            <p>Choose your path through the universe.</p>
+            <span class="section-kicker{% if has_custom_translation('home.navigator.kicker') %} notranslate{% endif %}">{{ t('home.navigator.kicker', '✦ DISCOVER') }}</span>
+            <h2 class="home-section-title{% if has_custom_translation('home.navigator.heading') %} notranslate{% endif %}">{{ t('home.navigator.heading', 'Your Favorite Corner') }}</h2>
+            <p{% if has_custom_translation('home.navigator.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.description', 'Choose your path through the universe.') }}</p>
         </div>
 
         <div class="universe-nav">
@@ -295,8 +292,8 @@
                 <div class="nav-number">01</div>
                 <div class="nav-content">
                     <span class="nav-icon">🎮</span>
-                    <h3>FunTime</h3>
-                    <p>Play games, take on challenges and explore the fun side of TKU.</p>
+                    <h3{% if has_custom_translation('home.navigator.funtime.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.funtime.title', 'FunTime') }}</h3>
+                    <p{% if has_custom_translation('home.navigator.funtime.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.funtime.description', 'Play games, take on challenges and explore the fun side of TKU.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -305,8 +302,8 @@
                 <div class="nav-number">02</div>
                 <div class="nav-content">
                     <span class="nav-icon">♫</span>
-                    <h3>Rhythm of TaeKook</h3>
-                    <p>Music, playlists, performances and their sonic universe.</p>
+                    <h3{% if has_custom_translation('home.navigator.rhythm.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.rhythm.title', 'Rhythm of TaeKook') }}</h3>
+                    <p{% if has_custom_translation('home.navigator.rhythm.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.rhythm.description', 'Music, playlists, performances and their sonic universe.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -315,8 +312,8 @@
                 <div class="nav-number">03</div>
                 <div class="nav-content">
                     <span class="nav-icon">♨</span>
-                    <h3>Kookie's Golden Kitchen</h3>
-                    <p>Discover delicious moments and explore the fun world of food with Kookie.</p>
+                    <h3{% if has_custom_translation('home.navigator.kitchen.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.kitchen.title', "Kookie's Golden Kitchen") }}</h3>
+                    <p{% if has_custom_translation('home.navigator.kitchen.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.kitchen.description', 'Discover delicious moments and explore the fun world of food with Kookie.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -325,8 +322,8 @@
                 <div class="nav-number">04</div>
                 <div class="nav-content">
                     <span class="nav-icon">◆</span>
-                    <h3>Ambassadorship</h3>
-                    <p>The brands, campaigns and worlds they represent.</p>
+                    <h3{% if has_custom_translation('home.navigator.ambassadorship.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.ambassadorship.title', 'Ambassadorship') }}</h3>
+                    <p{% if has_custom_translation('home.navigator.ambassadorship.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.ambassadorship.description', 'The brands, campaigns and worlds they represent.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -335,8 +332,8 @@
                 <div class="nav-number">05</div>
                 <div class="nav-content">
                     <span class="nav-icon">◎</span>
-                    <h3>Projects</h3>
-                    <p>Fan projects and celebrations created with love.</p>
+                    <h3{% if has_custom_translation('home.navigator.projects.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.projects.title', 'Projects') }}</h3>
+                    <p{% if has_custom_translation('home.navigator.projects.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.projects.description', 'Fan projects and celebrations created with love.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -345,8 +342,8 @@
                 <div class="nav-number">06</div>
                 <div class="nav-content">
                     <span class="nav-icon">💌</span>
-                    <h3>TaeKook Postbox</h3>
-                    <p>A little corner for heartfelt messages and love from the fan community.</p>
+                    <h3{% if has_custom_translation('home.navigator.postbox.title') %} class="notranslate"{% endif %}>{{ t('home.navigator.postbox.title', 'TaeKook Postbox') }}</h3>
+                    <p{% if has_custom_translation('home.navigator.postbox.description') %} class="notranslate"{% endif %}>{{ t('home.navigator.postbox.description', 'A little corner for heartfelt messages and love from the fan community.') }}</p>
                 </div>
                 <span class="nav-arrow">↗</span>
             </a>
@@ -361,12 +358,13 @@
 
     <section class="home-closing">
         <div class="closing-glow"></div>
-        <span class="section-kicker">✦ ALWAYS UNITED</span>
-        <h2>Two Stars.
-            <span>One Universe.</span>
+        <span class="section-kicker{% if has_custom_translation('home.closing.kicker') %} notranslate{% endif %}">{{ t('home.closing.kicker', '✦ ALWAYS UNITED') }}</span>
+        <h2>
+            <span{% if has_custom_translation('home.closing.title_first') %} class="notranslate"{% endif %}>{{ t('home.closing.title_first', 'Two Stars.') }}</span>
+            <span{% if has_custom_translation('home.closing.title_second') %} class="notranslate"{% endif %}>{{ t('home.closing.title_second', 'One Universe.') }}</span>
         </h2>
-        <p>Find meaningful ways to support TaeKook, from streaming and voting to music, fan initiatives and more.</p>
-        <a href="/guide" class="universe-btn primary-btn">Enter the Guide ↗</a>
+        <p{% if has_custom_translation('home.closing.description') %} class="notranslate"{% endif %}>{{ t('home.closing.description', 'Find meaningful ways to support TaeKook, from streaming and voting to music, fan initiatives and more.') }}</p>
+        <a href="/guide" class="universe-btn primary-btn{% if has_custom_translation('home.closing.button') %} notranslate{% endif %}">{{ t('home.closing.button', 'Enter the Guide ↗') }}</a>
     </section>
 </div>
 

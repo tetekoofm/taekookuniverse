@@ -46,65 +46,65 @@
         <div class="night-sky" id="night-sky"></div>
         <nav class="navbar">
             <ul>
-                <li><a href="/">Home</a></li>
+                <li><a href="/"><span{% if has_custom_translation("nav.home") %} class="notranslate"{% endif %}>{{ t("nav.home", "Home") }}</span></a></li>
 
                 <li class="dropdown">
-                    <a href="/features" class="dropbtn">Features ▾</a>
+                    <a href="/features" class="dropbtn"><span{% if has_custom_translation("nav.features") %} class="notranslate"{% endif %}>{{ t("nav.features", "Features") }}</span> ▾</a>
                     <div class="dropdown-content">
-                        <a href="/upcoming">Upcoming</a>
-                        <a href="/inthenews">In The News</a>
-                        <a href="/brandambassador">Ambassadorship</a>
+                        <a href="/upcoming"><span{% if has_custom_translation("nav.upcoming") %} class="notranslate"{% endif %}>{{ t("nav.upcoming", "Upcoming") }}</span></a>
+                        <a href="/inthenews"><span{% if has_custom_translation("nav.in_the_news") %} class="notranslate"{% endif %}>{{ t("nav.in_the_news", "In The News") }}</span></a>
+                        <a href="/brandambassador"><span{% if has_custom_translation("nav.ambassadorship") %} class="notranslate"{% endif %}>{{ t("nav.ambassadorship", "Ambassadorship") }}</span></a>
                     </div>
                 </li>
                 
-                <li><a href="/recap">Recaps</a></li>
+                <li><a href="/recap"><span{% if has_custom_translation("nav.recaps") %} class="notranslate"{% endif %}>{{ t("nav.recaps", "Recaps") }}</span></a></li>
 
                 <li class="dropdown">
-                    <a href="/vibe" class="dropbtn">Vibe ▾</a>
+                    <a href="/vibe" class="dropbtn"><span{% if has_custom_translation("nav.vibe") %} class="notranslate"{% endif %}>{{ t("nav.vibe", "Vibe") }}</span> ▾</a>
                     <div class="dropdown-content">
-                        <a href="/discography">Discography</a>
-                        <a href="/learnthelyrics">Learn The Lyrics</a>
-                        <a href="/tkuradio">TKU Radio</a>
-                    </div>
-                </li>
-                
-                <li class="dropdown">
-                    <a href="/guide" class="dropbtn">Guide ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/buying">Buying</a>
-                        <a href="/voting">Voting</a>
-                        <a href="/streaming">Streaming</a>
-                        <a href="/shazam">Shazam</a>
-                        <a href="/radio">Radio</a>
-                        <a href="/reporting">Reporting</a>
-                        <a href="/donations">Donations</a>
-                        <a href="/brandreputation">Brand Reputation</a>
+                        <a href="/discography"><span{% if has_custom_translation("nav.discography") %} class="notranslate"{% endif %}>{{ t("nav.discography", "Discography") }}</span></a>
+                        <a href="/learnthelyrics"><span{% if has_custom_translation("nav.learn_lyrics") %} class="notranslate"{% endif %}>{{ t("nav.learn_lyrics", "Learn The Lyrics") }}</span></a>
+                        <a href="/tkuradio"><span{% if has_custom_translation("nav.tku_radio") %} class="notranslate"{% endif %}>{{ t("nav.tku_radio", "TKU Radio") }}</span></a>
                     </div>
                 </li>
                 
                 <li class="dropdown">
-                    <a href="/projects" class="dropbtn">Projects ▾</a>
+                    <a href="/guide" class="dropbtn"><span{% if has_custom_translation("nav.guide") %} class="notranslate"{% endif %}>{{ t("nav.guide", "Guide") }}</span> ▾</a>
                     <div class="dropdown-content">
-                        <a href="/fanprojects">Fan Projects</a>
-                        <a href="/fanevents">Fan Events</a>
+                        <a href="/buying"><span{% if has_custom_translation("nav.buying") %} class="notranslate"{% endif %}>{{ t("nav.buying", "Buying") }}</span></a>
+                        <a href="/voting"><span{% if has_custom_translation("nav.voting") %} class="notranslate"{% endif %}>{{ t("nav.voting", "Voting") }}</span></a>
+                        <a href="/streaming"><span{% if has_custom_translation("nav.streaming") %} class="notranslate"{% endif %}>{{ t("nav.streaming", "Streaming") }}</span></a>
+                        <a href="/shazam"><span{% if has_custom_translation("nav.shazam") %} class="notranslate"{% endif %}>{{ t("nav.shazam", "Shazam") }}</span></a>
+                        <a href="/radio"><span{% if has_custom_translation("nav.radio") %} class="notranslate"{% endif %}>{{ t("nav.radio", "Radio") }}</span></a>
+                        <a href="/reporting"><span{% if has_custom_translation("nav.reporting") %} class="notranslate"{% endif %}>{{ t("nav.reporting", "Reporting") }}</span></a>
+                        <a href="/donations"><span{% if has_custom_translation("nav.donations") %} class="notranslate"{% endif %}>{{ t("nav.donations", "Donations") }}</span></a>
+                        <a href="/brandreputation"><span{% if has_custom_translation("nav.brand_reputation") %} class="notranslate"{% endif %}>{{ t("nav.brand_reputation", "Brand Reputation") }}</span></a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="/projects" class="dropbtn"><span{% if has_custom_translation("nav.projects") %} class="notranslate"{% endif %}>{{ t("nav.projects", "Projects") }}</span> ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/fanprojects"><span{% if has_custom_translation("nav.fan_projects") %} class="notranslate"{% endif %}>{{ t("nav.fan_projects", "Fan Projects") }}</span></a>
+                        <a href="/fanevents"><span{% if has_custom_translation("nav.fan_events") %} class="notranslate"{% endif %}>{{ t("nav.fan_events", "Fan Events") }}</span></a>
                     </div>
                 </li>
 
                 <li class="dropdown">
-                    <a href="/tkuworld" class="dropbtn">TKU World ▾</a>
+                    <a href="/tkuworld" class="dropbtn"><span{% if has_custom_translation("nav.tku_world") %} class="notranslate"{% endif %}>{{ t("nav.tku_world", "TKU World") }}</span> ▾</a>
                     <div class="dropdown-content">
-                        <a href="/themepark-entrance">Theme Park</a>
-                        <a href="/memories">TK Memories</a>
+                        <a href="/themepark-entrance"><span{% if has_custom_translation("nav.theme_park") %} class="notranslate"{% endif %}>{{ t("nav.theme_park", "Theme Park") }}</span></a>
+                        <a href="/memories"><span{% if has_custom_translation("nav.tk_memories") %} class="notranslate"{% endif %}>{{ t("nav.tk_memories", "TK Memories") }}</span></a>
                         <a href="https://taekook.bimoribox.com/" target="_blank" rel="noopener noreferrer">Español Hub ↗</a>
                     </div>
                 </li>
 
                 <li class="dropdown">
-                    <a href="/community" class="dropbtn">Community ▾</a>
+                    <a href="/community" class="dropbtn"><span{% if has_custom_translation("nav.community") %} class="notranslate"{% endif %}>{{ t("nav.community", "Community") }}</span> ▾</a>
                     <div class="dropdown-content">
-                        <a href="/fanbases">Fanbases</a>
-                        <a href="/fanletters">Fan Letters</a>
-                        <a href="/pride">Pride</a>
+                        <a href="/fanbases"><span{% if has_custom_translation("nav.fanbases") %} class="notranslate"{% endif %}>{{ t("nav.fanbases", "Fanbases") }}</span></a>
+                        <a href="/fanletters"><span{% if has_custom_translation("nav.fan_letters") %} class="notranslate"{% endif %}>{{ t("nav.fan_letters", "Fan Letters") }}</span></a>
+                        <a href="/pride"><span{% if has_custom_translation("nav.pride") %} class="notranslate"{% endif %}>{{ t("nav.pride", "Pride") }}</span></a>
                     </div>
                 </li>
                 
@@ -112,8 +112,8 @@
                 <li class="install-nav-item">
                     <button type="button" id="pwaInstallButton"
                             class="install-app-btn"
-                            title="Install TaeKook Universe"
-                            aria-label="Install TaeKook Universe">
+                            title="{{ t('nav.install_app', 'Install TaeKook Universe') }}"
+                            aria-label="{{ t('nav.install_app', 'Install TaeKook Universe') }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 3v12m-5-5 5 5 5-5"/>
                             <path d="M5 17v3h14v-3"/>
@@ -126,7 +126,7 @@
                 
                 <!-- KO-FI -->
                 <li>
-                    <a href="https://ko-fi.com/tetekoofm/" target="_blank" rel="noopener noreferrer" title="Support on Ko-fi" aria-label="Support on Ko-fi">
+                    <a href="https://ko-fi.com/tetekoofm/" target="_blank" rel="noopener noreferrer" title="{{ t('nav.support_kofi', 'Support on Ko-fi') }}" aria-label="{{ t('nav.support_kofi', 'Support on Ko-fi') }}">
                         <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi" class="kofi-icon">
                     </a>
                 </li>
@@ -137,7 +137,7 @@
                     <button type="button"
                             class="language-toggle"
                             id="languageToggle"
-                            aria-label="Choose website language"
+                            aria-label="{{ t('nav.choose_language', 'Choose website language') }}"
                             aria-expanded="false"
                             aria-controls="languageMenu">
 
@@ -156,7 +156,7 @@
 
                     <div class="language-menu"
                         id="languageMenu"
-                        aria-label="Website languages"
+                        aria-label="{{ t('nav.website_languages', 'Website languages') }}"
                         hidden>
                     </div>
 
@@ -178,15 +178,18 @@
         <footer>
             <div class="meet-taekook">
                 <p>
-                    <a href="/meet-tae" style="color: #008000; text-decoration: none; margin-right: 15px;">🐻 Meet Tae 🐯</a>
-                    <a href="/meet-koo" style="color: #a855f7; text-decoration: none;">🐰 Meet Koo 🐰</a>
+                    <a href="/meet-tae" style="color: #008000; text-decoration: none; margin-right: 15px;">{{ t("footer.meet_tae", "🐻 Meet Tae 🐯") }}</a>
+                    <a href="/meet-koo" style="color: #a855f7; text-decoration: none;">{{ t("footer.meet_koo", "🐰 Meet Koo 🐰") }}</a>
                 </p>
             </div>
             <p>
-                <a href="mailto:tkuniverse9795@gmail.com" style="color: #5a5a5a; text-decoration: none; margin-right: 15px;">Contact Us</a>|
-                <a href="/termsandconditions" style="color: #5a5a5a; text-decoration: none; margin-left: 15px;">Terms and Conditions</a>
+                <a href="mailto:tkuniverse9795@gmail.com" style="color: #5a5a5a; text-decoration: none; margin-right: 15px;">{{ t("footer.contact", "Contact Us") }}</a>|
+                <a href="/termsandconditions" style="color: #5a5a5a; text-decoration: none; margin-left: 15px;">{{ t("footer.terms", "Terms and Conditions") }}</a>
             </p>
-            <p>&copy; 2025 - 2026 TaeKook Universe. All rights reserved.</p>
+            <div class="footer-copyright">
+                <p>©</p>
+                <p>{{ t("footer.copyright", "2025 - 2026 TaeKook Universe. All rights reserved.") }}</p>
+            </div>
         </footer>
     </div>
 </body>

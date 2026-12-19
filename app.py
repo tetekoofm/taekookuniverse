@@ -1,6 +1,11 @@
 import os
 from flask import Flask, make_response, send_from_directory, session, request, redirect, url_for
-from translations import SUPPORTED_LANGUAGES, get_valid_language, translate_text
+from translations import (
+    SUPPORTED_LANGUAGES,
+    get_approved_translations,
+    get_valid_language,
+    translate_text
+)
 from extensions import csrf, db
 from urllib.parse import urlparse
 
@@ -39,11 +44,19 @@ def create_app():
 
     @app.context_processor
     def inject_language():
-        language = session.get("language", "en")
+        language = get_valid_language(session.get("language", "en"))
+
+        def has_custom_translation(content_key):
+            if language == "en":
+                return False
+
+            return content_key in get_approved_translations(language)
+
         return {
             "current_language": language,
             "supported_languages": SUPPORTED_LANGUAGES,
-            "t": lambda key, source: translate_text(key, source, language)
+            "t": lambda key, source: translate_text(key, source, language),
+            "has_custom_translation": has_custom_translation
         }
 
     @app.route("/set-language/<language>")

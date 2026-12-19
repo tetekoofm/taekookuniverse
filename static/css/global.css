@@ -575,6 +575,18 @@ footer a:hover{
     opacity:.8;
 }
 
+.footer-copyright {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.footer-copyright p {
+    margin: 0;
+}
+
 /*======== HEADER & CAPTION ========*/
 .main-content {
     display: flex;
