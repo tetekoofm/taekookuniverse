@@ -3,7 +3,11 @@ from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 from models import BackgroundMusic, Banner
 
-EASTERN_TZ = ZoneInfo("America/New_York")
+from zoneinfo import ZoneInfo
+
+TIMEZONE = ZoneInfo("Asia/Seoul")
+
+# TIMEZONE = ZoneInfo("America/New_York")
 
 def get_landing(section):
     landings = {
@@ -281,11 +285,11 @@ def get_celebration_display(celebration, now=None):
         return None
 
     if now is None:
-        now = datetime.now(EASTERN_TZ)
+        now = datetime.now(TIMEZONE)
     elif now.tzinfo is None:
-        now = now.replace(tzinfo=EASTERN_TZ)
+        now = now.replace(tzinfo=TIMEZONE)
     else:
-        now = now.astimezone(EASTERN_TZ)
+        now = now.astimezone(TIMEZONE)
 
     today = now.date()
 
@@ -337,14 +341,14 @@ def get_celebration_display(celebration, now=None):
         target_dt = datetime.combine(
             celebration_date,
             datetime.min.time(),
-            tzinfo=EASTERN_TZ,
+            tzinfo=TIMEZONE,
         )
     elif today == celebration_date:
         status = "celebration"
         target_dt = datetime.combine(
             celebration_date + timedelta(days=1),
             datetime.min.time(),
-            tzinfo=EASTERN_TZ,
+            tzinfo=TIMEZONE,
         )
     else:
         return None
